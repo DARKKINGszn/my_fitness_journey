@@ -358,55 +358,67 @@
                 }
             },
             plank: {
-                name: "Forearm Plank", target: "Full Core, Shoulders",
+                name: "Forearm Plank", target: "Full Core, Shoulders", mode: "timer",
                 desc: "Support your weight on your forearms and toes. Keep your body in a straight line from head to heels, engaging your core and glutes firmly.",
                 alt: "Drop your knees to the floor while maintaining a straight line from knees to shoulders.",
                 levels: {
-                    starter: { sets: 2, reps: 15, label: "15 seconds" },
-                    easy: { sets: 2, reps: 20, label: "20 seconds" },
-                    steady: { sets: 3, reps: 30, label: "30 seconds" },
-                    hard: { sets: 3, reps: 60, label: "60 seconds" },
-                    elite: { sets: 4, reps: 90, label: "90 seconds" }
+                    starter: { sets: 2, reps: 15, durationSec: 15, label: "15 seconds" },
+                    easy: { sets: 2, reps: 20, durationSec: 20, label: "20 seconds" },
+                    steady: { sets: 3, reps: 30, durationSec: 30, label: "30 seconds" },
+                    hard: { sets: 3, reps: 60, durationSec: 60, label: "60 seconds" },
+                    elite: { sets: 4, reps: 90, durationSec: 90, label: "90 seconds" }
                 }
             },
             wall_sit: {
-                name: "Wall Sits", target: "Quads, Glutes, Endurance",
+                name: "Wall Sits", target: "Quads, Glutes, Endurance", mode: "timer",
                 desc: "Lean your back flat against a wall and slide down until your knees are bent at a 90-degree angle (like sitting in an imaginary chair). Hold the position.",
                 alt: "Slide slightly higher up the wall to reduce knee strain.",
                 levels: {
-                    starter: { sets: 2, reps: 15, label: "15 seconds" },
-                    easy: { sets: 2, reps: 20, label: "20 seconds" },
-                    steady: { sets: 3, reps: 30, label: "30 seconds" },
-                    hard: { sets: 3, reps: 45, label: "45 seconds" },
-                    elite: { sets: 4, reps: 60, label: "60 seconds" }
+                    starter: { sets: 2, reps: 15, durationSec: 15, label: "15 seconds" },
+                    easy: { sets: 2, reps: 20, durationSec: 20, label: "20 seconds" },
+                    steady: { sets: 3, reps: 30, durationSec: 30, label: "30 seconds" },
+                    hard: { sets: 3, reps: 45, durationSec: 45, label: "45 seconds" },
+                    elite: { sets: 4, reps: 60, durationSec: 60, label: "60 seconds" }
+                }
+            },
+            high_knees: {
+                name: "High Knees", target: "Cardio Stamina, Core, Hip Flexors", mode: "timer",
+                desc: "Stand tall and drive your knees up toward waist height one at a time in a brisk rhythmic pace, pumping your arms cleanly.",
+                alt: "Perform controlled standing knee marches without jumping for low-impact cardio.",
+                levels: {
+                    starter: { sets: 2, reps: 20, durationSec: 20, label: "20 seconds" },
+                    easy: { sets: 3, reps: 30, durationSec: 30, label: "30 seconds" },
+                    steady: { sets: 3, reps: 40, durationSec: 40, label: "40 seconds" },
+                    hard: { sets: 4, reps: 50, durationSec: 50, label: "50 seconds" },
+                    elite: { sets: 4, reps: 60, durationSec: 60, label: "60 seconds" }
                 }
             },
             jogging: {
-                name: "Outdoor Jogging", target: "Cardiovascular Endurance",
-                desc: "A steady outdoor jog or brisk walk/jog interval to boost stamina and heart health without equipment.",
-                alt: "March briskly in place or do indoor step-touches if staying inside.",
+                name: "Outdoor Jogging", target: "Cardiovascular Endurance", mode: "distance",
+                desc: "A steady outdoor jog or brisk walk/jog interval to boost stamina and heart health. Track distance live via GPS or adjust manually.",
+                alt: "March briskly in place or run on a treadmill and log distance with the manual controls.",
                 levels: {
-                    starter: { sets: 1, reps: 1.0, label: "1.0 km outdoor walk/jog" },
-                    easy: { sets: 1, reps: 1.5, label: "1.5 km outdoor jog" },
-                    steady: { sets: 1, reps: 3.0, label: "3.0 km outdoor jog" },
-                    hard: { sets: 1, reps: 5.0, label: "5.0 km outdoor jog" },
-                    elite: { sets: 1, reps: 8.0, label: "8.0 km outdoor run" }
+                    starter: { sets: 1, reps: 1.0, targetKm: 1.0, label: "1.0 km outdoor walk/jog" },
+                    easy: { sets: 1, reps: 1.5, targetKm: 1.5, label: "1.5 km outdoor jog" },
+                    steady: { sets: 1, reps: 3.0, targetKm: 3.0, label: "3.0 km outdoor jog" },
+                    hard: { sets: 1, reps: 5.0, targetKm: 5.0, label: "5.0 km outdoor jog" },
+                    elite: { sets: 1, reps: 8.0, targetKm: 8.0, label: "8.0 km outdoor run" }
                 }
             }
         };
 
         const WARMUP_STEPS = [
-            { name: "Marching in Place", duration: "45 sec", tip: "Swing your arms gently and lift knees comfortably to wake up circulation." },
-            { name: "Arm & Shoulder Circles", duration: "45 sec", tip: "Make 15 slow circles forward and 15 backward to lubricate shoulder joints." },
-            { name: "Hip Circles & Torso Twists", duration: "45 sec", tip: "Hands on hips, rotate smoothly to loosen your lower back and pelvis." },
-            { name: "Gentle Half-Squats", duration: "45 sec", tip: "6–8 slow, shallow squats to warm up your knees, quads, and ankles." }
+            { name: "Marching in Place", duration: "45 sec", seconds: 45, tip: "Swing your arms gently and lift knees comfortably to wake up circulation." },
+            { name: "Arm & Shoulder Circles", duration: "45 sec", seconds: 45, tip: "Make 15 slow circles forward and 15 backward to lubricate shoulder joints." },
+            { name: "Hip Circles & Torso Twists", duration: "45 sec", seconds: 45, tip: "Hands on hips, rotate smoothly to loosen your lower back and pelvis." },
+            { name: "Gentle Half-Squats", duration: "45 sec", seconds: 45, tip: "6–8 slow, shallow squats to warm up your knees, quads, and ankles." }
         ];
 
         const SCHEDULE = [
             { day: 1, name: 'Monday', type: 'strength', title: 'Full Body A', duration: '25 min', desc: 'Lower body foundation and upper body pressing.', exercises: ['squats', 'pushups_incline', 'superman', 'plank'] },
             { day: 2, name: 'Tuesday', type: 'cardio', title: 'Cardio & Core', duration: '20 min', desc: 'Outdoor jogging & core stability.', exercises: ['jogging', 'mountain_climbers'] },
             { day: 3, name: 'Wednesday', type: 'strength', title: 'Full Body B', duration: '25 min', desc: 'Single-leg stability, walls, and calves.', exercises: ['step_ups', 'pushups_wall', 'bird_dog', 'calf_raises'] },
-            { day: 4, name: 'Thursday', type: 'cardio', title: 'Cardio & Recovery', duration: '20 min', desc: 'Aerobic conditioning and isometric hold.', exercises: ['jogging', 'wall_sit'] },
+            { day: 4, name: 'Thursday', type: 'cardio', title: 'Stamina & Core', duration: '20 min', desc: 'High-tempo indoor cardio intervals and isometric leg hold.', exercises: ['high_knees', 'wall_sit'] },
             { day: 5, name: 'Friday', type: 'strength', title: 'Full Body C', duration: '30 min', desc: 'Full body strength and endurance finisher.', exercises: ['squats', 'pushups_standard', 'step_ups', 'plank'] },
             { day: 6, name: 'Saturday', type: 'light', title: 'Weekend Play', duration: '15 min', desc: '15 min Dance Party, nature walk, or gentle mobility flow.' },
             { day: 0, name: 'Sunday', type: 'rest', title: 'Complete Rest', duration: 'Recovery', desc: 'Muscle repair, hydration, and deep rest.' }
@@ -1299,7 +1311,9 @@
                 let km = 0;
                 workouts.forEach(w => {
                     (w.exercises || []).forEach(e => {
-                        if (e.name && e.name.toLowerCase().includes('jogging') && e.reps) {
+                        if (typeof e.loggedKm === 'number') {
+                            km += e.loggedKm;
+                        } else if (e.name && e.name.toLowerCase().includes('jogging') && e.reps) {
                             const match = String(e.reps).match(/([\d.]+)\s*km/i);
                             if (match) km += parseFloat(match[1]);
                         }
@@ -1388,250 +1402,223 @@
 
             if (newlyUnlocked.length > 0) {
                 store.save();
-                const latest = newlyUnlocked[newlyUnlocked.length - 1];
-                const totalReward = newlyUnlocked.reduce((sum, m) => sum + (m.reward || 0), 0);
-                const msg = newlyUnlocked.length === 1
-                    ? `Medal Unlocked: ${latest.title} (+${totalReward} Coins)`
-                    : `${newlyUnlocked.length} Medals Unlocked (+${totalReward} Coins)`;
-                setTimeout(() => showNotification(msg), 350);
+                const first = newlyUnlocked[0];
+                const extra = newlyUnlocked.length > 1 ? ` (+${newlyUnlocked.length - 1} more)` : '';
+                showNotification(`Medal Unlocked: ${first.title} (+${first.reward} 🪙)${extra}`);
             }
         }
 
-        // --- 9. FIGHTER STUDIO & WARDROBE (WITH LIVE PREVIEW) ---
-        let studioPreview = {};
+        // --- 9. STREAK FIGHTER STUDIO (WITH LIVE OUTFIT PREVIEW) ---
+        let studioState = {
+            tab: 'hat',
+            preview: {}
+        };
 
-        function getActivePreviewOverrides() {
-            const overrides = {};
-            Object.keys(studioPreview).forEach(cat => {
-                if (studioPreview[cat]) overrides[cat] = studioPreview[cat];
-            });
-            return Object.keys(overrides).length > 0 ? overrides : null;
+        function openPetStudio(tab = 'hat') {
+            studioState = { tab, preview: {} };
+            const modal = document.getElementById('pet-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            renderPetStudio();
         }
 
-        function getPreviewedLockedItems() {
-            const list = [];
-            Object.keys(studioPreview).forEach(cat => {
-                const itemId = studioPreview[cat];
-                if (!itemId) return;
-                const item = (PET_SHOP[cat] || []).find(i => i.id === itemId);
-                const key = `${cat}:${itemId}`;
-                if (item && item.cost > 0 && !store.data.pet.unlocked.includes(key)) {
-                    list.push({ category: cat, item });
-                }
-            });
-            return list;
+        function closePetStudio() {
+            studioState.preview = {};
+            const modal = document.getElementById('pet-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            renderView(router.current);
         }
 
-        function clearStudioPreview(activeTab = 'hat') {
-            studioPreview = {};
-            openPetStudio(activeTab);
+        function selectStudioTab(tab) {
+            studioState.tab = tab;
+            renderPetStudio();
         }
 
-        function purchasePreviewedItems(activeTab = 'hat') {
-            const lockedList = getPreviewedLockedItems();
-            if (lockedList.length === 0) return;
+        function togglePreviewPetItem(cat, itemId) {
+            const unlocked = store.data.pet.unlocked || [];
+            const key = `${cat}:${itemId}`;
+            const itemObj = (PET_SHOP[cat] || []).find(i => i.id === itemId);
+            const isOwned = unlocked.includes(key) || (itemObj && itemObj.cost === 0);
 
-            const totalCost = lockedList.reduce((sum, entry) => sum + entry.item.cost, 0);
-            if ((store.data.coins || 0) < totalCost) {
-                showInfoModal("Not Enough FitCoins", `This previewed look costs ${totalCost} FitCoins, and you currently have ${store.data.coins || 0}. Complete workouts, 2-minute sparks, or win Arena battles to earn more.`);
+            if (isOwned) {
+                if (!unlocked.includes(key)) unlocked.push(key);
+                store.data.pet.unlocked = unlocked;
+                store.data.pet[cat] = itemId;
+                delete studioState.preview[cat];
+                store.save();
+                checkAchievements();
+                renderPetStudio();
                 return;
             }
 
-            const names = lockedList.map(e => e.item.name).join(' + ');
-            showConfirmModal(
-                "Unlock & Equip Look",
-                `Spend ${totalCost} FitCoins to unlock and equip ${names}?`,
-                () => {
-                    store.data.coins -= totalCost;
-                    lockedList.forEach(({ category, item }) => {
-                        const key = `${category}:${item.id}`;
-                        if (!store.data.pet.unlocked.includes(key)) {
-                            store.data.pet.unlocked.push(key);
-                        }
-                        store.data.pet[category] = item.id;
-                    });
-                    studioPreview = {};
-                    store.save();
-                    checkAchievements();
-                    openPetStudio(activeTab);
-                    showNotification(`Unlocked & equipped ${names}!`);
-                },
-                `Buy (${totalCost} Coins)`
-            );
+            if (studioState.preview[cat] === itemId) {
+                delete studioState.preview[cat];
+            } else {
+                studioState.preview[cat] = itemId;
+            }
+            renderPetStudio();
         }
 
-        function openPetStudio(activeTab = 'hat') {
-            const overlay = document.getElementById('pet-modal');
-            overlay.classList.remove('hidden');
-            overlay.classList.add('flex');
+        function clearStudioPreview() {
+            studioState.preview = {};
+            renderPetStudio();
+        }
 
+        function buyAllPreviewedItems() {
+            const entries = Object.entries(studioState.preview);
+            if (entries.length === 0) return;
+
+            let totalCost = 0;
+            const itemsToBuy = [];
+            entries.forEach(([cat, itemId]) => {
+                const key = `${cat}:${itemId}`;
+                if (!(store.data.pet.unlocked || []).includes(key)) {
+                    const obj = (PET_SHOP[cat] || []).find(i => i.id === itemId);
+                    if (obj) {
+                        totalCost += obj.cost;
+                        itemsToBuy.push({ cat, itemId, key, name: obj.name });
+                    }
+                }
+            });
+
+            if ((store.data.coins || 0) < totalCost) {
+                showNotification(`Need ${totalCost - (store.data.coins || 0)} more FitCoins.`);
+                return;
+            }
+
+            store.data.coins -= totalCost;
+            if (!Array.isArray(store.data.pet.unlocked)) store.data.pet.unlocked = [];
+            itemsToBuy.forEach(item => {
+                if (!store.data.pet.unlocked.includes(item.key)) {
+                    store.data.pet.unlocked.push(item.key);
+                }
+                store.data.pet[item.cat] = item.itemId;
+            });
+
+            studioState.preview = {};
+            store.save();
+            checkAchievements();
+            renderPetStudio();
+            showNotification(`Equipped ${itemsToBuy.length} new style item(s)!`);
+        }
+
+        function renamePet() {
+            showPromptModal("Rename Fighter", "Enter a name for your Streak Fighter:", store.data.pet.name || "Apex", (newName) => {
+                if (newName && newName.trim()) {
+                    store.data.pet.name = newName.trim();
+                    store.save();
+                    renderPetStudio();
+                    showNotification(`Fighter renamed to ${store.data.pet.name}.`);
+                }
+            });
+        }
+
+        function renderPetStudio() {
+            const modal = document.getElementById('pet-modal');
             const pet = store.data.pet;
+            const unlocked = pet.unlocked || [];
             const stageObj = STAGES.find(s => s.id === store.data.difficulty) || STAGES[2];
-            const stats = getFighterStats();
-            const previewOverrides = getActivePreviewOverrides();
-            const lockedPreviewList = getPreviewedLockedItems();
-            const totalPreviewCost = lockedPreviewList.reduce((sum, e) => sum + e.item.cost, 0);
 
             const tabs = [
                 { id: 'hat', label: 'Headwear' },
                 { id: 'glasses', label: 'Eyewear' },
                 { id: 'gear', label: 'Gear' },
-                { id: 'aura', label: 'Aura' },
-                { id: 'species', label: 'Outfit Color' }
+                { id: 'aura', label: 'Auras' },
+                { id: 'species', label: 'Colors' }
             ];
 
-            let itemsHtml = '';
-            (PET_SHOP[activeTab] || []).forEach(item => {
-                const key = `${activeTab}:${item.id}`;
-                const isUnlocked = pet.unlocked.includes(key) || item.cost === 0;
-                const isEquipped = pet[activeTab] === item.id && !studioPreview[activeTab];
-                const isPreviewing = studioPreview[activeTab] === item.id;
-
-                let cardStyle = 'glass-card border-zinc-800';
-                let statusBadge = '';
-                let footerText = '';
-
-                if (isPreviewing) {
-                    cardStyle = 'bg-amber-950/30 border-amber-400';
-                    statusBadge = '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-400 text-black">Previewing</span>';
-                    footerText = `<span class="text-xs font-bold text-amber-300">${item.cost} Coins • Tap again to remove</span>`;
-                } else if (isEquipped) {
-                    cardStyle = 'bg-brand-bg border-brand-main';
-                    statusBadge = '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-brand-main text-brand-contrast">Equipped</span>';
-                    footerText = '<span class="text-xs font-bold text-zinc-300">Active on Fighter</span>';
-                } else if (isUnlocked) {
-                    footerText = '<span class="text-xs font-bold text-zinc-400">Owned • Tap to Equip</span>';
-                } else {
-                    footerText = `<span class="text-xs font-bold text-brand-main">${item.cost} Coins • Tap to Preview</span>`;
-                }
-
-                itemsHtml += `
-                    <button onclick="buyOrEquipPetItem('${activeTab}', '${item.id}')" class="p-4 rounded-[1.5rem] border text-left flex flex-col justify-between transition-all active:scale-95 ${cardStyle}">
-                        <div class="flex justify-between items-start gap-1.5 mb-2">
-                            <span class="text-xs font-bold text-white">${item.name}</span>
-                            ${statusBadge}
-                        </div>
-                        <div>${footerText}</div>
-                    </button>
-                `;
+            const previewEntries = Object.entries(studioState.preview);
+            let previewTotalCost = 0;
+            previewEntries.forEach(([cat, id]) => {
+                const obj = (PET_SHOP[cat] || []).find(i => i.id === id);
+                if (obj && !unlocked.includes(`${cat}:${id}`)) previewTotalCost += obj.cost;
             });
 
-            overlay.innerHTML = `
+            const activeItems = PET_SHOP[studioState.tab] || [];
+
+            modal.innerHTML = `
                 <div class="flex justify-between items-center px-5 py-4 border-b border-zinc-800">
                     <div>
-                        <h3 class="text-lg font-bold text-white">Bitmoji Fighter Studio</h3>
-                        <p class="text-xs text-zinc-400">${stageObj.name} Build • ${store.data.gender === 'male' ? 'Male' : 'Female'}</p>
+                        <h3 class="text-lg font-extrabold text-white">Fighter Studio</h3>
+                        <p class="text-xs text-zinc-400">Tap any locked item to preview live</p>
                     </div>
                     <div class="flex items-center gap-2">
-                        <span class="px-3 py-1.5 rounded-full bg-zinc-900 border border-zinc-800 text-xs font-bold text-brand-main inline-flex items-center gap-1"><i data-lucide="coins" class="w-3.5 h-3.5"></i>${store.data.coins || 0}</span>
+                        <span class="px-3 py-1.5 rounded-full bg-zinc-900 border border-zinc-800 text-xs font-bold text-brand-main">🪙 ${store.data.coins || 0}</span>
                         <button onclick="closePetStudio()" class="p-2 rounded-full bg-zinc-900 text-zinc-400"><i data-lucide="x" class="w-5 h-5"></i></button>
                     </div>
                 </div>
 
-                <div class="flex-1 overflow-y-auto p-5 hide-scrollbar">
-                    <div class="glass-card rounded-[2rem] p-5 flex flex-col items-center mb-4 relative ${lockedPreviewList.length > 0 ? 'border border-amber-400/50' : ''}">
-                        <div class="w-full flex justify-between items-center mb-2">
-                            <button onclick="renamePet()" class="flex items-center gap-1.5 text-sm font-bold text-white bg-zinc-900/90 px-3 py-1.5 rounded-full border border-zinc-800">
+                <div class="flex-1 overflow-y-auto p-5 hide-scrollbar pb-10">
+                    <!-- Live Fighter Preview Stage -->
+                    <div class="glass-card rounded-[2rem] p-5 mb-4 text-center relative border ${previewTotalCost > 0 ? 'border-brand-main/50' : 'border-zinc-800'}">
+                        <div class="flex justify-between items-center mb-1">
+                            <button onclick="renamePet()" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-zinc-900 text-xs font-bold text-white">
                                 <span>${pet.name}</span>
-                                <i data-lucide="edit-2" class="w-3 h-3 text-brand-main"></i>
+                                <i data-lucide="pencil" class="w-3 h-3 text-zinc-400"></i>
                             </button>
-                            <div class="flex bg-zinc-900 p-1 rounded-full border border-zinc-800">
-                                <button onclick="setUserGender('male'); openPetStudio('${activeTab}')" class="px-3 py-1 rounded-full text-[11px] font-bold ${store.data.gender === 'male' ? 'bg-brand-main text-brand-contrast' : 'text-zinc-400'}">Male</button>
-                                <button onclick="setUserGender('female'); openPetStudio('${activeTab}')" class="px-3 py-1 rounded-full text-[11px] font-bold ${store.data.gender === 'female' ? 'bg-brand-main text-brand-contrast' : 'text-zinc-400'}">Female</button>
-                            </div>
+                            <span class="text-[11px] font-bold text-brand-main">${stageObj.name} Build</span>
                         </div>
-
-                        ${lockedPreviewList.length > 0 ? `
-                            <div class="px-3 py-1 rounded-full bg-amber-400/15 border border-amber-400/40 text-[10px] font-bold text-amber-300 mb-1">
-                                Live Outfit Preview (${lockedPreviewList.map(e => e.item.name).join(', ')})
-                            </div>
-                        ` : ''}
-
-                        ${renderFighterSvg(168, previewOverrides)}
-
-                        ${lockedPreviewList.length > 0 ? `
-                            <div class="flex gap-2 w-full mt-3">
-                                <button onclick="purchasePreviewedItems('${activeTab}')" class="flex-1 py-3 px-4 rounded-full bg-brand-main text-brand-contrast font-bold text-xs shadow-lg active:scale-95 transition-transform">
-                                    Buy & Equip (${totalPreviewCost} Coins)
-                                </button>
-                                <button onclick="clearStudioPreview('${activeTab}')" class="px-4 py-3 rounded-full bg-zinc-900 border border-zinc-700 text-zinc-300 font-bold text-xs active:scale-95 transition-transform">
+                        <div class="flex justify-center my-2">
+                            ${renderFighterSvg(148, studioState.preview)}
+                        </div>
+                        ${previewTotalCost > 0 ? `
+                            <div class="mt-2 pt-3 border-t border-zinc-800/80 flex items-center justify-between gap-2">
+                                <button onclick="clearStudioPreview()" class="px-3.5 py-2.5 rounded-full bg-zinc-900 text-xs font-bold text-zinc-400">
                                     Reset
                                 </button>
+                                <button onclick="buyAllPreviewedItems()" class="flex-1 py-2.5 px-4 rounded-full ${(store.data.coins || 0) >= previewTotalCost ? 'bg-brand-main text-brand-contrast' : 'bg-zinc-800 text-zinc-500'} text-xs font-bold active:scale-95 transition-transform">
+                                    Buy & Equip (${previewTotalCost} 🪙)
+                                </button>
                             </div>
-                        ` : ''}
-
-                        <!-- Skin Tone Swatches -->
-                        <div class="flex items-center gap-2.5 mt-3 mb-1">
-                            <span class="text-[10px] font-bold uppercase tracking-wider text-zinc-400">Skin Tone</span>
-                            ${SKIN_TONES.map(st => `
-                                <button onclick="setUserSkinTone('${st.id}'); openPetStudio('${activeTab}')" title="${st.label}" class="w-6 h-6 rounded-full border-2 transition-transform ${store.data.skinTone === st.id ? 'border-brand-main scale-110' : 'border-zinc-700'}" style="background:${st.base}"></button>
-                            `).join('')}
-                        </div>
-
-                        <div class="grid grid-cols-3 gap-2 w-full mt-3 text-center">
-                            <div class="bg-zinc-900/80 rounded-2xl py-2"><p class="text-[10px] text-zinc-400">HP</p><p class="text-xs font-bold text-white">${stats.maxHp}</p></div>
-                            <div class="bg-zinc-900/80 rounded-2xl py-2"><p class="text-[10px] text-zinc-400">ATK</p><p class="text-xs font-bold text-brand-main">${stats.atk}</p></div>
-                            <div class="bg-zinc-900/80 rounded-2xl py-2"><p class="text-[10px] text-zinc-400">DEF</p><p class="text-xs font-bold text-white">${stats.def}</p></div>
-                        </div>
+                        ` : `
+                            <p class="text-[11px] text-zinc-500">Build evolves automatically as you advance workout stages.</p>
+                        `}
                     </div>
 
-                    <div class="flex gap-2 overflow-x-auto hide-scrollbar mb-4">
+                    <!-- Category Tabs -->
+                    <div class="flex gap-1.5 overflow-x-auto hide-scrollbar mb-4">
                         ${tabs.map(t => `
-                            <button onclick="openPetStudio('${t.id}')" class="px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap transition-all ${activeTab === t.id ? 'bg-brand-main text-brand-contrast' : 'bg-zinc-900 text-zinc-400 border border-zinc-800'}">
+                            <button onclick="selectStudioTab('${t.id}')" class="px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap transition-all ${studioState.tab === t.id ? 'bg-brand-main text-brand-contrast' : 'bg-zinc-900 text-zinc-400'}">
                                 ${t.label}
                             </button>
                         `).join('')}
                     </div>
 
-                    <div class="grid grid-cols-2 gap-3 pb-8">
-                        ${itemsHtml}
+                    <!-- Items Grid -->
+                    <div class="grid grid-cols-2 gap-2.5">
+                        ${activeItems.map(item => {
+                            const key = `${studioState.tab}:${item.id}`;
+                            const isOwned = unlocked.includes(key) || item.cost === 0;
+                            const isEquipped = pet[studioState.tab] === item.id && !studioState.preview[studioState.tab];
+                            const isPreviewing = studioState.preview[studioState.tab] === item.id;
+
+                            let badge = `${item.cost} 🪙`;
+                            let borderClass = 'border-zinc-800/80';
+                            if (isEquipped) {
+                                badge = 'Equipped';
+                                borderClass = 'border-brand-main bg-brand-bg/20';
+                            } else if (isPreviewing) {
+                                badge = `Previewing • ${item.cost} 🪙`;
+                                borderClass = 'border-amber-400/70 bg-amber-950/20';
+                            } else if (isOwned) {
+                                badge = 'Owned';
+                            }
+
+                            return `
+                                <button onclick="togglePreviewPetItem('${studioState.tab}', '${item.id}')" class="glass-card rounded-2xl p-4 text-left border ${borderClass} active:scale-95 transition-transform">
+                                    <div class="flex justify-between items-center mb-1.5">
+                                        ${item.primary ? `<span class="w-4 h-4 rounded-full border border-white/30" style="background:${item.primary}"></span>` : `<i data-lucide="${isOwned ? 'check-circle' : 'eye'}" class="w-4 h-4 ${isEquipped ? 'text-brand-main' : 'text-zinc-500'}"></i>`}
+                                        <span class="text-[10px] font-bold ${isEquipped ? 'text-brand-main' : isPreviewing ? 'text-amber-300' : 'text-zinc-400'}">${badge}</span>
+                                    </div>
+                                    <p class="text-xs font-bold text-white truncate">${item.name}</p>
+                                </button>
+                            `;
+                        }).join('')}
                     </div>
                 </div>
             `;
             if (typeof lucide !== 'undefined') lucide.createIcons();
-        }
-
-        function closePetStudio() {
-            studioPreview = {};
-            const overlay = document.getElementById('pet-modal');
-            overlay.classList.add('hidden');
-            overlay.classList.remove('flex');
-            renderView(router.current);
-        }
-
-        function renamePet() {
-            showPromptModal("Name Your Fighter", "Choose a name for your streak companion:", store.data.pet.name, (newName) => {
-                if (newName && newName.trim() !== '') {
-                    store.data.pet.name = newName.trim();
-                    store.save();
-                    openPetStudio('hat');
-                    showNotification("Fighter renamed.");
-                }
-            });
-        }
-
-        function buyOrEquipPetItem(category, itemId) {
-            const item = PET_SHOP[category].find(i => i.id === itemId);
-            if (!item) return;
-            const key = `${category}:${itemId}`;
-            const pet = store.data.pet;
-
-            if (pet.unlocked.includes(key) || item.cost === 0) {
-                delete studioPreview[category];
-                pet[category] = itemId;
-                store.save();
-                checkAchievements();
-                openPetStudio(category);
-                showNotification(`Equipped ${item.name}.`);
-            } else {
-                // Toggle live preview before purchase
-                if (studioPreview[category] === itemId) {
-                    delete studioPreview[category];
-                } else {
-                    studioPreview[category] = itemId;
-                }
-                openPetStudio(category);
-            }
         }
 
         // --- 10. STREAK BATTLE ARENA ---
@@ -1639,213 +1626,307 @@
 
         function openBattleArena() {
             activeBattle = null;
-            const overlay = document.getElementById('battle-modal');
-            overlay.classList.remove('hidden');
-            overlay.classList.add('flex');
-
-            const stats = getFighterStats();
-            const stageObj = STAGES[stats.stageIdx];
-
-            overlay.innerHTML = `
-                <div class="flex justify-between items-center px-5 py-4 border-b border-zinc-800">
-                    <div>
-                        <h3 class="text-lg font-bold text-white">Streak Battle Arena</h3>
-                        <p class="text-xs text-zinc-400">Wins: ${store.data.battlesWon || 0} • ${stageObj.name} Tier</p>
-                    </div>
-                    <button onclick="closeBattleArena()" class="p-2 rounded-full bg-zinc-900 text-zinc-400"><i data-lucide="x" class="w-5 h-5"></i></button>
-                </div>
-
-                <div class="flex-1 overflow-y-auto p-5 hide-scrollbar">
-                    <div class="glass-card rounded-[2rem] p-4 mb-5 flex items-center gap-4">
-                        <div class="shrink-0">${renderFighterSvg(94)}</div>
-                        <div class="flex-1">
-                            <p class="text-xs text-brand-main font-bold uppercase tracking-wider">${store.data.pet.name} • Ready</p>
-                            <p class="text-sm font-bold text-white mt-0.5">HP ${stats.maxHp} • ATK ${stats.atk} • DEF ${stats.def}</p>
-                            <p class="text-[11px] text-zinc-400 mt-1">Crit Chance: ${stats.crit}% (Boosted by your ${stats.streak}-day streak)</p>
-                        </div>
-                    </div>
-
-                    <h4 class="text-xs font-bold uppercase tracking-wider text-zinc-400 mb-3">Choose Your Opponent</h4>
-                    <div class="space-y-3 pb-8">
-                        ${ARENA_BOSSES.map((boss, idx) => `
-                            <div class="glass-card rounded-[1.75rem] p-4 flex items-center justify-between gap-3">
-                                <div class="flex-1">
-                                    <div class="flex items-center gap-2 mb-1">
-                                        <span class="text-sm font-bold text-white">${boss.name}</span>
-                                        <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-zinc-900 border border-zinc-700 text-brand-main">${boss.tierLabel}</span>
-                                    </div>
-                                    <p class="text-xs text-zinc-400 mb-2">${boss.desc}</p>
-                                    <p class="text-[11px] font-semibold text-zinc-300">HP ${boss.hp} • ATK ${boss.atk} • Reward: +${boss.reward} Coins</p>
-                                </div>
-                                <button onclick="startBattle(${idx})" class="px-5 py-3 rounded-full bg-brand-main text-brand-contrast text-xs font-bold shrink-0 active:scale-95 transition-transform">
-                                    Fight
-                                </button>
-                            </div>
-                        `).join('')}
-                    </div>
-                </div>
-            `;
-            if (typeof lucide !== 'undefined') lucide.createIcons();
+            const modal = document.getElementById('battle-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            renderBattleArena();
         }
 
         function closeBattleArena() {
-            const overlay = document.getElementById('battle-modal');
-            overlay.classList.add('hidden');
-            overlay.classList.remove('flex');
+            activeBattle = null;
+            const modal = document.getElementById('battle-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
             renderView(router.current);
         }
 
-        function startBattle(bossIdx) {
-            const boss = ARENA_BOSSES[bossIdx];
+        function startBossBattle(bossId) {
+            const boss = ARENA_BOSSES.find(b => b.id === bossId);
+            if (!boss) return;
             const stats = getFighterStats();
             activeBattle = {
-                bossIdx,
                 boss,
                 playerHp: stats.maxHp,
                 playerMaxHp: stats.maxHp,
                 bossHp: boss.hp,
                 bossMaxHp: boss.hp,
-                stats,
-                healsLeft: 2,
-                log: `${store.data.pet.name} challenges ${boss.name}.`,
-                over: false,
-                won: false
+                heavyCooldown: 0,
+                logs: [`${store.data.pet.name} enters the Arena against ${boss.name}!`],
+                outcome: null,
+                shakeTarget: null
             };
-            renderBattleScreen();
+            renderBattleArena();
         }
 
         function executeBattleTurn(action) {
-            if (!activeBattle || activeBattle.over) return;
+            if (!activeBattle || activeBattle.outcome) return;
+            const stats = getFighterStats();
             const b = activeBattle;
-            let turnMsg = '';
+            const boss = b.boss;
+            let guarding = false;
 
-            if (action === 'strike') {
-                const isCrit = Math.random() * 100 < b.stats.crit;
-                const baseDmg = Math.max(6, b.stats.atk - Math.floor(b.boss.def * 0.4));
-                const dmg = isCrit ? Math.round(baseDmg * 1.65) : baseDmg;
-                b.bossHp = Math.max(0, b.bossHp - dmg);
-                turnMsg = isCrit ? `CRITICAL STRIKE — You dealt ${dmg} damage.` : `Clean Strike — You dealt ${dmg} damage.`;
-            } else if (action === 'power') {
-                if (Math.random() < 0.78) {
-                    const dmg = Math.max(10, Math.round(b.stats.atk * 1.45) - Math.floor(b.boss.def * 0.3));
-                    b.bossHp = Math.max(0, b.bossHp - dmg);
-                    turnMsg = `POWER REP — Heavy hit for ${dmg} damage.`;
-                } else {
-                    turnMsg = `Your Power Rep missed.`;
-                }
-            } else if (action === 'heal' && b.healsLeft > 0) {
-                const healAmt = Math.round(b.playerMaxHp * 0.32);
-                b.playerHp = Math.min(b.playerMaxHp, b.playerHp + healAmt);
-                b.healsLeft--;
-                turnMsg = `Second Wind — Recovered +${healAmt} HP.`;
+            if (action === 'heavy' && b.heavyCooldown > 0) return;
+
+            if (b.heavyCooldown > 0) b.heavyCooldown--;
+
+            if (action === 'guard') {
+                guarding = true;
+                const heal = Math.max(10, Math.round(b.playerMaxHp * 0.14));
+                b.playerHp = Math.min(b.playerMaxHp, b.playerHp + heal);
+                b.logs.unshift(`You brace for impact and recover +${heal} HP.`);
+            } else {
+                const mult = action === 'heavy' ? 1.55 : 1.0;
+                if (action === 'heavy') b.heavyCooldown = 2;
+                const isCrit = Math.random() * 100 < stats.crit;
+                const rawDmg = Math.max(6, Math.round((stats.atk * mult) - (boss.def * 0.45)));
+                const finalDmg = isCrit ? Math.round(rawDmg * 1.45) : rawDmg;
+                b.bossHp = Math.max(0, b.bossHp - finalDmg);
+                b.shakeTarget = 'boss';
+                b.logs.unshift(`${action === 'heavy' ? 'Heavy Smash' : 'Quick Strike'} deals ${finalDmg} DMG${isCrit ? ' (CRIT!)' : ''}!`);
             }
 
             if (b.bossHp <= 0) {
-                b.over = true;
-                b.won = true;
+                b.outcome = 'win';
                 store.data.battlesWon = (store.data.battlesWon || 0) + 1;
-                store.data.coins = (store.data.coins || 0) + b.boss.reward;
-                store.data.xp = (store.data.xp || 0) + 50;
-                if (b.boss.tierIdx > b.stats.stageIdx) {
+                if (boss.tierIdx > stats.stageIdx) {
                     store.data.giantKilled = true;
                 }
+                store.data.coins = (store.data.coins || 0) + boss.reward;
+                store.data.xp = (store.data.xp || 0) + 60;
                 store.save();
                 checkAchievements();
-                b.log = `${turnMsg} Victory! Earned +${b.boss.reward} FitCoins.`;
-                renderBattleScreen(true);
+                renderBattleArena();
                 return;
             }
 
-            const bossDmg = Math.max(4, b.boss.atk - Math.floor(b.stats.def * 0.55) + Math.floor(Math.random() * 5 - 2));
-            b.playerHp = Math.max(0, b.playerHp - bossDmg);
+            // Boss counter-attack
+            const incomingRaw = Math.max(4, Math.round(boss.atk - (stats.def * 0.5)));
+            const incomingDmg = guarding ? Math.max(2, Math.round(incomingRaw * 0.35)) : incomingRaw;
+            b.playerHp = Math.max(0, b.playerHp - incomingDmg);
+            if (!guarding) b.shakeTarget = 'player';
+            b.logs.unshift(`${boss.name} strikes back for ${incomingDmg} DMG.`);
 
             if (b.playerHp <= 0) {
-                b.over = true;
-                b.won = false;
-                b.log = `${turnMsg} ${b.boss.name} hits for ${bossDmg}. You were knocked out—train and try again.`;
-            } else {
-                b.log = `${turnMsg} ${b.boss.name} strikes back for ${bossDmg} dmg.`;
+                b.outcome = 'lose';
             }
-            renderBattleScreen(true);
+
+            renderBattleArena();
         }
 
-        function renderBattleScreen(shake = false) {
-            const overlay = document.getElementById('battle-modal');
-            const b = activeBattle;
-            const pPct = Math.round((b.playerHp / b.playerMaxHp) * 100);
-            const bossPct = Math.round((b.bossHp / b.bossMaxHp) * 100);
+        function renderBattleArena() {
+            const modal = document.getElementById('battle-modal');
+            const stats = getFighterStats();
 
-            overlay.innerHTML = `
+            if (!activeBattle) {
+                modal.innerHTML = `
+                    <div class="flex justify-between items-center px-5 py-4 border-b border-zinc-800">
+                        <div>
+                            <h3 class="text-lg font-extrabold text-white">Streak Battle Arena</h3>
+                            <p class="text-xs text-zinc-400">Powered by your real workouts & streak</p>
+                        </div>
+                        <button onclick="closeBattleArena()" class="p-2 rounded-full bg-zinc-900 text-zinc-400"><i data-lucide="x" class="w-5 h-5"></i></button>
+                    </div>
+
+                    <div class="flex-1 overflow-y-auto p-5 hide-scrollbar pb-10">
+                        <!-- Fighter Combat Card -->
+                        <div class="glass-card rounded-[2rem] p-4 mb-5 flex items-center gap-4 border border-brand-main/30">
+                            <div class="shrink-0">${renderFighterSvg(88)}</div>
+                            <div class="flex-1 min-w-0">
+                                <div class="flex justify-between items-center mb-1">
+                                    <h4 class="text-base font-extrabold text-white truncate">${store.data.pet.name}</h4>
+                                    <span class="text-[11px] font-bold text-brand-main">${store.data.battlesWon || 0} Wins</span>
+                                </div>
+                                <div class="grid grid-cols-2 gap-1.5 text-[11px] mt-2">
+                                    <div class="bg-zinc-900/90 rounded-xl px-2.5 py-1.5"><span class="text-zinc-400">HP:</span> <b class="text-white">${stats.maxHp}</b></div>
+                                    <div class="bg-zinc-900/90 rounded-xl px-2.5 py-1.5"><span class="text-zinc-400">ATK:</span> <b class="text-brand-main">${stats.atk}</b></div>
+                                    <div class="bg-zinc-900/90 rounded-xl px-2.5 py-1.5"><span class="text-zinc-400">DEF:</span> <b class="text-white">${stats.def}</b></div>
+                                    <div class="bg-zinc-900/90 rounded-xl px-2.5 py-1.5"><span class="text-zinc-400">CRIT:</span> <b class="text-brand-main">${stats.crit}%</b></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <h4 class="text-xs font-bold uppercase tracking-wider text-zinc-400 mb-3 px-1">Select Opponent</h4>
+                        <div class="space-y-2.5">
+                            ${ARENA_BOSSES.map(boss => {
+                                const isGiant = boss.tierIdx > stats.stageIdx;
+                                return `
+                                    <div class="glass-card rounded-3xl p-4">
+                                        <div class="flex justify-between items-start gap-2 mb-1">
+                                            <div>
+                                                <span class="text-[10px] font-bold uppercase tracking-wider ${isGiant ? 'text-amber-400' : 'text-brand-main'}">${boss.tierLabel} • ${boss.hp} HP</span>
+                                                <h5 class="text-base font-bold text-white">${boss.name}</h5>
+                                            </div>
+                                            <span class="px-2.5 py-1 rounded-full bg-zinc-900 text-[11px] font-bold text-brand-main shrink-0">+${boss.reward} 🪙</span>
+                                        </div>
+                                        <p class="text-xs text-zinc-400 mb-3">${boss.desc}</p>
+                                        <button onclick="startBossBattle('${boss.id}')" class="w-full py-2.5 rounded-full bg-brand-main text-brand-contrast font-bold text-xs active:scale-95 transition-transform">
+                                            Challenge Boss
+                                        </button>
+                                    </div>
+                                `;
+                            }).join('')}
+                        </div>
+                    </div>
+                `;
+                if (typeof lucide !== 'undefined') lucide.createIcons();
+                return;
+            }
+
+            const b = activeBattle;
+            const bossPct = Math.round((b.bossHp / b.bossMaxHp) * 100);
+            const playerPct = Math.round((b.playerHp / b.playerMaxHp) * 100);
+
+            if (b.outcome) {
+                const won = b.outcome === 'win';
+                modal.innerHTML = `
+                    <div class="flex-1 flex flex-col items-center justify-center p-6 text-center">
+                        <div class="w-20 h-20 rounded-full ${won ? 'bg-brand-bg border-brand-main' : 'bg-zinc-900 border-zinc-700'} border flex items-center justify-center mb-5 pop-in">
+                            <i data-lucide="${won ? 'trophy' : 'shield-alert'}" class="w-10 h-10 ${won ? 'text-brand-main' : 'text-rose-400'}"></i>
+                        </div>
+                        <h2 class="text-3xl font-extrabold text-white mb-2">${won ? 'Victory!' : 'Defeated'}</h2>
+                        <p class="text-sm text-zinc-400 max-w-xs mb-6">
+                            ${won
+                                ? `You defeated ${b.boss.name} and earned +${b.boss.reward} FitCoins & +60 XP!`
+                                : `${b.boss.name} overwhelmed your guard. Complete workouts or equip gear in the Studio to power up!`}
+                        </p>
+                        <div class="w-full max-w-xs space-y-2.5">
+                            <button onclick="startBossBattle('${b.boss.id}')" class="w-full py-3.5 rounded-full bg-brand-main text-brand-contrast font-bold text-xs">
+                                Rematch
+                            </button>
+                            <button onclick="openBattleArena()" class="w-full py-3.5 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-300 font-bold text-xs">
+                                Back to Boss List
+                            </button>
+                        </div>
+                    </div>
+                `;
+                if (typeof lucide !== 'undefined') lucide.createIcons();
+                return;
+            }
+
+            modal.innerHTML = `
                 <div class="flex justify-between items-center px-5 py-4 border-b border-zinc-800">
-                    <span class="text-sm font-bold text-white">Arena Combat</span>
-                    <button onclick="openBattleArena()" class="px-4 py-1.5 rounded-full bg-zinc-900 text-xs font-bold text-zinc-400">Exit</button>
+                    <span class="text-xs font-bold uppercase tracking-wider text-brand-main">Arena Combat</span>
+                    <button onclick="openBattleArena()" class="px-3 py-1.5 rounded-full bg-zinc-900 text-xs font-bold text-zinc-400">Retreat</button>
                 </div>
 
                 <div class="flex-1 flex flex-col justify-between p-5">
                     <!-- Boss Card -->
-                    <div class="glass-card rounded-[2rem] p-5 border border-rose-500/30 ${shake && !b.won ? 'hit-shake' : ''}">
-                        <div class="flex justify-between items-center mb-2">
-                            <span class="text-base font-bold text-white">${b.boss.name}</span>
-                            <span class="text-xs font-bold text-rose-400">${b.bossHp} / ${b.bossMaxHp} HP</span>
+                    <div class="glass-card rounded-3xl p-4 border border-rose-500/30 ${b.shakeTarget === 'boss' ? 'hit-shake' : ''}">
+                        <div class="flex justify-between items-center mb-1.5">
+                            <span class="text-sm font-extrabold text-white">${b.boss.name}</span>
+                            <span class="text-xs font-bold text-rose-400">${b.bossHp}/${b.bossMaxHp} HP</span>
                         </div>
-                        <div class="w-full h-3 bg-zinc-900 rounded-full overflow-hidden">
+                        <div class="w-full h-2.5 bg-zinc-900 rounded-full overflow-hidden">
                             <div class="h-full bg-rose-500 transition-all duration-300" style="width: ${bossPct}%"></div>
                         </div>
                     </div>
 
-                    <!-- Fighter & Combat Log -->
-                    <div class="flex flex-col items-center my-4">
-                        <div class="${shake ? 'hit-shake' : ''}">${renderFighterSvg(148)}</div>
-                        <div class="glass-card rounded-2xl p-3.5 mt-3 w-full text-center text-xs font-medium text-zinc-200 border border-zinc-700/60">
-                            ${b.log}
+                    <!-- Fighter & Live Combat Log -->
+                    <div class="my-3 flex flex-col items-center">
+                        <div class="${b.shakeTarget === 'player' ? 'hit-shake' : ''}">
+                            ${renderFighterSvg(116)}
+                        </div>
+                        <div class="w-full glass-card rounded-2xl p-3 mt-3 max-h-28 overflow-y-auto space-y-1">
+                            ${b.logs.slice(0, 4).map((line, i) => `
+                                <p class="text-xs ${i === 0 ? 'text-white font-semibold' : 'text-zinc-500'}">${line}</p>
+                            `).join('')}
                         </div>
                     </div>
 
-                    <!-- Player Health & Controls -->
+                    <!-- Player Health & Tactical Moves -->
                     <div>
-                        <div class="glass-card rounded-[1.75rem] p-4 mb-4">
+                        <div class="glass-card rounded-3xl p-4 mb-3 border border-brand-main/30">
                             <div class="flex justify-between items-center mb-1.5">
-                                <span class="text-xs font-bold text-brand-main">${store.data.pet.name}</span>
-                                <span class="text-xs font-bold text-white">${b.playerHp} / ${b.playerMaxHp} HP</span>
+                                <span class="text-sm font-extrabold text-white">${store.data.pet.name}</span>
+                                <span class="text-xs font-bold text-brand-main">${b.playerHp}/${b.playerMaxHp} HP</span>
                             </div>
-                            <div class="w-full h-3 bg-zinc-900 rounded-full overflow-hidden">
-                                <div class="h-full bg-brand-main transition-all duration-300" style="width: ${pPct}%"></div>
+                            <div class="w-full h-2.5 bg-zinc-900 rounded-full overflow-hidden">
+                                <div class="h-full bg-brand-main transition-all duration-300" style="width: ${playerPct}%"></div>
                             </div>
                         </div>
 
-                        ${b.over ? `
-                            <button onclick="openBattleArena()" class="w-full py-4 rounded-full bg-brand-main text-brand-contrast font-bold text-sm shadow-lg">
-                                ${b.won ? 'Claim Victory & Return' : 'Back to Arena'}
+                        <div class="grid grid-cols-3 gap-2">
+                            <button onclick="executeBattleTurn('strike')" class="py-3.5 px-2 rounded-full bg-brand-main text-brand-contrast font-bold text-xs active:scale-95 transition-transform">
+                                Quick Strike
                             </button>
-                        ` : `
-                            <div class="grid grid-cols-3 gap-2.5">
-                                <button onclick="executeBattleTurn('strike')" class="py-3.5 px-2 rounded-full bg-brand-main text-brand-contrast font-bold text-xs active:scale-95 transition-transform flex items-center justify-center gap-1">
-                                    <i data-lucide="sword" class="w-3.5 h-3.5"></i>
-                                    <span>Strike</span>
-                                </button>
-                                <button onclick="executeBattleTurn('power')" class="py-3.5 px-2 rounded-full bg-zinc-800 border border-brand-main/40 text-brand-main font-bold text-xs active:scale-95 transition-transform flex items-center justify-center gap-1">
-                                    <i data-lucide="zap" class="w-3.5 h-3.5"></i>
-                                    <span>Power</span>
-                                </button>
-                                <button onclick="executeBattleTurn('heal')" ${b.healsLeft <= 0 ? 'disabled' : ''} class="py-3.5 px-2 rounded-full bg-zinc-900 border border-zinc-700 text-white font-bold text-xs disabled:opacity-40 active:scale-95 transition-transform flex items-center justify-center gap-1">
-                                    <i data-lucide="heart" class="w-3.5 h-3.5 text-rose-400"></i>
-                                    <span>Heal (${b.healsLeft})</span>
-                                </button>
-                            </div>
-                        `}
+                            <button onclick="executeBattleTurn('heavy')" ${b.heavyCooldown > 0 ? 'disabled' : ''} class="py-3.5 px-2 rounded-full ${b.heavyCooldown > 0 ? 'bg-zinc-900 text-zinc-600' : 'bg-zinc-800 text-white border border-zinc-700'} font-bold text-xs active:scale-95 transition-transform">
+                                ${b.heavyCooldown > 0 ? `Wait (${b.heavyCooldown}t)` : 'Heavy Smash'}
+                            </button>
+                            <button onclick="executeBattleTurn('guard')" class="py-3.5 px-2 rounded-full bg-zinc-900 border border-zinc-800 text-brand-main font-bold text-xs active:scale-95 transition-transform">
+                                Guard +Heal
+                            </button>
+                        </div>
                     </div>
                 </div>
             `;
             if (typeof lucide !== 'undefined') lucide.createIcons();
         }
 
-        // --- 11. WORKOUT SESSION & WARM-UP ENGINE ---
+        // --- 11. WORKOUT SESSION, TIMERS & DISTANCE TRACKER ENGINE ---
         let currentSession = null;
         let restTimerInterval = null;
+        let warmupTimerInterval = null;
+        let setTimerInterval = null;
+        let distanceTimerInterval = null;
+        let gpsWatchId = null;
+
+        function formatClock(totalSec) {
+            const safe = Math.max(0, Math.floor(totalSec || 0));
+            const mins = Math.floor(safe / 60);
+            const secs = String(safe % 60).padStart(2, '0');
+            return `${String(mins).padStart(2, '0')}:${secs}`;
+        }
+
+        function playTimerChime() {
+            try {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (!AudioCtx) return;
+                const ctx = new AudioCtx();
+                const now = ctx.currentTime;
+                [660, 880].forEach((freq, idx) => {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(freq, now + idx * 0.16);
+                    gain.gain.setValueAtTime(0.14, now + idx * 0.16);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.16 + 0.25);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(now + idx * 0.16);
+                    osc.stop(now + idx * 0.16 + 0.26);
+                });
+            } catch (e) {}
+        }
+
+        function calculateHaversineKm(lat1, lon1, lat2, lon2) {
+            const toRad = (deg) => (deg * Math.PI) / 180;
+            const R = 6371;
+            const dLat = toRad(lat2 - lat1);
+            const dLon = toRad(lon2 - lon1);
+            const a =
+                Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+                Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) *
+                Math.sin(dLon / 2) * Math.sin(dLon / 2);
+            const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+            return R * c;
+        }
+
+        function clearAllExerciseTimers() {
+            clearInterval(warmupTimerInterval);
+            clearInterval(setTimerInterval);
+            clearInterval(distanceTimerInterval);
+            if (gpsWatchId !== null && navigator.geolocation) {
+                navigator.geolocation.clearWatch(gpsWatchId);
+                gpsWatchId = null;
+            }
+        }
 
         function startWorkoutSession(dayNum) {
             const plan = SCHEDULE.find(s => s.day === dayNum);
             if (!plan || !plan.exercises) return;
+
+            clearAllExerciseTimers();
+            clearInterval(restTimerInterval);
 
             const diff = store.data.difficulty || 'steady';
             const stageObj = STAGES.find(s => s.id === diff) || STAGES[2];
@@ -1859,9 +1940,20 @@
                     target: ex.target,
                     desc: ex.desc,
                     alt: ex.alt,
+                    mode: ex.mode || 'reps',
                     sets: lvl.sets,
                     repsLabel: lvl.label,
-                    completedSets: 0
+                    durationSec: lvl.durationSec || 0,
+                    targetKm: lvl.targetKm || 0,
+                    completedSets: 0,
+                    timerRemaining: lvl.durationSec || 0,
+                    timerRunning: false,
+                    timerDone: false,
+                    distanceKm: 0,
+                    elapsedSec: 0,
+                    trackingActive: false,
+                    gpsStatus: 'Ready',
+                    lastCoords: null
                 };
             });
 
@@ -1872,6 +1964,9 @@
                 difficulty: diff,
                 restSec: stageObj.restSec,
                 warmupDone: false,
+                warmupStepIdx: 0,
+                warmupRemaining: WARMUP_STEPS[0].seconds,
+                warmupRunning: false,
                 exIndex: 0,
                 exercises,
                 resting: false,
@@ -1884,15 +1979,270 @@
             renderWorkoutSession();
         }
 
+        // Warm-up timer controls
+        function toggleWarmupTimer() {
+            if (!currentSession || currentSession.warmupDone) return;
+            if (currentSession.warmupRunning) {
+                clearInterval(warmupTimerInterval);
+                currentSession.warmupRunning = false;
+                renderWorkoutSession();
+                return;
+            }
+            currentSession.warmupRunning = true;
+            renderWorkoutSession();
+
+            clearInterval(warmupTimerInterval);
+            warmupTimerInterval = setInterval(() => {
+                if (!currentSession || currentSession.warmupDone) {
+                    clearInterval(warmupTimerInterval);
+                    return;
+                }
+                currentSession.warmupRemaining--;
+                if (currentSession.warmupRemaining <= 0) {
+                    playTimerChime();
+                    if (currentSession.warmupStepIdx < WARMUP_STEPS.length - 1) {
+                        currentSession.warmupStepIdx++;
+                        currentSession.warmupRemaining = WARMUP_STEPS[currentSession.warmupStepIdx].seconds;
+                        renderWorkoutSession();
+                    } else {
+                        clearInterval(warmupTimerInterval);
+                        currentSession.warmupRunning = false;
+                        currentSession.warmupRemaining = 0;
+                        renderWorkoutSession();
+                        showNotification("Warm-up finished! Ready to start.");
+                    }
+                } else {
+                    const clockEl = document.getElementById('warmup-clock-display');
+                    const barEl = document.getElementById('warmup-bar-display');
+                    const total = WARMUP_STEPS[currentSession.warmupStepIdx].seconds;
+                    if (clockEl) clockEl.textContent = formatClock(currentSession.warmupRemaining);
+                    if (barEl) barEl.style.width = `${Math.round(((total - currentSession.warmupRemaining) / total) * 100)}%`;
+                }
+            }, 1000);
+        }
+
+        function selectWarmupStep(idx) {
+            if (!currentSession || !WARMUP_STEPS[idx]) return;
+            clearInterval(warmupTimerInterval);
+            currentSession.warmupRunning = false;
+            currentSession.warmupStepIdx = idx;
+            currentSession.warmupRemaining = WARMUP_STEPS[idx].seconds;
+            renderWorkoutSession();
+        }
+
         function completeWarmup() {
             if (!currentSession) return;
+            clearInterval(warmupTimerInterval);
+            currentSession.warmupRunning = false;
             currentSession.warmupDone = true;
             renderWorkoutSession();
         }
 
-        function completeSet() {
+        // Timed exercise set countdown controls (Plank, Wall Sits, High Knees)
+        function toggleSetTimer() {
             if (!currentSession) return;
             const ex = currentSession.exercises[currentSession.exIndex];
+            if (!ex || ex.mode !== 'timer') return;
+
+            if (ex.timerRunning) {
+                clearInterval(setTimerInterval);
+                ex.timerRunning = false;
+                renderWorkoutSession();
+                return;
+            }
+
+            if (ex.timerRemaining <= 0) {
+                ex.timerRemaining = ex.durationSec;
+                ex.timerDone = false;
+            }
+            ex.timerRunning = true;
+            renderWorkoutSession();
+
+            clearInterval(setTimerInterval);
+            setTimerInterval = setInterval(() => {
+                if (!currentSession) {
+                    clearInterval(setTimerInterval);
+                    return;
+                }
+                const activeEx = currentSession.exercises[currentSession.exIndex];
+                if (!activeEx || !activeEx.timerRunning) {
+                    clearInterval(setTimerInterval);
+                    return;
+                }
+                activeEx.timerRemaining--;
+                if (activeEx.timerRemaining <= 0) {
+                    clearInterval(setTimerInterval);
+                    activeEx.timerRemaining = 0;
+                    activeEx.timerRunning = false;
+                    activeEx.timerDone = true;
+                    playTimerChime();
+                    renderWorkoutSession();
+                    showNotification(`${activeEx.name} timer complete!`);
+                } else {
+                    const clockEl = document.getElementById('set-timer-clock');
+                    const barEl = document.getElementById('set-timer-bar');
+                    if (clockEl) clockEl.textContent = formatClock(activeEx.timerRemaining);
+                    if (barEl) {
+                        const pct = Math.round(((activeEx.durationSec - activeEx.timerRemaining) / Math.max(1, activeEx.durationSec)) * 100);
+                        barEl.style.width = `${pct}%`;
+                    }
+                }
+            }, 1000);
+        }
+
+        function resetSetTimer() {
+            if (!currentSession) return;
+            const ex = currentSession.exercises[currentSession.exIndex];
+            if (!ex || ex.mode !== 'timer') return;
+            clearInterval(setTimerInterval);
+            ex.timerRunning = false;
+            ex.timerDone = false;
+            ex.timerRemaining = ex.durationSec;
+            renderWorkoutSession();
+        }
+
+        // Jogging distance & GPS tracker controls
+        function toggleDistanceTracker() {
+            if (!currentSession) return;
+            const ex = currentSession.exercises[currentSession.exIndex];
+            if (!ex || ex.mode !== 'distance') return;
+
+            if (ex.trackingActive) {
+                clearInterval(distanceTimerInterval);
+                if (gpsWatchId !== null && navigator.geolocation) {
+                    navigator.geolocation.clearWatch(gpsWatchId);
+                    gpsWatchId = null;
+                }
+                ex.trackingActive = false;
+                ex.lastCoords = null;
+                ex.gpsStatus = 'Paused';
+                renderWorkoutSession();
+                return;
+            }
+
+            ex.trackingActive = true;
+            ex.gpsStatus = navigator.geolocation ? 'Locating GPS...' : 'Manual Timer';
+            renderWorkoutSession();
+
+            clearInterval(distanceTimerInterval);
+            distanceTimerInterval = setInterval(() => {
+                if (!currentSession) {
+                    clearInterval(distanceTimerInterval);
+                    return;
+                }
+                const activeEx = currentSession.exercises[currentSession.exIndex];
+                if (!activeEx || !activeEx.trackingActive) {
+                    clearInterval(distanceTimerInterval);
+                    return;
+                }
+                activeEx.elapsedSec++;
+                const timeEl = document.getElementById('run-elapsed-display');
+                const paceEl = document.getElementById('run-pace-display');
+                if (timeEl) timeEl.textContent = formatClock(activeEx.elapsedSec);
+                if (paceEl) paceEl.textContent = formatRunPace(activeEx.distanceKm, activeEx.elapsedSec);
+            }, 1000);
+
+            if (navigator.geolocation) {
+                gpsWatchId = navigator.geolocation.watchPosition(
+                    (pos) => {
+                        if (!currentSession) return;
+                        const activeEx = currentSession.exercises[currentSession.exIndex];
+                        if (!activeEx || !activeEx.trackingActive) return;
+
+                        const { latitude, longitude, accuracy } = pos.coords;
+                        activeEx.gpsStatus = 'GPS Active';
+
+                        if (accuracy && accuracy > 45) {
+                            const statusEl = document.getElementById('run-gps-status');
+                            if (statusEl) statusEl.textContent = activeEx.gpsStatus;
+                            return;
+                        }
+
+                        if (activeEx.lastCoords) {
+                            const deltaKm = calculateHaversineKm(
+                                activeEx.lastCoords.lat,
+                                activeEx.lastCoords.lon,
+                                latitude,
+                                longitude
+                            );
+                            // Filter GPS drift (<4m) and unrealistic jumps (>80m per tick)
+                            if (deltaKm >= 0.004 && deltaKm <= 0.08) {
+                                const prevKm = activeEx.distanceKm;
+                                activeEx.distanceKm = Number((activeEx.distanceKm + deltaKm).toFixed(3));
+                                if (prevKm < activeEx.targetKm && activeEx.distanceKm >= activeEx.targetKm) {
+                                    playTimerChime();
+                                    showNotification(`Target ${activeEx.targetKm.toFixed(1)} km reached!`);
+                                }
+                            }
+                        }
+                        activeEx.lastCoords = { lat: latitude, lon: longitude };
+                        updateDistanceTrackerUI(activeEx);
+                    },
+                    () => {
+                        if (!currentSession) return;
+                        const activeEx = currentSession.exercises[currentSession.exIndex];
+                        if (activeEx) {
+                            activeEx.gpsStatus = 'Manual / Indoor Mode';
+                            const statusEl = document.getElementById('run-gps-status');
+                            if (statusEl) statusEl.textContent = activeEx.gpsStatus;
+                        }
+                    },
+                    { enableHighAccuracy: true, maximumAge: 3000, timeout: 10000 }
+                );
+            }
+        }
+
+        function adjustRunDistance(deltaKm) {
+            if (!currentSession) return;
+            const ex = currentSession.exercises[currentSession.exIndex];
+            if (!ex || ex.mode !== 'distance') return;
+            const prevKm = ex.distanceKm;
+            ex.distanceKm = Math.max(0, Number((ex.distanceKm + deltaKm).toFixed(2)));
+            if (prevKm < ex.targetKm && ex.distanceKm >= ex.targetKm) {
+                playTimerChime();
+                showNotification(`Target ${ex.targetKm.toFixed(1)} km reached!`);
+            }
+            updateDistanceTrackerUI(ex);
+        }
+
+        function formatRunPace(km, elapsedSec) {
+            if (!km || km < 0.05 || !elapsedSec) return `--'--"/km`;
+            const secPerKm = Math.round(elapsedSec / km);
+            const mins = Math.floor(secPerKm / 60);
+            const secs = String(secPerKm % 60).padStart(2, '0');
+            return `${mins}'${secs}"/km`;
+        }
+
+        function updateDistanceTrackerUI(ex) {
+            const distEl = document.getElementById('run-distance-display');
+            const metricDistEl = document.getElementById('run-metric-dist');
+            const barEl = document.getElementById('run-distance-bar');
+            const paceEl = document.getElementById('run-pace-display');
+            const statusEl = document.getElementById('run-gps-status');
+            const finishBtnEl = document.getElementById('finish-run-label');
+
+            if (distEl) distEl.textContent = ex.distanceKm.toFixed(2);
+            if (metricDistEl) metricDistEl.textContent = `${ex.distanceKm.toFixed(2)} km`;
+            if (barEl) {
+                const pct = Math.min(100, Math.round((ex.distanceKm / Math.max(0.1, ex.targetKm)) * 100));
+                barEl.style.width = `${pct}%`;
+            }
+            if (paceEl) paceEl.textContent = formatRunPace(ex.distanceKm, ex.elapsedSec);
+            if (statusEl) statusEl.textContent = ex.gpsStatus;
+            if (finishBtnEl) {
+                finishBtnEl.textContent = ex.distanceKm > 0
+                    ? `Complete Run (${ex.distanceKm.toFixed(2)} km)`
+                    : `Complete Run (${ex.targetKm.toFixed(1)} km Target)`;
+            }
+        }
+
+        function completeSet() {
+            if (!currentSession) return;
+            clearAllExerciseTimers();
+
+            const ex = currentSession.exercises[currentSession.exIndex];
+            ex.timerRunning = false;
+            ex.trackingActive = false;
             ex.completedSets++;
 
             if (ex.completedSets >= ex.sets) {
@@ -1903,6 +2253,10 @@
                     finishWorkout();
                 }
             } else {
+                if (ex.mode === 'timer') {
+                    ex.timerRemaining = ex.durationSec;
+                    ex.timerDone = false;
+                }
                 startRestTimer(currentSession.restSec);
             }
         }
@@ -1920,6 +2274,7 @@
                 }
                 currentSession.restRemaining--;
                 if (currentSession.restRemaining <= 0) {
+                    playTimerChime();
                     skipRest();
                 } else {
                     const timerEl = document.getElementById('rest-timer-display');
@@ -1953,6 +2308,7 @@
 
         function closeWorkoutSession() {
             clearInterval(restTimerInterval);
+            clearAllExerciseTimers();
             currentSession = null;
             const overlay = document.getElementById('workout-session');
             overlay.classList.add('hidden');
@@ -1964,6 +2320,9 @@
             if (!currentSession) return;
 
             if (!currentSession.warmupDone) {
+                const activeWarmup = WARMUP_STEPS[currentSession.warmupStepIdx] || WARMUP_STEPS[0];
+                const warmupPct = Math.round(((activeWarmup.seconds - currentSession.warmupRemaining) / activeWarmup.seconds) * 100);
+
                 overlay.innerHTML = `
                     <div class="flex justify-between items-center px-5 py-4 border-b border-zinc-800">
                         <div>
@@ -1973,20 +2332,40 @@
                         <button onclick="confirmExitWorkout()" class="p-2 rounded-full bg-zinc-900 text-zinc-400"><i data-lucide="x" class="w-5 h-5"></i></button>
                     </div>
                     <div class="flex-1 overflow-y-auto p-5 hide-scrollbar">
-                        <div class="glass-card rounded-[1.75rem] p-4 mb-4 border border-amber-500/30 bg-amber-950/20 flex items-start gap-2.5">
-                            <i data-lucide="alert-triangle" class="w-4 h-4 text-amber-400 shrink-0 mt-0.5"></i>
-                            <p class="text-xs text-amber-300 font-medium">Safety Note: Move smoothly with control. Stop immediately if you feel sharp pain, dizziness, or unusual shortness of breath.</p>
+                        <!-- Interactive Warm-Up Timer Card -->
+                        <div class="glass-card rounded-[1.75rem] p-5 mb-4 border border-brand-main/30 text-center">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-brand-main">Move ${currentSession.warmupStepIdx + 1} of ${WARMUP_STEPS.length} • ${activeWarmup.name}</span>
+                            <div id="warmup-clock-display" class="text-5xl font-extrabold text-white my-2 tracking-tight">${formatClock(currentSession.warmupRemaining)}</div>
+                            <div class="w-full h-1.5 bg-zinc-900 rounded-full overflow-hidden mb-4">
+                                <div id="warmup-bar-display" class="h-full bg-brand-main transition-all duration-300" style="width: ${warmupPct}%"></div>
+                            </div>
+                            <div class="flex justify-center gap-2.5">
+                                <button onclick="toggleWarmupTimer()" class="px-6 py-2.5 rounded-full bg-brand-main text-brand-contrast font-bold text-xs active:scale-95 transition-transform inline-flex items-center gap-1.5">
+                                    <i data-lucide="${currentSession.warmupRunning ? 'pause' : 'play'}" class="w-3.5 h-3.5"></i>
+                                    <span>${currentSession.warmupRunning ? 'Pause Timer' : 'Start Warm-Up Timer'}</span>
+                                </button>
+                                ${currentSession.warmupStepIdx < WARMUP_STEPS.length - 1 ? `
+                                    <button onclick="selectWarmupStep(${currentSession.warmupStepIdx + 1})" class="px-4 py-2.5 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-300 font-bold text-xs active:scale-95 transition-transform">
+                                        Next Move
+                                    </button>
+                                ` : ''}
+                            </div>
                         </div>
-                        <h4 class="text-xs font-bold uppercase tracking-wider text-zinc-400 mb-3">3-Minute Mobility Prep</h4>
-                        <div class="space-y-3 mb-6">
+
+                        <div class="glass-card rounded-2xl p-3.5 mb-4 border border-amber-500/30 bg-amber-950/20 flex items-start gap-2.5">
+                            <i data-lucide="alert-triangle" class="w-4 h-4 text-amber-400 shrink-0 mt-0.5"></i>
+                            <p class="text-xs text-amber-300 font-medium">Move smoothly with control. Stop immediately if you feel sharp pain or dizziness.</p>
+                        </div>
+
+                        <div class="space-y-2.5 mb-6">
                             ${WARMUP_STEPS.map((w, i) => `
-                                <div class="glass-card rounded-[1.5rem] p-4">
+                                <button onclick="selectWarmupStep(${i})" class="w-full text-left glass-card rounded-2xl p-3.5 transition-all ${i === currentSession.warmupStepIdx ? 'border border-brand-main/60' : 'opacity-75'}">
                                     <div class="flex justify-between items-center mb-1">
                                         <span class="text-sm font-bold text-white">${i + 1}. ${w.name}</span>
                                         <span class="text-xs font-bold text-brand-main">${w.duration}</span>
                                     </div>
                                     <p class="text-xs text-zinc-400">${w.tip}</p>
-                                </div>
+                                </button>
                             `).join('')}
                         </div>
                     </div>
@@ -2026,6 +2405,87 @@
                 return;
             }
 
+            // Build mode-specific interactive widget (Timer for holds/intervals, Distance Tracker for jogging)
+            let interactiveWidgetHtml = '';
+            if (ex.mode === 'timer') {
+                const timerPct = Math.round(((ex.durationSec - ex.timerRemaining) / Math.max(1, ex.durationSec)) * 100);
+                interactiveWidgetHtml = `
+                    <div class="glass-card rounded-[1.75rem] p-5 mb-4 border ${ex.timerDone ? 'border-brand-main bg-brand-bg/20' : 'border-zinc-800'} text-center">
+                        <div class="flex justify-between items-center mb-1">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-brand-main">Set Countdown Timer</span>
+                            <span class="text-[11px] font-bold text-zinc-400">${ex.timerDone ? 'Done!' : ex.timerRunning ? 'Active' : 'Ready'}</span>
+                        </div>
+                        <div id="set-timer-clock" class="text-6xl font-extrabold text-white my-3 tracking-tight">${formatClock(ex.timerRemaining)}</div>
+                        <div class="w-full h-2 bg-zinc-900 rounded-full overflow-hidden mb-4">
+                            <div id="set-timer-bar" class="h-full bg-brand-main transition-all duration-300" style="width: ${timerPct}%"></div>
+                        </div>
+                        <div class="flex justify-center gap-2.5">
+                            <button onclick="toggleSetTimer()" class="flex-1 py-3 px-4 rounded-full ${ex.timerRunning ? 'bg-zinc-800 text-brand-main border border-brand-main/40' : 'bg-brand-main text-brand-contrast'} font-bold text-xs active:scale-95 transition-transform inline-flex items-center justify-center gap-1.5">
+                                <i data-lucide="${ex.timerRunning ? 'pause' : 'play'}" class="w-4 h-4"></i>
+                                <span>${ex.timerRunning ? 'Pause' : ex.timerDone ? 'Restart Timer' : 'Start Timer'}</span>
+                            </button>
+                            <button onclick="resetSetTimer()" class="px-4 py-3 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-300 font-bold text-xs active:scale-95 transition-transform">
+                                Reset
+                            </button>
+                        </div>
+                    </div>
+                `;
+            } else if (ex.mode === 'distance') {
+                const runPct = Math.min(100, Math.round((ex.distanceKm / Math.max(0.1, ex.targetKm)) * 100));
+                interactiveWidgetHtml = `
+                    <div class="glass-card rounded-[1.75rem] p-5 mb-4 border border-brand-main/35">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-brand-main">Distance & Run Tracker</span>
+                            <span id="run-gps-status" class="px-2.5 py-0.5 rounded-full bg-zinc-900 border border-zinc-800 text-[10px] font-bold text-zinc-300">${ex.gpsStatus}</span>
+                        </div>
+
+                        <div class="text-center my-2">
+                            <div class="inline-flex items-baseline gap-1.5">
+                                <span id="run-distance-display" class="text-5xl font-extrabold text-white tracking-tight">${ex.distanceKm.toFixed(2)}</span>
+                                <span class="text-sm font-bold text-zinc-400">/ ${ex.targetKm.toFixed(1)} km</span>
+                            </div>
+                        </div>
+
+                        <div class="w-full h-2 bg-zinc-900 rounded-full overflow-hidden mb-4">
+                            <div id="run-distance-bar" class="h-full bg-brand-main transition-all duration-300" style="width: ${runPct}%"></div>
+                        </div>
+
+                        <div class="grid grid-cols-3 gap-2 text-center mb-4">
+                            <div class="bg-zinc-900/80 rounded-2xl py-2.5">
+                                <p class="text-[10px] text-zinc-400 uppercase font-bold">Distance</p>
+                                <p id="run-metric-dist" class="text-xs font-extrabold text-white mt-0.5">${ex.distanceKm.toFixed(2)} km</p>
+                            </div>
+                            <div class="bg-zinc-900/80 rounded-2xl py-2.5">
+                                <p class="text-[10px] text-zinc-400 uppercase font-bold">Duration</p>
+                                <p id="run-elapsed-display" class="text-xs font-extrabold text-brand-main mt-0.5">${formatClock(ex.elapsedSec)}</p>
+                            </div>
+                            <div class="bg-zinc-900/80 rounded-2xl py-2.5">
+                                <p class="text-[10px] text-zinc-400 uppercase font-bold">Avg Pace</p>
+                                <p id="run-pace-display" class="text-xs font-extrabold text-white mt-0.5">${formatRunPace(ex.distanceKm, ex.elapsedSec)}</p>
+                            </div>
+                        </div>
+
+                        <button onclick="toggleDistanceTracker()" class="w-full py-3.5 rounded-full ${ex.trackingActive ? 'bg-zinc-800 text-brand-main border border-brand-main/40' : 'bg-brand-main text-brand-contrast'} font-bold text-xs active:scale-95 transition-transform flex items-center justify-center gap-2 mb-3">
+                            <i data-lucide="${ex.trackingActive ? 'pause' : 'navigation'}" class="w-4 h-4"></i>
+                            <span>${ex.trackingActive ? 'Pause GPS & Timer' : ex.elapsedSec > 0 ? 'Resume GPS & Timer' : 'Start GPS & Timer'}</span>
+                        </button>
+
+                        <div class="flex items-center justify-between gap-2 pt-2 border-t border-zinc-800/80">
+                            <span class="text-[11px] text-zinc-400 font-medium">Manual adjust:</span>
+                            <div class="flex gap-1.5">
+                                <button onclick="adjustRunDistance(-0.1)" class="px-3 py-1.5 rounded-full bg-zinc-900 border border-zinc-800 text-[11px] font-bold text-zinc-300 active:scale-95">-0.1</button>
+                                <button onclick="adjustRunDistance(0.1)" class="px-3 py-1.5 rounded-full bg-zinc-900 border border-zinc-800 text-[11px] font-bold text-brand-main active:scale-95">+0.1 km</button>
+                                <button onclick="adjustRunDistance(0.5)" class="px-3 py-1.5 rounded-full bg-zinc-900 border border-zinc-800 text-[11px] font-bold text-brand-main active:scale-95">+0.5 km</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            const primaryButtonText = ex.mode === 'distance'
+                ? (ex.distanceKm > 0 ? `Complete Run (${ex.distanceKm.toFixed(2)} km)` : `Complete Run (${ex.targetKm.toFixed(1)} km Target)`)
+                : `Complete Set ${ex.completedSets + 1} of ${ex.sets}`;
+
             overlay.innerHTML = `
                 <div class="px-5 py-4 border-b border-zinc-800">
                     <div class="flex justify-between items-center mb-3">
@@ -2041,9 +2501,11 @@
                     <span class="inline-block px-3 py-1 rounded-full bg-brand-bg text-brand-main text-[11px] font-bold mb-2">${ex.target}</span>
                     <h2 class="text-2xl font-extrabold text-white mb-4">${ex.name}</h2>
 
-                    <div class="grid grid-cols-2 gap-3 mb-5">
+                    ${interactiveWidgetHtml}
+
+                    <div class="grid grid-cols-2 gap-3 mb-4">
                         <div class="glass-card rounded-[1.5rem] p-4 text-center">
-                            <p class="text-[11px] text-zinc-400 uppercase font-bold">Current Set</p>
+                            <p class="text-[11px] text-zinc-400 uppercase font-bold">${ex.mode === 'distance' ? 'Session' : 'Current Set'}</p>
                             <p class="text-2xl font-extrabold text-white mt-1">${ex.completedSets + 1} <span class="text-sm text-zinc-500">/ ${ex.sets}</span></p>
                         </div>
                         <div class="glass-card rounded-[1.5rem] p-4 text-center">
@@ -2065,7 +2527,7 @@
                 <div class="p-5 border-t border-zinc-800 bg-zinc-950">
                     <button onclick="completeSet()" class="w-full py-4 rounded-full bg-brand-main text-brand-contrast font-bold text-sm shadow-lg shadow-brand-main/20 active:scale-95 transition-transform flex items-center justify-center gap-2">
                         <i data-lucide="check-circle" class="w-5 h-5"></i>
-                        <span>Complete Set ${ex.completedSets + 1} of ${ex.sets}</span>
+                        <span id="finish-run-label">${primaryButtonText}</span>
                     </button>
                 </div>
             `;
@@ -2074,6 +2536,7 @@
 
         function finishWorkout() {
             clearInterval(restTimerInterval);
+            clearAllExerciseTimers();
             if (!currentSession) return;
 
             const todayStr = store.getTodayStr();
@@ -2089,11 +2552,23 @@
                     title: currentSession.title,
                     type: currentSession.type,
                     difficulty: currentSession.difficulty,
-                    exercises: currentSession.exercises.map(e => ({
-                        name: e.name,
-                        sets: e.sets,
-                        reps: e.repsLabel
-                    })),
+                    exercises: currentSession.exercises.map(e => {
+                        if (e.mode === 'distance') {
+                            const finalKm = e.distanceKm > 0 ? Number(e.distanceKm.toFixed(2)) : e.targetKm;
+                            return {
+                                name: e.name,
+                                sets: e.sets,
+                                reps: `${finalKm} km`,
+                                loggedKm: finalKm,
+                                durationSec: e.elapsedSec || 0
+                            };
+                        }
+                        return {
+                            name: e.name,
+                            sets: e.sets,
+                            reps: e.repsLabel
+                        };
+                    }),
                     kudos: 1
                 });
 
@@ -2678,11 +3153,13 @@
                         : recentWorkouts.map(item => {
                             const w = item.data;
                             const dLabel = new Date(w.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+                            const runEx = (w.exercises || []).find(e => typeof e.loggedKm === 'number');
+                            const extraInfo = runEx ? ` • ${runEx.loggedKm} km` : '';
                             return `
                                 <div class="glass-card rounded-2xl p-3.5 flex items-center justify-between gap-3">
                                     <div class="min-w-0">
                                         <p class="text-sm font-bold text-white truncate">${w.title}</p>
-                                        <p class="text-[11px] text-zinc-400">${dLabel} • ${(w.difficulty || 'steady').toUpperCase()}</p>
+                                        <p class="text-[11px] text-zinc-400">${dLabel} • ${(w.difficulty || 'steady').toUpperCase()}${extraInfo}</p>
                                     </div>
                                     <button onclick="toggleWorkoutKudos(${item.idx})" class="px-3 py-1.5 rounded-full bg-zinc-900 text-[11px] font-bold text-brand-main shrink-0 active:scale-95 transition-transform">
                                         👏 ${w.kudos || 1}
