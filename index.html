@@ -177,6 +177,7 @@
         <div id="pet-modal" class="fixed inset-0 bg-zinc-950 z-[70] hidden flex-col w-full max-w-md mx-auto slide-up-modal ios-safe-modal"></div>
         <div id="battle-modal" class="fixed inset-0 bg-zinc-950 z-[75] hidden flex-col w-full max-w-md mx-auto slide-up-modal ios-safe-modal"></div>
         <div id="checkin-modal" class="fixed inset-0 bg-zinc-950 z-[80] hidden flex-col w-full max-w-md mx-auto slide-up-modal ios-safe-modal"></div>
+        <div id="coach-modal" class="fixed inset-0 bg-zinc-950 z-[82] hidden flex-col w-full max-w-md mx-auto slide-up-modal ios-safe-modal"></div>
         <div id="guide-modal" class="fixed inset-0 bg-zinc-950 z-[85] hidden flex-col w-full max-w-md mx-auto slide-up-modal ios-safe-modal"></div>
         <div id="custom-dialog" class="fixed inset-0 bg-black/80 backdrop-blur-md z-[110] hidden items-center justify-center p-6 w-full max-w-md mx-auto"></div>
         <div id="toast-banner" class="fixed top-[calc(env(safe-area-inset-top)+0.75rem)] left-1/2 -translate-x-1/2 z-[120] hidden max-w-[360px] w-[calc(100%-2.5rem)] glass-card border border-brand-main/50 rounded-full px-5 py-3 text-xs font-bold text-white shadow-2xl items-center gap-2.5 pop-in"></div>
@@ -613,6 +614,7 @@
             theme: 'lemon',
             workouts: [],
             checkIns: [],
+            coachHistory: [],
             achievements: [],
             profilePic: null,
             coins: 150,
@@ -644,6 +646,7 @@
                     try {
                         this.data = JSON.parse(saved);
                         if (!Array.isArray(this.data.checkIns)) this.data.checkIns = [];
+                        if (!Array.isArray(this.data.coachHistory)) this.data.coachHistory = [];
                         if (!Array.isArray(this.data.workouts)) this.data.workouts = [];
                         if (!Array.isArray(this.data.achievements)) this.data.achievements = [];
                         if (!this.data.theme) this.data.theme = 'lemon';
@@ -3193,26 +3196,54 @@
                             </div>
                         </div>
 
-                        <div class="glass-card rounded-2xl p-3.5 mb-4 border border-amber-500/30 bg-amber-950/20 flex items-start gap-2.5">
-                            <i data-lucide="alert-triangle" class="w-4 h-4 text-amber-400 shrink-0 mt-0.5"></i>
-                            <p class="text-xs text-amber-300 font-medium">Move smoothly with control. Stop immediately if you feel sharp pain or dizziness.</p>
-                        </div>
-
-                        <div class="space-y-2.5 mb-6">
-                            ${WARMUP_STEPS.map((w, i) => `
-                                <button onclick="selectWarmupStep(${i})" class="w-full text-left glass-card rounded-2xl p-3.5 transition-all ${i === currentSession.warmupStepIdx ? 'border border-brand-main/60' : 'opacity-75'}">
-                                    <div class="flex justify-between items-center mb-1">
-                                        <span class="text-sm font-bold text-white">${i + 1}. ${w.name}</span>
-                                        <span class="text-xs font-bold text-brand-main">${w.duration}</span>
-                                    </div>
-                                    <p class="text-xs text-zinc-400">${w.tip}</p>
-                                </button>
-                            `).join('')}
+                        <!-- Warm-Up Steps List -->
+                        <div class="space-y-2 mb-4">
+                            ${WARMUP_STEPS.map((step, idx) => {
+                                const isCurrent = idx === currentSession.warmupStepIdx;
+                                const isDone = idx < currentSession.warmupStepIdx;
+                                return `
+                                    <button onclick="selectWarmupStep(${idx})" class="w-full glass-card rounded-2xl p-3.5 text-left border ${isCurrent ? 'border-brand-main/50 bg-brand-bg/20' : 'border-zinc-800/80'} transition-all">
+                                        <div class="flex justify-between items-center mb-1">
+                                            <span class="text-xs font-bold ${isCurrent ? 'text-brand-main' : isDone ? 'text-zinc-500 line-through' : 'text-white'}">${idx + 1}. ${step.name}</span>
+                                            <span class="text-[11px] font-semibold text-zinc-400">${step.duration}</span>
+                                        </div>
+                                        <p class="text-[11px] text-zinc-400 leading-relaxed">${step.tip}</p>
+                                    </button>
+                                `;
+                            }).join('')}
                         </div>
                     </div>
                     <div class="p-5 border-t border-zinc-800 bg-zinc-950">
-                        <button onclick="completeWarmup()" class="w-full py-4 rounded-full bg-brand-main text-brand-contrast font-bold text-sm shadow-lg shadow-brand-main/20 active:scale-95 transition-transform">
-                            Warm-Up Complete • Start Exercises
+                        <button onclick="completeWarmup()" class="w-full py-4 rounded-full bg-brand-main text-brand-contrast font-bold text-sm active:scale-95 transition-transform">
+                            Start Exercises
+                        </button>
+                    </div>
+                `;
+                if (typeof lucide !== 'undefined') lucide.createIcons();
+                return;
+            }
+
+            if (currentSession.resting) {
+                const nextEx = currentSession.exercises[currentSession.exIndex];
+                overlay.innerHTML = `
+                    <div class="flex justify-between items-center px-5 py-4 border-b border-zinc-800">
+                        <span class="text-xs font-bold uppercase tracking-wider text-brand-main">Recovery Rest</span>
+                        <button onclick="confirmExitWorkout()" class="p-2 rounded-full bg-zinc-900 text-zinc-400"><i data-lucide="x" class="w-5 h-5"></i></button>
+                    </div>
+                    <div class="flex-1 flex flex-col items-center justify-center p-6 text-center">
+                        <span class="text-xs font-semibold text-zinc-400 mb-2">Catch your breath & shake out tension</span>
+                        <div id="rest-timer-display" class="text-6xl font-extrabold text-brand-main tracking-tight my-3">${currentSession.restRemaining}s</div>
+                        <div class="flex gap-2.5 mb-8">
+                            <button onclick="adjustRest(-15)" class="px-4 py-2 rounded-full bg-zinc-900 border border-zinc-800 text-xs font-bold text-zinc-300">-15s</button>
+                            <button onclick="adjustRest(15)" class="px-4 py-2 rounded-full bg-zinc-900 border border-zinc-800 text-xs font-bold text-zinc-300">+15s</button>
+                        </div>
+                        <div class="glass-card rounded-3xl p-4 w-full max-w-xs mb-8 border border-zinc-800">
+                            <p class="text-[10px] font-bold uppercase tracking-wider text-zinc-500 mb-1">Up Next</p>
+                            <p class="text-sm font-bold text-white">${nextEx.name}</p>
+                            <p class="text-xs text-brand-main font-semibold mt-0.5">Set ${nextEx.completedSets + 1} of ${nextEx.sets} • ${nextEx.repsLabel}</p>
+                        </div>
+                        <button onclick="skipRest()" class="w-full max-w-xs py-4 rounded-full bg-brand-main text-brand-contrast font-bold text-sm active:scale-95 transition-transform">
+                            Skip Rest
                         </button>
                     </div>
                 `;
@@ -3221,51 +3252,27 @@
             }
 
             const ex = currentSession.exercises[currentSession.exIndex];
-            const progressPct = Math.round(((currentSession.exIndex) / currentSession.exercises.length) * 100);
+            const totalSets = currentSession.exercises.reduce((sum, item) => sum + item.sets, 0);
+            const doneSets = currentSession.exercises.reduce((sum, item) => sum + item.completedSets, 0);
+            const sessionPct = Math.round((doneSets / Math.max(1, totalSets)) * 100);
+            const isLastStep = currentSession.exIndex === currentSession.exercises.length - 1 && ex.completedSets + 1 >= ex.sets;
 
-            if (currentSession.resting) {
-                overlay.innerHTML = `
-                    <div class="flex justify-between items-center px-5 py-4 border-b border-zinc-800">
-                        <span class="text-xs font-bold text-zinc-400">Exercise ${currentSession.exIndex + 1} of ${currentSession.exercises.length}</span>
-                        <button onclick="confirmExitWorkout()" class="p-2 rounded-full bg-zinc-900 text-zinc-400"><i data-lucide="x" class="w-5 h-5"></i></button>
-                    </div>
-                    <div class="flex-1 flex flex-col items-center justify-center p-6 text-center">
-                        <span class="text-xs font-bold uppercase tracking-widest text-brand-main mb-2">Recovery Timer</span>
-                        <div id="rest-timer-display" class="text-7xl font-extrabold text-white my-4">${currentSession.restRemaining}s</div>
-                        <p class="text-sm text-zinc-400 mb-6">Up Next: <b class="text-white">${ex.name}</b> (Set ${ex.completedSets + 1} of ${ex.sets})</p>
-                        <div class="flex gap-3 mb-6">
-                            <button onclick="adjustRest(-15)" class="px-5 py-2.5 rounded-full bg-zinc-900 border border-zinc-800 text-xs font-bold text-zinc-300">-15s</button>
-                            <button onclick="adjustRest(15)" class="px-5 py-2.5 rounded-full bg-zinc-900 border border-zinc-800 text-xs font-bold text-zinc-300">+15s</button>
-                        </div>
-                        <button onclick="skipRest()" class="w-full max-w-xs py-4 rounded-full bg-brand-main text-brand-contrast font-bold text-sm shadow-lg active:scale-95 transition-transform">
-                            Skip Rest & Continue
-                        </button>
-                    </div>
-                `;
-                if (typeof lucide !== 'undefined') lucide.createIcons();
-                return;
-            }
-
-            // Build mode-specific interactive widget (Timer for holds/intervals, Distance Tracker for jogging)
-            let interactiveWidgetHtml = '';
+            let modeWidgetHtml = '';
             if (ex.mode === 'timer') {
                 const timerPct = Math.round(((ex.durationSec - ex.timerRemaining) / Math.max(1, ex.durationSec)) * 100);
-                interactiveWidgetHtml = `
-                    <div class="glass-card rounded-[1.75rem] p-5 mb-4 border ${ex.timerDone ? 'border-brand-main bg-brand-bg/20' : 'border-zinc-800'} text-center">
-                        <div class="flex justify-between items-center mb-1">
-                            <span class="text-[11px] font-bold uppercase tracking-wider text-brand-main">Set Countdown Timer</span>
-                            <span class="text-[11px] font-bold text-zinc-400">${ex.timerDone ? 'Done!' : ex.timerRunning ? 'Active' : 'Ready'}</span>
-                        </div>
-                        <div id="set-timer-clock" class="text-6xl font-extrabold text-white my-3 tracking-tight">${formatClock(ex.timerRemaining)}</div>
-                        <div class="w-full h-2 bg-zinc-900 rounded-full overflow-hidden mb-4">
+                modeWidgetHtml = `
+                    <div class="glass-card rounded-3xl p-4 my-4 border border-brand-main/30 text-center">
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-brand-main">Hold / Interval Countdown</span>
+                        <div id="set-timer-clock" class="text-5xl font-extrabold text-white my-2 tracking-tight">${formatClock(ex.timerRemaining)}</div>
+                        <div class="w-full h-1.5 bg-zinc-900 rounded-full overflow-hidden mb-3.5">
                             <div id="set-timer-bar" class="h-full bg-brand-main transition-all duration-300" style="width: ${timerPct}%"></div>
                         </div>
-                        <div class="flex justify-center gap-2.5">
-                            <button onclick="toggleSetTimer()" class="flex-1 py-3 px-4 rounded-full ${ex.timerRunning ? 'bg-zinc-800 text-brand-main border border-brand-main/40' : 'bg-brand-main text-brand-contrast'} font-bold text-xs active:scale-95 transition-transform inline-flex items-center justify-center gap-1.5">
-                                <i data-lucide="${ex.timerRunning ? 'pause' : 'play'}" class="w-4 h-4"></i>
-                                <span>${ex.timerRunning ? 'Pause' : ex.timerDone ? 'Restart Timer' : 'Start Timer'}</span>
+                        <div class="flex justify-center gap-2">
+                            <button onclick="toggleSetTimer()" class="px-5 py-2.5 rounded-full bg-brand-main text-brand-contrast font-bold text-xs inline-flex items-center gap-1.5 active:scale-95 transition-transform">
+                                <i data-lucide="${ex.timerRunning ? 'pause' : 'play'}" class="w-3.5 h-3.5"></i>
+                                <span>${ex.timerRunning ? 'Pause' : ex.timerDone ? 'Restart' : 'Start Timer'}</span>
                             </button>
-                            <button onclick="resetSetTimer()" class="px-4 py-3 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-300 font-bold text-xs active:scale-95 transition-transform">
+                            <button onclick="resetSetTimer()" class="px-4 py-2.5 rounded-full bg-zinc-900 border border-zinc-800 text-xs font-bold text-zinc-300">
                                 Reset
                             </button>
                         </div>
@@ -3273,102 +3280,74 @@
                 `;
             } else if (ex.mode === 'distance') {
                 const runPct = Math.min(100, Math.round((ex.distanceKm / Math.max(0.1, ex.targetKm)) * 100));
-                interactiveWidgetHtml = `
-                    <div class="glass-card rounded-[1.75rem] p-5 mb-4 border border-brand-main/35">
-                        <div class="flex justify-between items-center mb-2">
-                            <span class="text-[11px] font-bold uppercase tracking-wider text-brand-main">Distance & Run Tracker</span>
-                            <span id="run-gps-status" class="px-2.5 py-0.5 rounded-full bg-zinc-900 border border-zinc-800 text-[10px] font-bold text-zinc-300">${ex.gpsStatus}</span>
+                modeWidgetHtml = `
+                    <div class="glass-card rounded-3xl p-4 my-4 border border-brand-main/30">
+                        <div class="flex justify-between items-center mb-1">
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-brand-main">Distance Tracker</span>
+                            <span id="run-gps-status" class="text-[10px] font-bold text-zinc-400">${ex.gpsStatus}</span>
                         </div>
-
-                        <div class="text-center my-2">
-                            <div class="inline-flex items-baseline gap-1.5">
-                                <span id="run-distance-display" class="text-5xl font-extrabold text-white tracking-tight">${ex.distanceKm.toFixed(2)}</span>
-                                <span class="text-sm font-bold text-zinc-400">/ ${ex.targetKm.toFixed(1)} km</span>
-                            </div>
+                        <div class="flex items-baseline justify-center gap-1.5 my-2">
+                            <span id="run-distance-display" class="text-4xl font-extrabold text-white">${ex.distanceKm.toFixed(2)}</span>
+                            <span class="text-xs font-bold text-zinc-400">/ ${ex.targetKm.toFixed(1)} km</span>
                         </div>
-
-                        <div class="w-full h-2 bg-zinc-900 rounded-full overflow-hidden mb-4">
+                        <div class="w-full h-1.5 bg-zinc-900 rounded-full overflow-hidden mb-3">
                             <div id="run-distance-bar" class="h-full bg-brand-main transition-all duration-300" style="width: ${runPct}%"></div>
                         </div>
-
-                        <div class="grid grid-cols-3 gap-2 text-center mb-4">
-                            <div class="bg-zinc-900/80 rounded-2xl py-2.5">
-                                <p class="text-[10px] text-zinc-400 uppercase font-bold">Distance</p>
-                                <p id="run-metric-dist" class="text-xs font-extrabold text-white mt-0.5">${ex.distanceKm.toFixed(2)} km</p>
-                            </div>
-                            <div class="bg-zinc-900/80 rounded-2xl py-2.5">
-                                <p class="text-[10px] text-zinc-400 uppercase font-bold">Duration</p>
-                                <p id="run-elapsed-display" class="text-xs font-extrabold text-brand-main mt-0.5">${formatClock(ex.elapsedSec)}</p>
-                            </div>
-                            <div class="bg-zinc-900/80 rounded-2xl py-2.5">
-                                <p class="text-[10px] text-zinc-400 uppercase font-bold">Avg Pace</p>
-                                <p id="run-pace-display" class="text-xs font-extrabold text-white mt-0.5">${formatRunPace(ex.distanceKm, ex.elapsedSec)}</p>
-                            </div>
+                        <div class="grid grid-cols-3 gap-1.5 text-center text-[11px] mb-3">
+                            <div class="bg-zinc-900/90 rounded-xl py-2"><span class="text-zinc-500 block text-[9px]">TIME</span><b id="run-elapsed-display" class="text-white">${formatClock(ex.elapsedSec)}</b></div>
+                            <div class="bg-zinc-900/90 rounded-xl py-2"><span class="text-zinc-500 block text-[9px]">DISTANCE</span><b id="run-metric-dist" class="text-brand-main">${ex.distanceKm.toFixed(2)} km</b></div>
+                            <div class="bg-zinc-900/90 rounded-xl py-2"><span class="text-zinc-500 block text-[9px]">PACE</span><b id="run-pace-display" class="text-white">${formatRunPace(ex.distanceKm, ex.elapsedSec)}</b></div>
                         </div>
-
-                        <button onclick="toggleDistanceTracker()" class="w-full py-3.5 rounded-full ${ex.trackingActive ? 'bg-zinc-800 text-brand-main border border-brand-main/40' : 'bg-brand-main text-brand-contrast'} font-bold text-xs active:scale-95 transition-transform flex items-center justify-center gap-2 mb-3">
-                            <i data-lucide="${ex.trackingActive ? 'pause' : 'navigation'}" class="w-4 h-4"></i>
-                            <span>${ex.trackingActive ? 'Pause GPS & Timer' : ex.elapsedSec > 0 ? 'Resume GPS & Timer' : 'Start GPS & Timer'}</span>
-                        </button>
-
-                        <div class="flex items-center justify-between gap-2 pt-2 border-t border-zinc-800/80">
-                            <span class="text-[11px] text-zinc-400 font-medium">Manual adjust:</span>
-                            <div class="flex gap-1.5">
-                                <button onclick="adjustRunDistance(-0.1)" class="px-3 py-1.5 rounded-full bg-zinc-900 border border-zinc-800 text-[11px] font-bold text-zinc-300 active:scale-95">-0.1</button>
-                                <button onclick="adjustRunDistance(0.1)" class="px-3 py-1.5 rounded-full bg-zinc-900 border border-zinc-800 text-[11px] font-bold text-brand-main active:scale-95">+0.1 km</button>
-                                <button onclick="adjustRunDistance(0.5)" class="px-3 py-1.5 rounded-full bg-zinc-900 border border-zinc-800 text-[11px] font-bold text-brand-main active:scale-95">+0.5 km</button>
-                            </div>
+                        <div class="flex flex-wrap justify-center gap-1.5">
+                            <button onclick="toggleDistanceTracker()" class="px-4 py-2 rounded-full bg-brand-main text-brand-contrast font-bold text-xs active:scale-95 transition-transform">
+                                ${ex.trackingActive ? 'Pause GPS' : 'Start GPS Run'}
+                            </button>
+                            <button onclick="adjustRunDistance(-0.1)" class="px-3 py-2 rounded-full bg-zinc-900 border border-zinc-800 text-xs font-bold text-zinc-300">-0.1 km</button>
+                            <button onclick="adjustRunDistance(0.1)" class="px-3 py-2 rounded-full bg-zinc-900 border border-zinc-800 text-xs font-bold text-zinc-300">+0.1 km</button>
+                            <button onclick="adjustRunDistance(0.5)" class="px-3 py-2 rounded-full bg-zinc-900 border border-zinc-800 text-xs font-bold text-brand-main">+0.5 km</button>
                         </div>
                     </div>
                 `;
             }
 
-            const primaryButtonText = ex.mode === 'distance'
-                ? (ex.distanceKm > 0 ? `Complete Run (${ex.distanceKm.toFixed(2)} km)` : `Complete Run (${ex.targetKm.toFixed(1)} km Target)`)
-                : `Complete Set ${ex.completedSets + 1} of ${ex.sets}`;
-
             overlay.innerHTML = `
                 <div class="px-5 py-4 border-b border-zinc-800">
-                    <div class="flex justify-between items-center mb-3">
-                        <span class="text-xs font-bold uppercase tracking-wider text-brand-main">Exercise ${currentSession.exIndex + 1} of ${currentSession.exercises.length}</span>
+                    <div class="flex justify-between items-center mb-2.5">
+                        <div>
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-brand-main">Exercise ${currentSession.exIndex + 1} of ${currentSession.exercises.length}</span>
+                            <h3 class="text-base font-bold text-white">${currentSession.title}</h3>
+                        </div>
                         <button onclick="confirmExitWorkout()" class="p-2 rounded-full bg-zinc-900 text-zinc-400"><i data-lucide="x" class="w-5 h-5"></i></button>
                     </div>
-                    <div class="w-full h-2 bg-zinc-900 rounded-full overflow-hidden">
-                        <div class="h-full bg-brand-main transition-all duration-300" style="width: ${progressPct}%"></div>
+                    <div class="w-full h-1.5 bg-zinc-900 rounded-full overflow-hidden">
+                        <div class="h-full bg-brand-main transition-all duration-300" style="width: ${sessionPct}%"></div>
                     </div>
                 </div>
 
                 <div class="flex-1 overflow-y-auto p-5 hide-scrollbar">
-                    <span class="inline-block px-3 py-1 rounded-full bg-brand-bg text-brand-main text-[11px] font-bold mb-2">${ex.target}</span>
-                    <h2 class="text-2xl font-extrabold text-white mb-4">${ex.name}</h2>
-
-                    ${interactiveWidgetHtml}
-
-                    <div class="grid grid-cols-2 gap-3 mb-4">
-                        <div class="glass-card rounded-[1.5rem] p-4 text-center">
-                            <p class="text-[11px] text-zinc-400 uppercase font-bold">${ex.mode === 'distance' ? 'Session' : 'Current Set'}</p>
-                            <p class="text-2xl font-extrabold text-white mt-1">${ex.completedSets + 1} <span class="text-sm text-zinc-500">/ ${ex.sets}</span></p>
+                    <div class="glass-card rounded-[2rem] p-5 border border-zinc-800">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="px-3 py-1 rounded-full bg-brand-bg text-brand-main text-xs font-bold">Set ${ex.completedSets + 1} of ${ex.sets}</span>
+                            <span class="text-xs font-bold text-zinc-400">${ex.repsLabel}</span>
                         </div>
-                        <div class="glass-card rounded-[1.5rem] p-4 text-center">
-                            <p class="text-[11px] text-zinc-400 uppercase font-bold">Target</p>
-                            <p class="text-lg font-extrabold text-brand-main mt-1.5">${ex.repsLabel}</p>
+                        <h2 class="text-2xl font-extrabold text-white tracking-tight mb-1">${ex.name}</h2>
+                        <p class="text-xs font-semibold text-brand-main mb-3">${ex.target}</p>
+
+                        ${modeWidgetHtml}
+
+                        <p class="text-xs text-zinc-300 leading-relaxed mb-3">${ex.desc}</p>
+                        <div class="bg-zinc-900/85 rounded-2xl p-3 text-[11px] text-zinc-400">
+                            <b class="text-brand-main">Easier Option:</b> ${ex.alt}
                         </div>
-                    </div>
-
-                    <div class="glass-card rounded-[1.75rem] p-5 mb-4">
-                        <h4 class="text-xs font-bold uppercase tracking-wider text-zinc-400 mb-2">Proper Technique</h4>
-                        <p class="text-sm text-zinc-200 leading-relaxed">${ex.desc}</p>
-                    </div>
-
-                    <div class="glass-card rounded-[1.75rem] p-4 border border-zinc-800/80">
-                        <p class="text-xs text-zinc-400"><b class="text-zinc-200">Home Modification:</b> ${ex.alt}</p>
                     </div>
                 </div>
 
                 <div class="p-5 border-t border-zinc-800 bg-zinc-950">
-                    <button onclick="completeSet()" class="w-full py-4 rounded-full bg-brand-main text-brand-contrast font-bold text-sm shadow-lg shadow-brand-main/20 active:scale-95 transition-transform flex items-center justify-center gap-2">
-                        <i data-lucide="check-circle" class="w-5 h-5"></i>
-                        <span id="finish-run-label">${primaryButtonText}</span>
+                    <button onclick="completeSet()" class="w-full py-4 rounded-full bg-brand-main text-brand-contrast font-bold text-sm active:scale-95 transition-transform">
+                        ${ex.mode === 'distance'
+                            ? `<span id="finish-run-label">${ex.distanceKm > 0 ? `Complete Run (${ex.distanceKm.toFixed(2)} km)` : `Complete Run (${ex.targetKm.toFixed(1)} km Target)`}</span>`
+                            : (isLastStep ? 'Finish Workout' : `Complete Set ${ex.completedSets + 1} of ${ex.sets}`)
+                        }
                     </button>
                 </div>
             `;
@@ -3376,116 +3355,80 @@
         }
 
         function finishWorkout() {
+            if (!currentSession) return;
             clearInterval(restTimerInterval);
             clearAllExerciseTimers();
-            if (!currentSession) return;
 
-            const todayStr = store.getTodayStr();
-            const totalSets = currentSession.exercises.reduce((sum, e) => sum + e.sets, 0);
-
-            const alreadyLoggedToday = store.data.workouts.some(
-                w => w.date && w.date.startsWith(todayStr) && w.title === currentSession.title
-            );
-
-            if (!alreadyLoggedToday) {
-                store.data.workouts.push({
-                    date: new Date().toISOString(),
-                    title: currentSession.title,
-                    type: currentSession.type,
-                    difficulty: currentSession.difficulty,
-                    exercises: currentSession.exercises.map(e => {
-                        if (e.mode === 'distance') {
-                            const finalKm = e.distanceKm > 0 ? Number(e.distanceKm.toFixed(2)) : e.targetKm;
-                            return {
-                                name: e.name,
-                                sets: e.sets,
-                                reps: `${finalKm} km`,
-                                loggedKm: finalKm,
-                                durationSec: e.elapsedSec || 0
-                            };
-                        }
-                        return {
-                            name: e.name,
-                            sets: e.sets,
-                            reps: e.repsLabel
-                        };
-                    }),
-                    kudos: 1
-                });
-
-                const ciIdx = store.data.checkIns.findIndex(c => c.date && c.date.startsWith(todayStr));
-                if (ciIdx !== -1) {
-                    store.data.checkIns[ciIdx].activity = true;
+            const loggedExercises = currentSession.exercises.map(ex => {
+                if (ex.mode === 'distance') {
+                    const finalKm = ex.distanceKm > 0 ? ex.distanceKm : ex.targetKm;
+                    return { name: ex.name, sets: 1, reps: `${finalKm.toFixed(2)} km`, loggedKm: Number(finalKm.toFixed(2)) };
                 }
+                return { name: ex.name, sets: ex.sets, reps: ex.repsLabel };
+            });
 
-                store.data.coins = (store.data.coins || 0) + 50;
-                store.data.xp = (store.data.xp || 0) + 100;
-                store.save();
-                checkAchievements();
-            }
+            const completedTitle = currentSession.title;
+            const completedDiff = currentSession.difficulty;
 
-            const summary = {
-                title: currentSession.title,
-                exercisesCount: currentSession.exercises.length,
-                totalSets,
-                difficulty: currentSession.difficulty
-            };
+            store.data.workouts.push({
+                date: new Date().toISOString(),
+                dayNum: currentSession.dayNum,
+                title: completedTitle,
+                type: currentSession.type,
+                difficulty: completedDiff,
+                exercises: loggedExercises,
+                kudos: 1
+            });
+
+            store.data.coins = (store.data.coins || 0) + 50;
+            store.data.xp = (store.data.xp || 0) + 100;
+            store.save();
 
             closeWorkoutSession();
-            showCompletionScreen(summary);
-        }
+            checkAchievements();
 
-        function showCompletionScreen(summary) {
-            const screen = document.getElementById('workout-complete');
-            screen.classList.remove('hidden');
-            screen.classList.add('flex');
-
-            const stageObj = STAGES.find(s => s.id === summary.difficulty) || STAGES[2];
-
-            screen.innerHTML = `
+            const quote = MOTIVATIONAL_QUOTES[Math.floor(Math.random() * MOTIVATIONAL_QUOTES.length)];
+            const completeOverlay = document.getElementById('workout-complete');
+            completeOverlay.classList.remove('hidden');
+            completeOverlay.classList.add('flex');
+            completeOverlay.innerHTML = `
                 <div class="flex-1 flex flex-col items-center justify-center p-6 text-center">
-                    <div class="w-20 h-20 rounded-full bg-brand-bg border border-brand-main flex items-center justify-center mb-5 shadow-[0_0_30px_var(--brand-bg)] pop-in">
+                    <div class="w-20 h-20 rounded-full bg-brand-bg border border-brand-main flex items-center justify-center mb-5 pop-in">
                         <i data-lucide="trophy" class="w-10 h-10 text-brand-main"></i>
                     </div>
-                    <span class="text-xs font-bold uppercase tracking-widest text-brand-main mb-1">Session Logged</span>
-                    <h2 class="text-3xl font-extrabold text-white mb-2">Workout Complete!</h2>
-                    <p class="text-sm text-zinc-400 max-w-xs mb-6">Great consistency, ${store.data.userName || 'King'}. Every completed session builds strength and evolves your Fighter.</p>
+                    <span class="text-xs font-bold uppercase tracking-widest text-brand-main mb-2">Session Complete</span>
+                    <h2 class="text-3xl font-extrabold text-white mb-2">${completedTitle}</h2>
+                    <p class="text-xs text-zinc-400 max-w-xs mb-6">"${quote}"</p>
 
-                    <div class="glass-card rounded-[2rem] p-5 w-full mb-6 grid grid-cols-3 gap-2 text-center">
-                        <div>
-                            <p class="text-[11px] text-zinc-400">Exercises</p>
-                            <p class="text-lg font-extrabold text-white mt-0.5">${summary.exercisesCount}</p>
+                    <div class="grid grid-cols-2 gap-3 w-full max-w-xs mb-8">
+                        <div class="glass-card rounded-2xl p-3.5 text-center">
+                            <span class="text-[10px] text-zinc-400 block">REWARD</span>
+                            <span class="text-base font-extrabold text-brand-main">+50 🪙</span>
                         </div>
-                        <div>
-                            <p class="text-[11px] text-zinc-400">Total Sets</p>
-                            <p class="text-lg font-extrabold text-brand-main mt-0.5">${summary.totalSets}</p>
-                        </div>
-                        <div>
-                            <p class="text-[11px] text-zinc-400">Stage</p>
-                            <p class="text-lg font-extrabold text-white mt-0.5">${stageObj.name}</p>
+                        <div class="glass-card rounded-2xl p-3.5 text-center">
+                            <span class="text-[10px] text-zinc-400 block">EXPERIENCE</span>
+                            <span class="text-base font-extrabold text-white">+100 XP</span>
                         </div>
                     </div>
 
-                    <div class="w-full space-y-3">
-                        <button onclick="closeCompletionScreen(); openCheckIn('${store.getTodayStr()}')" class="w-full py-4 rounded-full bg-brand-main text-brand-contrast font-bold text-sm shadow-lg">
-                            Log Daily Reflection
-                        </button>
-                        <button onclick="closeCompletionScreen(); router.navigate('home')" class="w-full py-4 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-300 font-bold text-sm">
-                            Back to Dashboard
-                        </button>
-                    </div>
+                    <button onclick="closeWorkoutComplete()" class="w-full max-w-xs py-4 rounded-full bg-brand-main text-brand-contrast font-bold text-sm active:scale-95 transition-transform">
+                        Back to Dashboard
+                    </button>
                 </div>
             `;
             if (typeof lucide !== 'undefined') lucide.createIcons();
         }
 
-        function closeCompletionScreen() {
-            const screen = document.getElementById('workout-complete');
-            screen.classList.add('hidden');
-            screen.classList.remove('flex');
+        function closeWorkoutComplete() {
+            const completeOverlay = document.getElementById('workout-complete');
+            completeOverlay.classList.add('hidden');
+            completeOverlay.classList.remove('flex');
+            router.navigate('home');
         }
 
-        // --- 12. DAILY REFLECTION CHECK-IN & AI COACH RESPONSE ---
+        // --- 12. DAILY REFLECTION CHECK-IN & INTERACTIVE AI COACH ---
+        let coachTyping = false;
+
         function generateCoachFeedback(entry) {
             const score = (entry.activity ? 1 : 0) + (entry.water ? 1 : 0) + (entry.sleep ? 1 : 0) + (entry.energy ? 1 : 0);
             const noteLower = (entry.notes || '').toLowerCase();
@@ -3509,6 +3452,298 @@
             return `Honest Check-In Logged — Even on low-energy days, awareness is step one. Try a 2-Minute Spark or gentle stretch tomorrow.`;
         }
 
+        function buildCoachContextSummary() {
+            const userName = store.data.userName || 'King';
+            const stageIdx = Math.max(0, STAGES.findIndex(s => s.id === store.data.difficulty));
+            const stageObj = STAGES[stageIdx] || STAGES[2];
+            const nextStage = STAGES[stageIdx + 1] || null;
+            const streakInfo = getStreakInfo();
+            const todayPlan = SCHEDULE.find(s => s.day === new Date().getDay());
+            const latestCi = store.data.checkIns[store.data.checkIns.length - 1];
+            const recentWorkouts = store.data.workouts.slice(-3).map(w => `${w.title} (${w.difficulty})`).join(', ') || 'None yet';
+
+            return [
+                `User Name: ${userName}`,
+                `Current Stage: ${stageObj.name} (${store.data.workouts.length} total workouts completed${nextStage ? `, next stage ${nextStage.name} unlocks at ${nextStage.minWorkouts} workouts` : ', max stage reached'})`,
+                `Active Streak: ${streakInfo.current} days (Streak Restores left: ${store.data.streakRestores}/3)`,
+                `Today's Scheduled Session: ${todayPlan ? `${todayPlan.title} (${todayPlan.desc})` : 'Rest'}`,
+                `Recent Workouts: ${recentWorkouts}`,
+                latestCi ? `Latest Check-In (${latestCi.date}): Activity=${latestCi.activity}, Water=${latestCi.water}, Sleep=${latestCi.sleep}, Energy=${latestCi.energy}${latestCi.notes ? `, Note="${latestCi.notes}"` : ''}` : 'Latest Check-In: None logged yet'
+            ].join('\n');
+        }
+
+        function detectCoachSuggestedAction(userText, replyText) {
+            const combined = `${userText} ${replyText}`.toLowerCase();
+            const todayPlan = SCHEDULE.find(s => s.day === new Date().getDay());
+            const stageIdx = Math.max(0, STAGES.findIndex(s => s.id === store.data.difficulty));
+            const nextStage = STAGES[stageIdx + 1] || null;
+
+            if (nextStage && store.data.workouts.length >= nextStage.minWorkouts && (combined.includes('stage') || combined.includes('level') || combined.includes('ready') || combined.includes('advance'))) {
+                return { label: `Unlock ${nextStage.name} Stage`, fn: `closeCoachModal(); setDifficulty('${nextStage.id}')` };
+            }
+            if (combined.includes('spark') || combined.includes('tired') || combined.includes('sore') || combined.includes('lazy') || combined.includes('procrastinat')) {
+                return { label: '⚡ Start 2-Min Spark', fn: 'closeCoachModal(); startMicroWorkout()' };
+            }
+            if (combined.includes('check-in') || combined.includes('reflect') || combined.includes('sleep') || combined.includes('water') || combined.includes('hydrat')) {
+                return { label: 'Open Daily Check-In', fn: `closeCoachModal(); openCheckIn('${store.getTodayStr()}')` };
+            }
+            if (todayPlan && todayPlan.exercises && (combined.includes('workout') || combined.includes('session') || combined.includes('form') || combined.includes('start') || combined.includes('today'))) {
+                return { label: `Start ${todayPlan.title}`, fn: `closeCoachModal(); startWorkoutSession(${todayPlan.day})` };
+            }
+            return null;
+        }
+
+        function generateSmartLocalCoachReply(userText) {
+            const q = userText.toLowerCase();
+            const userName = store.data.userName || 'King';
+            const streak = getStreakInfo().current;
+            const totalW = store.data.workouts.length;
+            const stageIdx = Math.max(0, STAGES.findIndex(s => s.id === store.data.difficulty));
+            const stageObj = STAGES[stageIdx] || STAGES[2];
+            const nextStage = STAGES[stageIdx + 1] || null;
+            const todayPlan = SCHEDULE.find(s => s.day === new Date().getDay());
+            const latestCi = store.data.checkIns[store.data.checkIns.length - 1];
+
+            if (q.includes('tired') || q.includes('sore') || q.includes('exhausted') || q.includes('low energy')) {
+                return `Listen to your body, ${userName}. When soreness or fatigue hits, you don't need a grueling session—run a 2-Minute Spark to keep your ${streak}-day streak alive, drink a tall glass of water, and aim for 7–8 hours of sleep tonight.`;
+            }
+            if (q.includes('stage') || q.includes('level') || q.includes('ready') || q.includes('progress') || q.includes('analyze')) {
+                if (nextStage && totalW >= nextStage.minWorkouts) {
+                    return `You've logged ${totalW} workouts and a ${streak}-day streak, ${userName}—you are officially ready to step up from ${stageObj.name} to ${nextStage.name}! Tap the button below whenever you want to level up your targets.`;
+                }
+                const remaining = nextStage ? Math.max(0, nextStage.minWorkouts - totalW) : 0;
+                return `You're currently in the ${stageObj.name} stage with ${totalW} workouts and a ${streak}-day streak. ${nextStage ? `Complete ${remaining} more session(s) with clean form to unlock ${nextStage.name}.` : 'You have reached the top Elite tier—keep sharpening your consistency!'}`;
+            }
+            if (q.includes('form') || q.includes('today') || q.includes('workout') || q.includes('plan')) {
+                if (todayPlan && todayPlan.exercises) {
+                    const names = todayPlan.exercises.map(k => EXERCISE_DB[k]?.name).filter(Boolean).join(', ');
+                    return `Today is ${todayPlan.title} (${stageObj.name} stage): ${names}. Focus on slow, controlled reps, brace your core before every set, and use the built-in rest timers between rounds.`;
+                }
+                return `Today is ${todayPlan ? todayPlan.title : 'a recovery day'}. Keep it light with a 15-minute walk or stretch, and log your reflection to keep your ${streak}-day streak rolling.`;
+            }
+            if (q.includes('motivat') || q.includes('skip') || q.includes('lazy') || q.includes('give up')) {
+                return `Don't negotiate with excuses, ${userName}—you already built a ${streak}-day streak and ${totalW} workouts. Commit to just the first 2 minutes right now; once you start moving, momentum takes over.`;
+            }
+            if (latestCi && (q.includes('reflect') || q.includes('check') || q.includes('habit'))) {
+                return `Looking at your latest check-in (${latestCi.date}): ${latestCi.feedback} What area do you want to tighten up tomorrow—hydration, sleep, or workout intensity?`;
+            }
+            return `I've got your back, ${userName}. You're at ${totalW} workouts on a ${streak}-day streak in ${stageObj.name} stage. Ask me about today's form, recovery, or whether you're ready to level up!`;
+        }
+
+        async function callGeminiCoachWithFallback(userMessage) {
+            const systemPrompt = `You are the personal AI Fitness Coach inside the "Fits" home-workout app. Address the user by name, keep responses concise (2-4 punchy sentences max, mobile-friendly, no markdown headers or asterisks), encouraging, practical, and focused on 100% equipment-free bodyweight training, jogging, recovery, and consistency.\n\nLIVE USER STATS:\n${buildCoachContextSummary()}`;
+
+            const recentTurns = (store.data.coachHistory || []).slice(-6).map(msg => ({
+                role: msg.role === 'user' ? 'user' : 'model',
+                parts: [{ text: msg.text }]
+            }));
+            recentTurns.push({ role: 'user', parts: [{ text: userMessage }] });
+
+            const apiKey = "";
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+            const payload = {
+                contents: recentTurns,
+                systemInstruction: { parts: [{ text: systemPrompt }] }
+            };
+
+            const delays = [1000, 2000, 4000];
+            for (let attempt = 0; attempt <= delays.length; attempt++) {
+                try {
+                    const response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    if (!response.ok) {
+                        if (response.status === 429 && attempt < delays.length) {
+                            await new Promise(res => setTimeout(res, delays[attempt]));
+                            continue;
+                        }
+                        throw new Error('API unavailable');
+                    }
+                    const result = await response.json();
+                    const text = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+                    if (text && text.trim()) {
+                        return text.trim().replace(/\*\*/g, '');
+                    }
+                    throw new Error('Empty response');
+                } catch (err) {
+                    if (attempt < delays.length && navigator.onLine) {
+                        await new Promise(res => setTimeout(res, delays[attempt]));
+                        continue;
+                    }
+                    return generateSmartLocalCoachReply(userMessage);
+                }
+            }
+            return generateSmartLocalCoachReply(userMessage);
+        }
+
+        function openCoachModal(initialPrompt = null) {
+            const modal = document.getElementById('coach-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+
+            if (!Array.isArray(store.data.coachHistory)) store.data.coachHistory = [];
+            if (store.data.coachHistory.length === 0) {
+                const userName = store.data.userName || 'King';
+                const streak = getStreakInfo().current;
+                const todayPlan = SCHEDULE.find(s => s.day === new Date().getDay());
+                store.data.coachHistory.push({
+                    role: 'coach',
+                    text: `Hey ${userName}! You're riding a ${streak}-day streak. Today's focus is ${todayPlan ? todayPlan.title : 'Recovery'}. How is your body feeling, or what can I help you dial in?`,
+                    action: null
+                });
+                store.save();
+            }
+
+            renderCoachModal();
+            if (initialPrompt) {
+                sendCoachMessage(initialPrompt);
+            }
+        }
+
+        function closeCoachModal() {
+            const modal = document.getElementById('coach-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            renderView(router.current);
+        }
+
+        function clearCoachChat() {
+            store.data.coachHistory = [];
+            store.save();
+            openCoachModal();
+            showNotification("Coach conversation reset.");
+        }
+
+        async function sendCoachMessage(overrideText = null) {
+            if (coachTyping) return;
+            const inputEl = document.getElementById('coach-chat-input');
+            const text = (overrideText !== null ? overrideText : (inputEl ? inputEl.value : '')).trim();
+            if (!text) return;
+
+            if (inputEl) inputEl.value = '';
+            if (!Array.isArray(store.data.coachHistory)) store.data.coachHistory = [];
+            store.data.coachHistory.push({ role: 'user', text });
+            coachTyping = true;
+            store.save();
+            renderCoachModal();
+
+            const replyText = await callGeminiCoachWithFallback(text);
+            const suggestedAction = detectCoachSuggestedAction(text, replyText);
+
+            store.data.coachHistory.push({
+                role: 'coach',
+                text: replyText,
+                action: suggestedAction
+            });
+            coachTyping = false;
+            store.save();
+            renderCoachModal();
+        }
+
+        function askCoachFromCheckIn(dateStr) {
+            const ci = store.data.checkIns.find(c => c.date && c.date.startsWith(dateStr));
+            closeCheckIn();
+            const prompt = ci
+                ? `I just logged my reflection (${[ci.activity && 'activity', ci.water && 'water', ci.sleep && 'sleep', ci.energy && 'energy'].filter(Boolean).length}/4 pillars${ci.notes ? `, note: "${ci.notes}"` : ''}). Give me personalized coaching feedback and what to focus on next.`
+                : "Analyze my recent progress and tell me what to focus on today.";
+            openCoachModal(prompt);
+        }
+
+        function renderCoachModal() {
+            const modal = document.getElementById('coach-modal');
+            if (!modal) return;
+            const history = store.data.coachHistory || [];
+            const quickPrompts = [
+                "Analyze my progress",
+                "Form tips for today",
+                "Feeling tired or sore",
+                "Am I ready to level up?",
+                "Motivate me now"
+            ];
+
+            modal.innerHTML = `
+                <div class="flex justify-between items-center px-5 py-4 border-b border-zinc-800">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-9 h-9 rounded-full bg-brand-bg border border-brand-main/40 flex items-center justify-center text-brand-main">
+                            <i data-lucide="sparkles" class="w-4 h-4"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-base font-extrabold text-white">Fits AI Coach</h3>
+                            <p class="text-[11px] text-brand-main font-semibold">Live Stats & Form Advisor</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <button onclick="clearCoachChat()" title="New Chat" class="p-2 rounded-full bg-zinc-900 text-zinc-400 active:scale-95 transition-transform">
+                            <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                        </button>
+                        <button onclick="closeCoachModal()" class="p-2 rounded-full bg-zinc-900 text-zinc-400 active:scale-95 transition-transform">
+                            <i data-lucide="x" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Chat Messages Thread -->
+                <div id="coach-messages-scroll" class="flex-1 overflow-y-auto p-5 space-y-3 hide-scrollbar">
+                    ${history.map(msg => {
+                        if (msg.role === 'user') {
+                            return `
+                                <div class="flex justify-end pop-in">
+                                    <div class="max-w-[82%] rounded-3xl rounded-br-md bg-brand-main text-brand-contrast px-4 py-3 text-xs font-semibold leading-relaxed shadow-md">
+                                        ${msg.text}
+                                    </div>
+                                </div>
+                            `;
+                        }
+                        return `
+                            <div class="flex justify-start pop-in">
+                                <div class="max-w-[86%] glass-card border border-zinc-800 rounded-3xl rounded-bl-md px-4 py-3.5 text-xs text-zinc-200 leading-relaxed">
+                                    <p>${msg.text}</p>
+                                    ${msg.action ? `
+                                        <button onclick="${msg.action.fn}" class="mt-2.5 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-brand-bg border border-brand-main/40 text-brand-main text-[11px] font-bold active:scale-95 transition-transform">
+                                            <span>${msg.action.label}</span>
+                                            <i data-lucide="arrow-right" class="w-3 h-3"></i>
+                                        </button>
+                                    ` : ''}
+                                </div>
+                            </div>
+                        `;
+                    }).join('')}
+
+                    ${coachTyping ? `
+                        <div class="flex justify-start">
+                            <div class="glass-card border border-zinc-800 rounded-3xl rounded-bl-md px-4 py-3 text-xs text-brand-main font-semibold flex items-center gap-2">
+                                <span class="w-2 h-2 rounded-full bg-brand-main animate-pulse"></span>
+                                <span>Coach is analyzing your stats...</span>
+                            </div>
+                        </div>
+                    ` : ''}
+                </div>
+
+                <!-- Quick Prompt Chips & Input Bar -->
+                <div class="border-t border-zinc-800/80 bg-zinc-950 px-4 pt-3 pb-[calc(1rem+env(safe-area-inset-bottom))]">
+                    <div class="flex gap-1.5 overflow-x-auto hide-scrollbar mb-2.5">
+                        ${quickPrompts.map(q => `
+                            <button onclick="sendCoachMessage('${q.replace(/'/g, "\\'")}')" class="px-3.5 py-1.5 rounded-full bg-zinc-900 border border-zinc-800 text-[11px] font-semibold text-zinc-300 whitespace-nowrap active:scale-95 transition-transform">
+                                ${q}
+                            </button>
+                        `).join('')}
+                    </div>
+                    <form onsubmit="event.preventDefault(); sendCoachMessage();" class="flex items-center gap-2">
+                        <input type="text" id="coach-chat-input" placeholder="Ask Coach about form, soreness, goals..." class="flex-1 bg-zinc-900 border border-zinc-800 rounded-full py-3 px-4 text-xs text-white placeholder-zinc-500 focus:border-brand-main outline-none">
+                        <button type="submit" ${coachTyping ? 'disabled' : ''} class="w-10 h-10 rounded-full bg-brand-main text-brand-contrast flex items-center justify-center shrink-0 active:scale-95 transition-transform">
+                            <i data-lucide="send" class="w-4 h-4"></i>
+                        </button>
+                    </form>
+                </div>
+            `;
+
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+            const scrollEl = document.getElementById('coach-messages-scroll');
+            if (scrollEl) scrollEl.scrollTop = scrollEl.scrollHeight;
+        }
+
         function openCheckIn(dateStr = store.getTodayStr()) {
             const overlay = document.getElementById('checkin-modal');
             overlay.classList.remove('hidden');
@@ -3525,8 +3760,14 @@
 
             const feedbackHtml = existing.feedback
                 ? `<div class="glass-card rounded-2xl p-4 mb-5 border border-brand-main/30 bg-brand-bg/25">
-                     <p class="text-[11px] font-bold uppercase tracking-wider text-brand-main mb-1">Daily Takeaway</p>
-                     <p class="text-xs text-zinc-200 leading-relaxed">${existing.feedback}</p>
+                     <div class="flex justify-between items-center mb-1">
+                         <p class="text-[11px] font-bold uppercase tracking-wider text-brand-main">AI Coach Takeaway</p>
+                     </div>
+                     <p class="text-xs text-zinc-200 leading-relaxed mb-3">${existing.feedback}</p>
+                     <button onclick="askCoachFromCheckIn('${dateStr}')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-brand-main text-brand-contrast text-[11px] font-bold active:scale-95 transition-transform">
+                         <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+                         <span>Discuss with AI Coach</span>
+                     </button>
                    </div>`
                 : '';
 
@@ -3790,28 +4031,37 @@
                             ${renderFighterSvg(88)}
                         </div>
                         <div class="flex gap-1.5 mt-2">
-                            <button onclick="openPetStudio('outfit')" class="flex-1 py-2 rounded-full bg-zinc-900 border border-zinc-800 text-[11px] font-bold text-zinc-200 active:scale-95 transition-transform">
+                            <button onclick="openPetStudio('outfit')" class="flex-1 py-2 rounded-full bg-zinc-900 border border-zinc-800 text-[11px] font-bold text-white active:scale-95 transition-transform">
                                 Style
                             </button>
-                            <button onclick="openBattleArena()" class="flex-1 py-2 rounded-full bg-brand-bg text-brand-main text-[11px] font-bold active:scale-95 transition-transform">
+                            <button onclick="openBattleArena()" class="flex-1 py-2 rounded-full bg-brand-main text-brand-contrast text-[11px] font-bold active:scale-95 transition-transform">
                                 Arena
                             </button>
                         </div>
                     </div>
 
-                    <!-- Check-In & Spark Tile -->
-                    <div class="flex flex-col gap-3">
-                        <button onclick="openCheckIn('${store.getTodayStr()}')" class="flex-1 glass-card rounded-3xl p-4 text-left flex flex-col justify-between active:scale-[0.98] transition-transform">
-                            <div class="flex justify-between items-center w-full">
-                                <span class="text-xs font-bold text-white">Check-In</span>
-                                <span class="w-2 h-2 rounded-full ${todayCheckIn ? 'bg-brand-main' : 'bg-zinc-700'}"></span>
+                    <!-- Check-In, AI Coach & Spark Tile -->
+                    <div class="flex flex-col gap-2.5">
+                        <button onclick="openCoachModal()" class="glass-card rounded-3xl p-3.5 text-left border border-brand-main/30 flex items-center justify-between active:scale-[0.98] transition-transform">
+                            <div>
+                                <p class="text-xs font-bold text-brand-main">AI Coach Chat</p>
+                                <p class="text-[10px] text-zinc-400">Form, recovery & goals</p>
                             </div>
-                            <p class="text-[11px] text-zinc-400 line-clamp-2 mt-2">
-                                ${todayCheckIn ? 'Logged today • Tap to edit' : 'Water, sleep & energy'}
-                            </p>
+                            <i data-lucide="message-circle" class="w-4 h-4 text-brand-main"></i>
                         </button>
 
-                        <button onclick="startMicroWorkout()" class="glass-card rounded-3xl p-4 text-left flex items-center justify-between active:scale-[0.98] transition-transform">
+                        <button onclick="openCheckIn('${store.getTodayStr()}')" class="glass-card rounded-3xl p-3.5 text-left flex items-center justify-between active:scale-[0.98] transition-transform">
+                            <div>
+                                <div class="flex items-center gap-1.5">
+                                    <span class="text-xs font-bold text-white">Check-In</span>
+                                    <span class="w-1.5 h-1.5 rounded-full ${todayCheckIn ? 'bg-brand-main' : 'bg-zinc-600'}"></span>
+                                </div>
+                                <p class="text-[10px] text-zinc-400">${todayCheckIn ? 'Logged today' : 'Daily reflection'}</p>
+                            </div>
+                            <i data-lucide="chevron-right" class="w-4 h-4 text-zinc-500"></i>
+                        </button>
+
+                        <button onclick="startMicroWorkout()" class="glass-card rounded-3xl p-3.5 text-left flex items-center justify-between active:scale-[0.98] transition-transform">
                             <div>
                                 <p class="text-xs font-bold text-white">⚡ 2-Min Spark</p>
                                 <p class="text-[10px] text-zinc-400">Keep 🔥 alive fast</p>
