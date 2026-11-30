@@ -19,6 +19,8 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Three.js for Real-Time 3D Character Viewport -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 
     <script>
         tailwind.config = {
@@ -483,49 +485,115 @@
             { id: 'first_victory', cat: 'arena', title: 'Arena Rookie', desc: 'Win your first Streak Battle in the Arena.', reward: 75, icon: 'swords', target: 1, stat: 'battles' },
             { id: 'boss_slayer', cat: 'arena', title: 'Boss Slayer', desc: 'Win 5 Streak Battles in the Arena.', reward: 180, icon: 'skull', target: 5, stat: 'battles' },
             { id: 'arena_15', cat: 'arena', title: 'Arena Legend', desc: 'Win 15 Streak Battles in the Arena.', reward: 400, icon: 'trophy', target: 15, stat: 'battles' },
+            { id: 'arena_30', cat: 'arena', title: 'Undisputed Champion', desc: 'Win 30 Streak Battles in the Arena.', reward: 750, icon: 'crown', target: 30, stat: 'battles' },
+            { id: 'wardrobe_18', cat: 'arena', title: 'Luxury Vault', desc: 'Unlock 18+ wardrobe items in the Studio.', reward: 600, icon: 'sparkles', target: 18, stat: 'unlocked_items' },
+            { id: 'high_roller', cat: 'arena', title: 'High Roller', desc: 'Own any luxury item worth 1,000+ FitCoins.', reward: 400, icon: 'gem', target: 1, stat: 'luxury_item' },
             { id: 'giant_killer', cat: 'arena', title: 'Giant Killer', desc: 'Defeat a boss tier higher than your current stage.', reward: 200, icon: 'trophy', target: 1, stat: 'giant' }
         ];
 
         const PET_SHOP = {
+            outfit: [
+                { id: 'standard', name: 'Classic Gym Kit', cost: 0, hpBonus: 0, atkBonus: 0, defBonus: 0 },
+                { id: 'tank_shorts', name: 'Mesh Singlet & Runners', cost: 120, hpBonus: 10, atkBonus: 2, defBonus: 2 },
+                { id: 'tracksuit', name: 'Pro Tech Tracksuit', cost: 180, hpBonus: 15, atkBonus: 3, defBonus: 3 },
+                { id: 'compression', name: 'Stealth Compression', cost: 350, hpBonus: 25, atkBonus: 6, defBonus: 5 },
+                { id: 'hoodie', name: 'Sleeveless Street Hoodie', cost: 520, hpBonus: 35, atkBonus: 9, defBonus: 7 },
+                { id: 'varsity', name: 'Champion Varsity Jacket', cost: 680, hpBonus: 42, atkBonus: 11, defBonus: 9 },
+                { id: 'gi', name: 'Grandmaster Martial Gi', cost: 780, hpBonus: 48, atkBonus: 14, defBonus: 10 },
+                { id: 'tactical', name: 'Spec-Ops Tactical Vest', cost: 960, hpBonus: 56, atkBonus: 16, defBonus: 13 },
+                { id: 'cyber_suit', name: 'Titanium Exo-Suit', cost: 1150, hpBonus: 68, atkBonus: 19, defBonus: 15 },
+                { id: 'samurai', name: 'Ronin Shogun Armor', cost: 1400, hpBonus: 80, atkBonus: 22, defBonus: 17 },
+                { id: 'royal_drip', name: '24K Champion Jacket', cost: 1650, hpBonus: 95, atkBonus: 25, defBonus: 20 },
+                { id: 'celestial', name: 'Celestial Sovereign Plate', cost: 2200, hpBonus: 120, atkBonus: 32, defBonus: 26 }
+            ],
+            footwear: [
+                { id: 'trainers', name: 'Classic Court Trainers', cost: 0, hpBonus: 0, atkBonus: 0, defBonus: 0 },
+                { id: 'runners', name: 'Aero Carbon Runners', cost: 140, hpBonus: 8, atkBonus: 3, defBonus: 2 },
+                { id: 'hightops', name: 'Street High-Tops', cost: 260, hpBonus: 14, atkBonus: 5, defBonus: 4 },
+                { id: 'boxing_boots', name: 'Pro Ring Boots', cost: 420, hpBonus: 20, atkBonus: 8, defBonus: 6 },
+                { id: 'cyber_greaves', name: 'Titanium Greaves', cost: 680, hpBonus: 30, atkBonus: 11, defBonus: 9 },
+                { id: 'gold_kicks', name: '24K Air Golds', cost: 980, hpBonus: 42, atkBonus: 15, defBonus: 12 },
+                { id: 'jet_boots', name: 'Thruster Hover Boots', cost: 1380, hpBonus: 55, atkBonus: 20, defBonus: 15 }
+            ],
             species: [
                 { id: 'dragon', name: 'Neon Volt', cost: 0, primary: '#e0ff33', secondary: '#84cc16' },
                 { id: 'fox', name: 'Solar Blaze', cost: 150, primary: '#fb923c', secondary: '#ea580c' },
                 { id: 'panther', name: 'Royal Shadow', cost: 250, primary: '#a78bfa', secondary: '#7c3aed' },
-                { id: 'robo', name: 'Cyber Frost', cost: 350, primary: '#22d3ee', secondary: '#0284c7' }
+                { id: 'robo', name: 'Cyber Frost', cost: 350, primary: '#22d3ee', secondary: '#0284c7' },
+                { id: 'emerald_bolt', name: 'Emerald Surge', cost: 450, primary: '#34d399', secondary: '#059669' },
+                { id: 'obsidian', name: 'Obsidian Gold', cost: 550, primary: '#facc15', secondary: '#a16207' },
+                { id: 'crimson', name: 'Crimson Apex', cost: 800, primary: '#f43f5e', secondary: '#be123c' },
+                { id: 'cobalt', name: 'Electric Cobalt', cost: 950, primary: '#3b82f6', secondary: '#1d4ed8' },
+                { id: 'platinum', name: 'Platinum Ice', cost: 1200, primary: '#f8fafc', secondary: '#94a3b8' },
+                { id: 'ultraviolet', name: 'Hyper Violet', cost: 1450, primary: '#e879f9', secondary: '#a21caf' }
             ],
             hat: [
-                { id: 'none', name: 'No Headwear', cost: 0 },
-                { id: 'sweatband', name: 'Pro Sweatband', cost: 60 },
-                { id: 'cap', name: 'Backward Cap', cost: 120 },
-                { id: 'crown', name: 'King Crown', cost: 250 },
-                { id: 'halo', name: 'Champion Halo', cost: 300 }
+                { id: 'none', name: 'No Headwear', cost: 0, hpBonus: 0 },
+                { id: 'sweatband', name: 'Pro Sweatband', cost: 60, hpBonus: 15 },
+                { id: 'beanie', name: 'Street Knit Beanie', cost: 110, hpBonus: 20 },
+                { id: 'cap', name: 'Backward Cap', cost: 160, hpBonus: 25 },
+                { id: 'bandana', name: 'Ninja Battle Bandana', cost: 240, hpBonus: 30 },
+                { id: 'crown', name: 'King Crown', cost: 320, hpBonus: 35 },
+                { id: 'headphones', name: 'Studio Headphones', cost: 480, hpBonus: 45 },
+                { id: 'halo', name: 'Champion Halo', cost: 650, hpBonus: 55 },
+                { id: 'wolf_hood', name: 'Apex Wolf Hood', cost: 820, hpBonus: 65 },
+                { id: 'spartan', name: 'Spartan Crest Helm', cost: 950, hpBonus: 75 },
+                { id: 'cyber_helm', name: 'Valkyrie Cyber Helm', cost: 1200, hpBonus: 90 },
+                { id: 'diamond_crown', name: 'Diamond Sovereign', cost: 1500, hpBonus: 110 }
             ],
             glasses: [
-                { id: 'none', name: 'No Eyewear', cost: 0 },
-                { id: 'shades', name: 'Pixel Shades', cost: 80 },
-                { id: 'visor', name: 'Cyber Visor', cost: 180 },
-                { id: 'monocle', name: 'Classy Monocle', cost: 220 }
+                { id: 'none', name: 'No Eyewear', cost: 0, atkBonus: 0 },
+                { id: 'shades', name: 'Pixel Shades', cost: 90, atkBonus: 3 },
+                { id: 'aviators', name: 'Gold Rim Aviators', cost: 160, atkBonus: 4 },
+                { id: 'visor', name: 'Cyber Visor', cost: 210, atkBonus: 5 },
+                { id: 'monocle', name: 'Classy Monocle', cost: 300, atkBonus: 7 },
+                { id: 'sport_shades', name: 'Aero Speed Shields', cost: 480, atkBonus: 10 },
+                { id: 'ski_goggles', name: 'Alpine Chrome Goggles', cost: 620, atkBonus: 12 },
+                { id: 'laser_goggles', name: 'Tactical Night Goggles', cost: 750, atkBonus: 14 },
+                { id: 'flame_shades', name: 'Inferno Rimless Shades', cost: 950, atkBonus: 17 },
+                { id: 'gold_frames', name: '24K Luxury Frames', cost: 1200, atkBonus: 21 }
             ],
             gear: [
-                { id: 'none', name: 'No Gear', cost: 0 },
-                { id: 'dumbbell', name: 'Neon Dumbbell', cost: 90 },
-                { id: 'chain', name: 'Gold Chain', cost: 160 },
-                { id: 'cape', name: 'Hero Cape', cost: 280 }
+                { id: 'none', name: 'No Gear', cost: 0, atkBonus: 0 },
+                { id: 'watch', name: 'Pro Chrono Smartwatch', cost: 80, atkBonus: 2 },
+                { id: 'dumbbell', name: 'Neon Dumbbell', cost: 110, atkBonus: 4 },
+                { id: 'chain', name: 'Cuban Gold Chain', cost: 220, atkBonus: 6 },
+                { id: 'kettlebell', name: 'Heavy Kettlebell', cost: 340, atkBonus: 9 },
+                { id: 'shield', name: 'Titanium Riot Shield', cost: 420, atkBonus: 11 },
+                { id: 'cape', name: 'Hero Cape', cost: 480, atkBonus: 12 },
+                { id: 'boxing_gloves', name: 'Pro Boxing Gloves', cost: 680, atkBonus: 16 },
+                { id: 'battle_axe', name: 'Obsidian Battle Axe', cost: 840, atkBonus: 19 },
+                { id: 'katana', name: 'Shadow Katana', cost: 980, atkBonus: 22 },
+                { id: 'trident', name: 'Poseidon Gold Trident', cost: 1250, atkBonus: 26 },
+                { id: 'wings', name: 'Valkyrie Wings', cost: 1550, atkBonus: 31 }
             ],
             aura: [
-                { id: 'none', name: 'No Aura', cost: 0 },
-                { id: 'flame', name: 'Fire Aura', cost: 140 },
-                { id: 'lightning', name: 'Volt Surge', cost: 240 },
-                { id: 'stars', name: 'Cosmic Glow', cost: 320 }
+                { id: 'none', name: 'No Aura', cost: 0, defBonus: 0 },
+                { id: 'mist', name: 'Frost Vapor Mist', cost: 110, defBonus: 2 },
+                { id: 'flame', name: 'Fire Aura', cost: 160, defBonus: 4 },
+                { id: 'lightning', name: 'Volt Surge', cost: 290, defBonus: 7 },
+                { id: 'stars', name: 'Cosmic Glow', cost: 450, defBonus: 10 },
+                { id: 'shadow_smoke', name: 'Phantom Dark Flame', cost: 580, defBonus: 12 },
+                { id: 'emerald', name: 'Bio-Pulse Matrix', cost: 720, defBonus: 14 },
+                { id: 'eclipse', name: 'Solar Eclipse Ring', cost: 1050, defBonus: 19 },
+                { id: 'supernova', name: 'Supernova Shockwave', cost: 1300, defBonus: 22 },
+                { id: 'god_mode', name: 'Ascended Sovereign', cost: 1650, defBonus: 27 }
             ]
         };
 
         const ARENA_BOSSES = [
-            { id: 'imp', name: 'Couch Potato Imp', tierIdx: 0, tierLabel: 'Starter Boss', hp: 85, atk: 12, def: 3, reward: 35, desc: 'Feeds on "I will start tomorrow" excuses.' },
-            { id: 'phantom', name: 'Snooze Button Phantom', tierIdx: 1, tierLabel: 'Easy Boss', hp: 130, atk: 18, def: 6, reward: 55, desc: 'Drains morning momentum before your feet hit the floor.' },
-            { id: 'shadow', name: 'Procrastination Shadow', tierIdx: 2, tierLabel: 'Steady Boss', hp: 190, atk: 25, def: 10, reward: 85, desc: 'Convinces you that scrolling for 5 minutes will not turn into an hour.' },
-            { id: 'golem', name: 'Fatigue Golem', tierIdx: 3, tierLabel: 'Hard Boss', hp: 260, atk: 33, def: 15, reward: 125, desc: 'Heavy stone sentinel that tests true muscular endurance.' },
-            { id: 'overlord', name: 'Overlord of Excuses', tierIdx: 4, tierLabel: 'Elite Boss', hp: 350, atk: 42, def: 22, reward: 200, desc: 'The final titan. Only relentless discipline can shatter its armor.' }
+            { id: 'imp', name: 'Couch Potato Imp', tierIdx: 0, tierLabel: 'Starter • Rank 1', hp: 85, atk: 12, def: 3, reward: 40, accent: '#a3e635', desc: 'Feeds on "I will start tomorrow" excuses.' },
+            { id: 'slacker', name: 'Scroll-Lock Goblin', tierIdx: 0, tierLabel: 'Starter • Rank 2', hp: 110, atk: 15, def: 5, reward: 55, accent: '#84cc16', desc: 'Traps beginners in endless social feeds.' },
+            { id: 'phantom', name: 'Snooze Button Phantom', tierIdx: 1, tierLabel: 'Easy • Rank 3', hp: 140, atk: 19, def: 7, reward: 75, accent: '#38bdf8', desc: 'Drains morning momentum before your feet hit the floor.' },
+            { id: 'craving', name: 'Sugar Rush Banshee', tierIdx: 1, tierLabel: 'Easy • Rank 4', hp: 170, atk: 23, def: 9, reward: 95, accent: '#22d3ee', desc: 'Tests your discipline with late-night energy crashes.' },
+            { id: 'shadow', name: 'Procrastination Shadow', tierIdx: 2, tierLabel: 'Steady • Rank 5', hp: 210, atk: 27, def: 12, reward: 125, accent: '#a78bfa', desc: 'Convinces you that 5 minutes of rest will not turn into an hour.' },
+            { id: 'berserker', name: 'Burnout Berserker', tierIdx: 2, tierLabel: 'Steady • Rank 6', hp: 250, atk: 32, def: 14, reward: 155, accent: '#c084fc', desc: 'Punishes sloppy form and skipped recovery check-ins.' },
+            { id: 'golem', name: 'Fatigue Golem', tierIdx: 3, tierLabel: 'Hard • Rank 7', hp: 300, atk: 37, def: 18, reward: 195, accent: '#fb923c', desc: 'Heavy stone sentinel that tests true muscular endurance.' },
+            { id: 'warden', name: 'Gravity Warden', tierIdx: 3, tierLabel: 'Hard • Rank 8', hp: 355, atk: 43, def: 21, reward: 240, accent: '#f97316', desc: 'Doubles the weight of every push-up, squat, and plank.' },
+            { id: 'overlord', name: 'Overlord of Excuses', tierIdx: 4, tierLabel: 'Elite • Rank 9', hp: 420, atk: 49, def: 25, reward: 300, accent: '#fb7185', desc: 'Commanding warlord who breaks weak routines.' },
+            { id: 'valkyrie', name: 'Iron Valkyrie', tierIdx: 4, tierLabel: 'Elite • Rank 10', hp: 490, atk: 56, def: 29, reward: 375, accent: '#f43f5e', desc: 'Relentless duelist with blistering counter-strikes.' },
+            { id: 'colossus', name: 'Obsidian Colossus', tierIdx: 4, tierLabel: 'Mythic • Rank 11', hp: 580, atk: 64, def: 34, reward: 460, accent: '#facc15', desc: 'Armored juggernaut forged for luxury-geared champions.' },
+            { id: 'emperor', name: 'Apex Sovereign Titan', tierIdx: 4, tierLabel: 'Mythic • Final Boss', hp: 700, atk: 74, def: 40, reward: 600, accent: '#e0ff33', desc: 'The ultimate test of strength, streak, and championship gear.' }
         ];
 
         const MOTIVATIONAL_QUOTES = [
@@ -556,12 +624,14 @@
             microWorkouts: 0,
             pet: {
                 name: 'Apex',
+                outfit: 'standard',
+                footwear: 'trainers',
                 species: 'dragon',
                 hat: 'none',
                 glasses: 'none',
                 gear: 'none',
                 aura: 'none',
-                unlocked: ['species:dragon', 'hat:none', 'glasses:none', 'gear:none', 'aura:none']
+                unlocked: ['outfit:standard', 'footwear:trainers', 'species:dragon', 'hat:none', 'glasses:none', 'gear:none', 'aura:none']
             },
             startDate: new Date().toISOString()
         };
@@ -601,6 +671,11 @@
                         if (!this.data.pet) {
                             this.data.pet = JSON.parse(JSON.stringify(defaultState.pet));
                         }
+                        if (!this.data.pet.outfit) this.data.pet.outfit = 'standard';
+                        if (!this.data.pet.footwear) this.data.pet.footwear = 'trainers';
+                        if (!Array.isArray(this.data.pet.unlocked)) this.data.pet.unlocked = [];
+                        if (!this.data.pet.unlocked.includes('outfit:standard')) this.data.pet.unlocked.push('outfit:standard');
+                        if (!this.data.pet.unlocked.includes('footwear:trainers')) this.data.pet.unlocked.push('footwear:trainers');
                     } catch (e) {
                         this.data = JSON.parse(JSON.stringify(defaultState));
                     }
@@ -737,13 +812,16 @@
             const streak = getStreakInfo().current;
             const pet = store.data.pet;
 
-            let gearBonusAtk = 0;
-            let gearBonusDef = 0;
-            let gearBonusHp = 0;
-            if (pet.hat !== 'none') gearBonusHp += 20;
-            if (pet.glasses !== 'none') gearBonusAtk += 4;
-            if (pet.gear !== 'none') gearBonusAtk += 6;
-            if (pet.aura !== 'none') gearBonusDef += 5;
+            const outfitObj = PET_SHOP.outfit.find(i => i.id === (pet.outfit || 'standard')) || PET_SHOP.outfit[0];
+            const footwearObj = PET_SHOP.footwear.find(i => i.id === (pet.footwear || 'trainers')) || PET_SHOP.footwear[0];
+            const hatObj = PET_SHOP.hat.find(i => i.id === pet.hat) || PET_SHOP.hat[0];
+            const glassesObj = PET_SHOP.glasses.find(i => i.id === pet.glasses) || PET_SHOP.glasses[0];
+            const gearObj = PET_SHOP.gear.find(i => i.id === pet.gear) || PET_SHOP.gear[0];
+            const auraObj = PET_SHOP.aura.find(i => i.id === pet.aura) || PET_SHOP.aura[0];
+
+            const gearBonusHp = (outfitObj.hpBonus || 0) + (footwearObj.hpBonus || 0) + (hatObj.hpBonus || 0);
+            const gearBonusAtk = (outfitObj.atkBonus || 0) + (footwearObj.atkBonus || 0) + (glassesObj.atkBonus || 0) + (gearObj.atkBonus || 0);
+            const gearBonusDef = (outfitObj.defBonus || 0) + (footwearObj.defBonus || 0) + (auraObj.defBonus || 0);
 
             const maxHp = 100 + (stageIdx * 45) + (totalWorkouts * 3) + gearBonusHp;
             const atk = 16 + (stageIdx * 8) + Math.floor(totalWorkouts * 0.8) + gearBonusAtk;
@@ -753,7 +831,643 @@
             return { stageIdx, maxHp, atk, def, crit, streak };
         }
 
-        // --- 4. EXPRESSIVE BITMOJI-STYLE FIGHTER AVATAR RENDERER ---
+        // --- 4. REAL-TIME 3D WEBGL FIGHTER ENGINE (THREE.JS) + 3D-SHADED PORTRAIT RENDERER ---
+        let threeStudio = {
+            renderer: null,
+            scene: null,
+            camera: null,
+            avatarGroup: null,
+            auraRing: null,
+            animId: null,
+            rotY: 0.28,
+            isDragging: false,
+            lastX: 0,
+            clock: 0
+        };
+
+        function destroyThreeFighterViewport() {
+            if (threeStudio.animId) {
+                cancelAnimationFrame(threeStudio.animId);
+                threeStudio.animId = null;
+            }
+            if (threeStudio.renderer) {
+                try {
+                    threeStudio.renderer.dispose();
+                } catch (e) {}
+                threeStudio.renderer = null;
+            }
+            threeStudio.scene = null;
+            threeStudio.camera = null;
+            threeStudio.avatarGroup = null;
+            threeStudio.auraRing = null;
+        }
+
+        function buildThreeFighterGroup(previewOverrides = null) {
+            const group = new THREE.Group();
+            const gender = store.data.gender || 'male';
+            const stage = store.data.difficulty || 'steady';
+            const basePet = store.data.pet || defaultState.pet;
+            const pet = previewOverrides ? Object.assign({}, basePet, previewOverrides) : basePet;
+
+            const speciesObj = PET_SHOP.species.find(s => s.id === pet.species) || PET_SHOP.species[0];
+            const skinObj = SKIN_TONES.find(s => s.id === store.data.skinTone) || SKIN_TONES[2];
+
+            const primaryColor = new THREE.Color(speciesObj.primary);
+            const secondaryColor = new THREE.Color(speciesObj.secondary);
+            const skinColor = new THREE.Color(skinObj.base);
+            const skinShadeColor = new THREE.Color(skinObj.shade);
+            const outfitId = pet.outfit || 'standard';
+            const footwearId = pet.footwear || 'trainers';
+
+            const stageScales = {
+                starter: { shoulder: 0.44, chest: 0.34, waist: 0.25, armR: 0.085, legR: 0.115, pecScale: 0.75 },
+                easy:    { shoulder: 0.49, chest: 0.38, waist: 0.26, armR: 0.10,  legR: 0.13,  pecScale: 0.9 },
+                steady:  { shoulder: 0.54, chest: 0.42, waist: 0.26, armR: 0.115, legR: 0.145, pecScale: 1.05 },
+                hard:    { shoulder: 0.59, chest: 0.46, waist: 0.27, armR: 0.13,  legR: 0.16,  pecScale: 1.2 },
+                elite:   { shoulder: 0.65, chest: 0.51, waist: 0.28, armR: 0.148, legR: 0.175, pecScale: 1.38 }
+            };
+            const sc = stageScales[stage] || stageScales.steady;
+
+            const skinMat = new THREE.MeshStandardMaterial({ color: skinColor, roughness: 0.48, metalness: 0.04 });
+            const skinShadowMat = new THREE.MeshStandardMaterial({ color: skinShadeColor, roughness: 0.55, metalness: 0.04 });
+            const hairMat = new THREE.MeshStandardMaterial({ color: 0x161619, roughness: 0.42, metalness: 0.12 });
+            const primaryMat = new THREE.MeshStandardMaterial({ color: primaryColor, roughness: 0.35, metalness: 0.25 });
+            const secondaryMat = new THREE.MeshStandardMaterial({ color: secondaryColor, roughness: 0.4, metalness: 0.2 });
+            const darkMat = new THREE.MeshStandardMaterial({ color: 0x141417, roughness: 0.45, metalness: 0.15 });
+            const goldMat = new THREE.MeshStandardMaterial({ color: 0xfacc15, roughness: 0.22, metalness: 0.85 });
+            const steelMat = new THREE.MeshStandardMaterial({ color: 0xd4d4d8, roughness: 0.25, metalness: 0.82 });
+            const whiteMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.35, metalness: 0.05 });
+
+            // Determine torso, sleeve, and leg materials by outfit
+            let torsoMat = gender === 'female' ? primaryMat : darkMat;
+            let sleeveMat = skinMat;
+            let pantsMat = gender === 'female' ? darkMat : primaryMat;
+            let isLongPants = false;
+            let isLongSleeves = false;
+
+            if (outfitId === 'tank_shorts') {
+                torsoMat = primaryMat;
+                pantsMat = darkMat;
+            } else if (outfitId === 'tracksuit') {
+                torsoMat = darkMat;
+                sleeveMat = darkMat;
+                pantsMat = darkMat;
+                isLongPants = true;
+                isLongSleeves = true;
+            } else if (outfitId === 'compression') {
+                torsoMat = new THREE.MeshStandardMaterial({ color: 0x09090b, roughness: 0.28, metalness: 0.35 });
+                sleeveMat = torsoMat;
+                pantsMat = torsoMat;
+                isLongPants = true;
+                isLongSleeves = true;
+            } else if (outfitId === 'hoodie') {
+                torsoMat = primaryMat;
+                pantsMat = darkMat;
+            } else if (outfitId === 'varsity') {
+                torsoMat = darkMat;
+                sleeveMat = whiteMat;
+                pantsMat = darkMat;
+                isLongPants = true;
+                isLongSleeves = true;
+            } else if (outfitId === 'gi') {
+                torsoMat = whiteMat;
+                sleeveMat = whiteMat;
+                pantsMat = whiteMat;
+                isLongPants = true;
+            } else if (outfitId === 'tactical') {
+                torsoMat = new THREE.MeshStandardMaterial({ color: 0x27272a, roughness: 0.6, metalness: 0.3 });
+                sleeveMat = darkMat;
+                pantsMat = darkMat;
+                isLongPants = true;
+                isLongSleeves = true;
+            } else if (outfitId === 'cyber_suit') {
+                torsoMat = new THREE.MeshStandardMaterial({ color: 0x27272a, roughness: 0.22, metalness: 0.8 });
+                sleeveMat = torsoMat;
+                pantsMat = torsoMat;
+                isLongPants = true;
+                isLongSleeves = true;
+            } else if (outfitId === 'samurai') {
+                torsoMat = new THREE.MeshStandardMaterial({ color: 0x7f1d1d, roughness: 0.3, metalness: 0.65 });
+                sleeveMat = darkMat;
+                pantsMat = darkMat;
+                isLongPants = true;
+                isLongSleeves = true;
+            } else if (outfitId === 'royal_drip') {
+                torsoMat = darkMat;
+                sleeveMat = darkMat;
+                pantsMat = darkMat;
+                isLongPants = true;
+                isLongSleeves = true;
+            } else if (outfitId === 'celestial') {
+                torsoMat = goldMat;
+                sleeveMat = whiteMat;
+                pantsMat = whiteMat;
+                isLongPants = true;
+                isLongSleeves = true;
+            }
+
+            // Ground Pedestal Disc
+            const pedestal = new THREE.Mesh(
+                new THREE.CylinderGeometry(0.88, 0.96, 0.08, 36),
+                new THREE.MeshStandardMaterial({ color: 0x18181b, roughness: 0.4, metalness: 0.5 })
+            );
+            pedestal.position.y = -1.62;
+            group.add(pedestal);
+
+            const pedestalRing = new THREE.Mesh(
+                new THREE.TorusGeometry(0.92, 0.018, 12, 48),
+                primaryMat
+            );
+            pedestalRing.rotation.x = Math.PI / 2;
+            pedestalRing.position.y = -1.58;
+            group.add(pedestalRing);
+
+            // --- HEAD & REALISTIC 3D FACIAL FEATURES ---
+            const headGroup = new THREE.Group();
+            headGroup.position.set(0, 1.08, 0);
+
+            const cranium = new THREE.Mesh(new THREE.SphereGeometry(0.39, 32, 32), skinMat);
+            cranium.scale.set(0.94, 1.08, 0.98);
+            headGroup.add(cranium);
+
+            const jaw = new THREE.Mesh(new THREE.SphereGeometry(0.28, 24, 24), skinMat);
+            jaw.position.set(0, -0.17, 0.05);
+            jaw.scale.set(0.88, 0.85, 0.92);
+            headGroup.add(jaw);
+
+            // Ears
+            [-0.37, 0.37].forEach(ex => {
+                const ear = new THREE.Mesh(new THREE.SphereGeometry(0.075, 16, 16), skinShadowMat);
+                ear.position.set(ex, -0.02, -0.02);
+                ear.scale.set(0.55, 1.1, 0.75);
+                headGroup.add(ear);
+            });
+
+            // 3D Sculpted Nose
+            const noseBridge = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.036, 0.13, 14), skinMat);
+            noseBridge.position.set(0, -0.02, 0.38);
+            noseBridge.rotation.x = -0.22;
+            headGroup.add(noseBridge);
+
+            const noseTip = new THREE.Mesh(new THREE.SphereGeometry(0.038, 16, 16), skinShadowMat);
+            noseTip.position.set(0, -0.08, 0.40);
+            headGroup.add(noseTip);
+
+            // 3D Eyeballs, Irises, Pupils, Catchlights & Eyebrows
+            const eyeColors = { fair: 0x4b6b88, light: 0x5c4033, medium: 0x4a2e1b, tan: 0x362011, deep: 0x241409 };
+            const irisMat = new THREE.MeshStandardMaterial({ color: eyeColors[skinObj.id] || 0x4a2e1b, roughness: 0.2 });
+            const pupilMat = new THREE.MeshBasicMaterial({ color: 0x09090b });
+            const catchMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+
+            [-0.135, 0.135].forEach((eyeX, idx) => {
+                const eyeWhite = new THREE.Mesh(new THREE.SphereGeometry(0.058, 18, 18), whiteMat);
+                eyeWhite.position.set(eyeX, 0.04, 0.335);
+                eyeWhite.scale.set(1.15, 0.82, 0.65);
+                headGroup.add(eyeWhite);
+
+                const iris = new THREE.Mesh(new THREE.SphereGeometry(0.034, 16, 16), irisMat);
+                iris.position.set(eyeX, 0.04, 0.365);
+                iris.scale.set(1, 1, 0.5);
+                headGroup.add(iris);
+
+                const pupil = new THREE.Mesh(new THREE.SphereGeometry(0.018, 12, 12), pupilMat);
+                pupil.position.set(eyeX, 0.04, 0.376);
+                headGroup.add(pupil);
+
+                const catchlight = new THREE.Mesh(new THREE.SphereGeometry(0.009, 8, 8), catchMat);
+                catchlight.position.set(eyeX - 0.012, 0.052, 0.382);
+                headGroup.add(catchlight);
+
+                const brow = new THREE.Mesh(new THREE.BoxGeometry(0.125, 0.024, 0.03), hairMat);
+                brow.position.set(eyeX, 0.125, 0.355);
+                brow.rotation.z = idx === 0 ? 0.08 : -0.08;
+                headGroup.add(brow);
+            });
+
+            // 3D Confident Smile
+            const smile = new THREE.Mesh(new THREE.TorusGeometry(0.085, 0.016, 10, 20, Math.PI * 0.78), whiteMat);
+            smile.position.set(0, -0.175, 0.345);
+            smile.rotation.z = Math.PI * 1.11;
+            headGroup.add(smile);
+
+            // 3D Sculpted Hair
+            const hairCap = new THREE.Mesh(new THREE.SphereGeometry(0.415, 28, 28), hairMat);
+            hairCap.position.set(0, 0.07, -0.035);
+            hairCap.scale.set(0.96, 1.02, 1.02);
+            headGroup.add(hairCap);
+
+            if (gender === 'female') {
+                const highBun = new THREE.Mesh(new THREE.SphereGeometry(0.17, 20, 20), hairMat);
+                highBun.position.set(0, 0.38, -0.24);
+                headGroup.add(highBun);
+
+                const hairTie = new THREE.Mesh(new THREE.TorusGeometry(0.11, 0.022, 10, 24), primaryMat);
+                hairTie.position.set(0, 0.31, -0.19);
+                hairTie.rotation.x = Math.PI / 3;
+                headGroup.add(hairTie);
+            } else {
+                const topFade = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.14, 0.52), hairMat);
+                topFade.position.set(0, 0.36, -0.01);
+                headGroup.add(topFade);
+            }
+
+            // 3D Headwear
+            if (pet.hat === 'sweatband') {
+                const band = new THREE.Mesh(new THREE.CylinderGeometry(0.405, 0.405, 0.08, 32, 1, true), primaryMat);
+                band.position.set(0, 0.19, 0);
+                headGroup.add(band);
+            } else if (pet.hat === 'beanie') {
+                const beanie = new THREE.Mesh(new THREE.SphereGeometry(0.43, 28, 20, 0, Math.PI * 2, 0, Math.PI * 0.56), darkMat);
+                beanie.position.set(0, 0.06, 0);
+                headGroup.add(beanie);
+                const pom = new THREE.Mesh(new THREE.SphereGeometry(0.08, 16, 16), primaryMat);
+                pom.position.set(0, 0.49, -0.04);
+                headGroup.add(pom);
+            } else if (pet.hat === 'cap') {
+                const dome = new THREE.Mesh(new THREE.SphereGeometry(0.425, 24, 18, 0, Math.PI * 2, 0, Math.PI * 0.52), primaryMat);
+                dome.position.set(0, 0.08, 0);
+                headGroup.add(dome);
+                const brim = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.3, 0.025, 20), secondaryMat);
+                brim.position.set(0, 0.16, -0.34);
+                brim.rotation.x = -0.22;
+                headGroup.add(brim);
+            } else if (pet.hat === 'bandana') {
+                const bandana = new THREE.Mesh(new THREE.CylinderGeometry(0.41, 0.41, 0.09, 32), primaryMat);
+                bandana.position.set(0, 0.19, 0);
+                headGroup.add(bandana);
+                [-0.12, 0.12].forEach(tx => {
+                    const tail = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.28, 0.02), primaryMat);
+                    tail.position.set(tx, 0.06, -0.42);
+                    tail.rotation.z = tx > 0 ? -0.25 : 0.25;
+                    headGroup.add(tail);
+                });
+            } else if (pet.hat === 'crown' || pet.hat === 'diamond_crown') {
+                const cMat = pet.hat === 'diamond_crown' ? steelMat : goldMat;
+                const base = new THREE.Mesh(new THREE.CylinderGeometry(0.27, 0.25, 0.14, 24), cMat);
+                base.position.set(0, 0.46, 0);
+                headGroup.add(base);
+                for (let i = 0; i < 6; i++) {
+                    const ang = (i / 6) * Math.PI * 2;
+                    const spike = new THREE.Mesh(new THREE.ConeGeometry(0.05, 0.14, 8), pet.hat === 'diamond_crown' ? primaryMat : cMat);
+                    spike.position.set(Math.cos(ang) * 0.24, 0.56, Math.sin(ang) * 0.24);
+                    headGroup.add(spike);
+                }
+            } else if (pet.hat === 'headphones') {
+                const arc = new THREE.Mesh(new THREE.TorusGeometry(0.44, 0.032, 12, 32, Math.PI), darkMat);
+                arc.position.set(0, 0.05, 0);
+                headGroup.add(arc);
+                [-0.43, 0.43].forEach(hx => {
+                    const cup = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.08, 20), primaryMat);
+                    cup.rotation.z = Math.PI / 2;
+                    cup.position.set(hx, 0.02, 0);
+                    headGroup.add(cup);
+                });
+            } else if (pet.hat === 'halo') {
+                const halo = new THREE.Mesh(new THREE.TorusGeometry(0.32, 0.024, 12, 36), goldMat);
+                halo.rotation.x = Math.PI / 2;
+                halo.position.set(0, 0.56, 0);
+                headGroup.add(halo);
+            } else if (pet.hat === 'wolf_hood') {
+                const hood = new THREE.Mesh(new THREE.SphereGeometry(0.45, 24, 20, 0, Math.PI * 2, 0, Math.PI * 0.65), darkMat);
+                hood.position.set(0, 0.05, -0.02);
+                headGroup.add(hood);
+                [-0.22, 0.22].forEach(wx => {
+                    const wEar = new THREE.Mesh(new THREE.ConeGeometry(0.09, 0.24, 6), primaryMat);
+                    wEar.position.set(wx, 0.50, -0.04);
+                    headGroup.add(wEar);
+                });
+            } else if (pet.hat === 'spartan' || pet.hat === 'cyber_helm') {
+                const helmMat = pet.hat === 'spartan' ? goldMat : steelMat;
+                const helm = new THREE.Mesh(new THREE.SphereGeometry(0.44, 24, 20, 0, Math.PI * 2, 0, Math.PI * 0.6), helmMat);
+                helm.position.set(0, 0.06, 0);
+                headGroup.add(helm);
+                const crest = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.22, 0.54), primaryMat);
+                crest.position.set(0, 0.50, -0.02);
+                headGroup.add(crest);
+            }
+
+            // 3D Eyewear
+            if (pet.glasses !== 'none') {
+                const gMat = pet.glasses === 'gold_frames' || pet.glasses === 'aviators' || pet.glasses === 'monocle'
+                    ? goldMat
+                    : pet.glasses === 'visor' || pet.glasses === 'sport_shades' || pet.glasses === 'flame_shades'
+                        ? primaryMat
+                        : darkMat;
+                if (pet.glasses === 'monocle') {
+                    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.085, 0.014, 10, 24), goldMat);
+                    ring.position.set(0.135, 0.04, 0.395);
+                    headGroup.add(ring);
+                } else if (pet.glasses === 'visor' || pet.glasses === 'sport_shades' || pet.glasses === 'ski_goggles') {
+                    const visor = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.13, 0.12), gMat);
+                    visor.position.set(0, 0.045, 0.375);
+                    headGroup.add(visor);
+                } else {
+                    [-0.135, 0.135].forEach(lx => {
+                        const lens = new THREE.Mesh(new THREE.BoxGeometry(0.17, 0.10, 0.04), gMat);
+                        lens.position.set(lx, 0.04, 0.392);
+                        headGroup.add(lens);
+                    });
+                    const bridge = new THREE.Mesh(new THREE.BoxGeometry(0.10, 0.02, 0.03), gMat);
+                    bridge.position.set(0, 0.05, 0.395);
+                    headGroup.add(bridge);
+                }
+            }
+
+            group.add(headGroup);
+
+            // --- NECK & SCULPTED ATHLETIC TORSO ---
+            const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.15, 0.24, 20), skinShadowMat);
+            neck.position.set(0, 0.68, 0);
+            group.add(neck);
+
+            const torso = new THREE.Mesh(new THREE.CylinderGeometry(sc.chest, sc.waist, 0.92, 28), torsoMat);
+            torso.position.set(0, 0.16, 0);
+            torso.scale.set(1.05, 1, 0.68);
+            group.add(torso);
+
+            // Sculpted 3D Pectorals / Chest Definition
+            [-0.14, 0.14].forEach(px => {
+                const pec = new THREE.Mesh(new THREE.SphereGeometry(0.16 * sc.pecScale, 20, 20), torsoMat);
+                pec.position.set(px, 0.36, 0.16);
+                pec.scale.set(1.15, 0.85, 0.6);
+                group.add(pec);
+            });
+
+            // Accent Chest Stripe / Core Emblem
+            const emblem = new THREE.Mesh(new THREE.BoxGeometry(sc.chest * 1.1, 0.05, 0.04), primaryMat);
+            emblem.position.set(0, 0.34, 0.245);
+            group.add(emblem);
+
+            if (pet.gear === 'chain') {
+                const chain = new THREE.Mesh(new THREE.TorusGeometry(0.22, 0.024, 12, 32, Math.PI), goldMat);
+                chain.position.set(0, 0.56, 0.17);
+                chain.rotation.z = Math.PI;
+                chain.rotation.x = 0.45;
+                group.add(chain);
+            }
+
+            // --- SCULPTED SHOULDERS, ARMS & HANDS ---
+            [-1, 1].forEach(side => {
+                const sx = side * sc.shoulder;
+                const delt = new THREE.Mesh(new THREE.SphereGeometry(sc.armR * 1.32, 20, 20), sleeveMat);
+                delt.position.set(sx, 0.50, 0);
+                group.add(delt);
+
+                const upperArm = new THREE.Mesh(new THREE.CylinderGeometry(sc.armR * 1.08, sc.armR * 0.92, 0.42, 18), sleeveMat);
+                upperArm.position.set(sx + side * 0.04, 0.28, 0);
+                upperArm.rotation.z = -side * 0.12;
+                group.add(upperArm);
+
+                const forearmMat = isLongSleeves ? sleeveMat : skinMat;
+                const forearm = new THREE.Mesh(new THREE.CylinderGeometry(sc.armR * 0.9, sc.armR * 0.74, 0.40, 18), forearmMat);
+                forearm.position.set(sx + side * 0.08, -0.09, 0.03);
+                forearm.rotation.z = -side * 0.08;
+                forearm.rotation.x = -0.12;
+                group.add(forearm);
+
+                const handMat = pet.gear === 'boxing_gloves' ? primaryMat : skinMat;
+                const handRadius = pet.gear === 'boxing_gloves' ? sc.armR * 1.45 : sc.armR * 0.85;
+                const hand = new THREE.Mesh(new THREE.SphereGeometry(handRadius, 16, 16), handMat);
+                hand.position.set(sx + side * 0.10, -0.31, 0.06);
+                group.add(hand);
+
+                if (side === 1 && pet.gear === 'watch') {
+                    const watch = new THREE.Mesh(new THREE.CylinderGeometry(sc.armR * 0.82, sc.armR * 0.82, 0.06, 18), primaryMat);
+                    watch.position.set(sx + side * 0.09, -0.23, 0.05);
+                    group.add(watch);
+                }
+            });
+
+            // --- HIPS, LEGS & 3D FOOTWEAR ---
+            const pelvis = new THREE.Mesh(new THREE.CylinderGeometry(sc.waist * 1.02, sc.waist * 1.06, 0.26, 24), pantsMat);
+            pelvis.position.set(0, -0.38, 0);
+            pelvis.scale.set(1.05, 1, 0.72);
+            group.add(pelvis);
+
+            let shoeMat = primaryMat;
+            let soleMat = whiteMat;
+            if (footwearId === 'runners') { shoeMat = secondaryMat; }
+            else if (footwearId === 'hightops') { shoeMat = darkMat; soleMat = primaryMat; }
+            else if (footwearId === 'boxing_boots') { shoeMat = whiteMat; soleMat = primaryMat; }
+            else if (footwearId === 'cyber_greaves') { shoeMat = steelMat; soleMat = primaryMat; }
+            else if (footwearId === 'gold_kicks') { shoeMat = goldMat; soleMat = whiteMat; }
+            else if (footwearId === 'jet_boots') { shoeMat = darkMat; soleMat = primaryMat; }
+
+            [-1, 1].forEach(side => {
+                const lx = side * (sc.waist * 0.56);
+                const thigh = new THREE.Mesh(new THREE.CylinderGeometry(sc.legR * 1.08, sc.legR * 0.88, 0.52, 20), pantsMat);
+                thigh.position.set(lx, -0.72, 0);
+                group.add(thigh);
+
+                const calfMat = isLongPants ? pantsMat : skinMat;
+                const calf = new THREE.Mesh(new THREE.CylinderGeometry(sc.legR * 0.86, sc.legR * 0.68, 0.52, 20), calfMat);
+                calf.position.set(lx, -1.20, -0.01);
+                group.add(calf);
+
+                // 3D Sneaker / Boot
+                const shoeHeight = (footwearId === 'hightops' || footwearId === 'boxing_boots' || footwearId === 'cyber_greaves' || footwearId === 'jet_boots') ? 0.22 : 0.14;
+                const shoeUpper = new THREE.Mesh(new THREE.BoxGeometry(sc.legR * 1.55, shoeHeight, 0.36), shoeMat);
+                shoeUpper.position.set(lx, -1.48 + (shoeHeight - 0.14) / 2, 0.06);
+                group.add(shoeUpper);
+
+                const shoeToe = new THREE.Mesh(new THREE.SphereGeometry(sc.legR * 0.78, 16, 16), shoeMat);
+                shoeToe.position.set(lx, -1.49, 0.22);
+                shoeToe.scale.set(1, 0.75, 1.1);
+                group.add(shoeToe);
+
+                const shoeSole = new THREE.Mesh(new THREE.BoxGeometry(sc.legR * 1.65, 0.055, 0.42), soleMat);
+                shoeSole.position.set(lx, -1.55, 0.07);
+                group.add(shoeSole);
+            });
+
+            // --- HANDHELD & BACK GEAR IN 3D ---
+            const rightHandPos = new THREE.Vector3(sc.shoulder + 0.10, -0.31, 0.06);
+            if (pet.gear === 'dumbbell') {
+                const bar = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.46, 12), steelMat);
+                bar.rotation.x = Math.PI / 2;
+                bar.position.copy(rightHandPos);
+                group.add(bar);
+                [-0.19, 0.19].forEach(dz => {
+                    const plate = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.07, 16), primaryMat);
+                    plate.rotation.x = Math.PI / 2;
+                    plate.position.set(rightHandPos.x, rightHandPos.y, rightHandPos.z + dz);
+                    group.add(plate);
+                });
+            } else if (pet.gear === 'kettlebell') {
+                const bell = new THREE.Mesh(new THREE.SphereGeometry(0.14, 18, 18), darkMat);
+                bell.position.set(rightHandPos.x, rightHandPos.y - 0.14, rightHandPos.z);
+                group.add(bell);
+                const handle = new THREE.Mesh(new THREE.TorusGeometry(0.08, 0.022, 10, 20, Math.PI), primaryMat);
+                handle.position.set(rightHandPos.x, rightHandPos.y - 0.03, rightHandPos.z);
+                group.add(handle);
+            } else if (pet.gear === 'shield') {
+                const shield = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.36, 0.05, 24), steelMat);
+                shield.rotation.z = Math.PI / 2;
+                shield.position.set(-sc.shoulder - 0.16, -0.18, 0.10);
+                group.add(shield);
+                const boss = new THREE.Mesh(new THREE.SphereGeometry(0.11, 16, 16), primaryMat);
+                boss.position.set(-sc.shoulder - 0.19, -0.18, 0.10);
+                group.add(boss);
+            } else if (pet.gear === 'cape') {
+                const cape = new THREE.Mesh(new THREE.BoxGeometry(sc.shoulder * 2.1, 1.45, 0.04), primaryMat);
+                cape.position.set(0, -0.12, -0.25);
+                cape.rotation.x = 0.14;
+                group.add(cape);
+            } else if (pet.gear === 'katana' || pet.gear === 'battle_axe' || pet.gear === 'trident') {
+                const wMat = pet.gear === 'trident' ? goldMat : steelMat;
+                const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.024, 0.024, 1.65, 12), wMat);
+                shaft.position.set(rightHandPos.x + 0.06, 0.05, rightHandPos.z + 0.08);
+                shaft.rotation.x = 0.25;
+                group.add(shaft);
+                if (pet.gear === 'battle_axe') {
+                    const blade = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.32, 0.26), primaryMat);
+                    blade.position.set(rightHandPos.x + 0.06, 0.72, rightHandPos.z + 0.26);
+                    group.add(blade);
+                } else if (pet.gear === 'trident') {
+                    [-0.09, 0, 0.09].forEach(tx => {
+                        const prong = new THREE.Mesh(new THREE.ConeGeometry(0.026, 0.22, 8), goldMat);
+                        prong.position.set(rightHandPos.x + 0.06 + tx, 0.88, rightHandPos.z + 0.28);
+                        group.add(prong);
+                    });
+                }
+            } else if (pet.gear === 'wings') {
+                [-1, 1].forEach(side => {
+                    const wing = new THREE.Mesh(new THREE.BoxGeometry(0.75, 0.55, 0.04), primaryMat);
+                    wing.position.set(side * 0.58, 0.32, -0.24);
+                    wing.rotation.z = side * 0.32;
+                    wing.rotation.y = -side * 0.25;
+                    group.add(wing);
+                });
+            }
+
+            // --- 3D ORBITING AURA RING ---
+            if (pet.aura && pet.aura !== 'none') {
+                const auraColors = {
+                    mist: 0x94a3b8,
+                    flame: 0xfb923c,
+                    lightning: 0x22d3ee,
+                    stars: 0xa78bfa,
+                    shadow_smoke: 0x71717a,
+                    emerald: 0x34d399,
+                    eclipse: 0xf59e0b,
+                    supernova: 0xf43f5e,
+                    god_mode: 0xfacc15
+                };
+                const aColor = auraColors[pet.aura] || 0xe0ff33;
+                const auraTorus = new THREE.Mesh(
+                    new THREE.TorusGeometry(0.95, 0.025, 12, 48),
+                    new THREE.MeshBasicMaterial({ color: aColor })
+                );
+                auraTorus.rotation.x = Math.PI / 2.2;
+                auraTorus.position.y = -0.15;
+                group.add(auraTorus);
+                threeStudio.auraRing = auraTorus;
+            } else {
+                threeStudio.auraRing = null;
+            }
+
+            return group;
+        }
+
+        function initThreeFighterViewport(previewOverrides = null) {
+            const container = document.getElementById('three-fighter-canvas-wrap');
+            if (!container || typeof THREE === 'undefined') return;
+
+            destroyThreeFighterViewport();
+
+            const width = container.clientWidth || 260;
+            const height = container.clientHeight || 220;
+
+            try {
+                const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+                renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+                renderer.setSize(width, height);
+                container.innerHTML = '';
+                container.appendChild(renderer.domElement);
+
+                const scene = new THREE.Scene();
+                const camera = new THREE.PerspectiveCamera(36, width / height, 0.1, 100);
+                camera.position.set(0, 0.05, 5.15);
+                camera.lookAt(0, -0.08, 0);
+
+                // Studio 3-Point Lighting
+                const ambient = new THREE.AmbientLight(0xffffff, 0.62);
+                scene.add(ambient);
+
+                const keyLight = new THREE.DirectionalLight(0xffffff, 1.15);
+                keyLight.position.set(2.5, 4.2, 3.8);
+                scene.add(keyLight);
+
+                const rimLight = new THREE.DirectionalLight(0xe0ff33, 0.75);
+                rimLight.position.set(-3.0, 2.5, -3.2);
+                scene.add(rimLight);
+
+                const fillLight = new THREE.PointLight(0xfff1e6, 0.5);
+                fillLight.position.set(-2.5, 0.5, 2.8);
+                scene.add(fillLight);
+
+                const avatarGroup = buildThreeFighterGroup(previewOverrides);
+                avatarGroup.rotation.y = threeStudio.rotY;
+                scene.add(avatarGroup);
+
+                threeStudio.renderer = renderer;
+                threeStudio.scene = scene;
+                threeStudio.camera = camera;
+                threeStudio.avatarGroup = avatarGroup;
+
+                // Touch & Mouse 360° Drag Rotation
+                const el = renderer.domElement;
+                const onStart = (clientX) => {
+                    threeStudio.isDragging = true;
+                    threeStudio.lastX = clientX;
+                };
+                const onMove = (clientX) => {
+                    if (!threeStudio.isDragging) return;
+                    const dx = clientX - threeStudio.lastX;
+                    threeStudio.lastX = clientX;
+                    threeStudio.rotY += dx * 0.015;
+                };
+                const onEnd = () => {
+                    threeStudio.isDragging = false;
+                };
+
+                el.addEventListener('mousedown', (e) => onStart(e.clientX));
+                window.addEventListener('mousemove', (e) => onMove(e.clientX));
+                window.addEventListener('mouseup', onEnd);
+
+                el.addEventListener('touchstart', (e) => {
+                    if (e.touches && e.touches[0]) onStart(e.touches[0].clientX);
+                }, { passive: true });
+                el.addEventListener('touchmove', (e) => {
+                    if (e.touches && e.touches[0]) onMove(e.touches[0].clientX);
+                }, { passive: true });
+                el.addEventListener('touchend', onEnd);
+
+                const animate = () => {
+                    if (!threeStudio.renderer || !threeStudio.scene || !threeStudio.camera) return;
+                    threeStudio.animId = requestAnimationFrame(animate);
+                    threeStudio.clock += 0.025;
+
+                    if (threeStudio.avatarGroup) {
+                        if (!threeStudio.isDragging) {
+                            threeStudio.rotY += 0.006;
+                        }
+                        threeStudio.avatarGroup.rotation.y = threeStudio.rotY;
+                        threeStudio.avatarGroup.position.y = Math.sin(threeStudio.clock) * 0.04;
+                    }
+                    if (threeStudio.auraRing) {
+                        threeStudio.auraRing.rotation.z += 0.02;
+                        threeStudio.auraRing.position.y = -0.15 + Math.sin(threeStudio.clock * 1.4) * 0.25;
+                    }
+                    threeStudio.renderer.render(threeStudio.scene, threeStudio.camera);
+                };
+                animate();
+            } catch (err) {
+                container.innerHTML = renderFighterSvg(156, previewOverrides);
+            }
+        }
+
+        // Volumetric 3D-Shaded Sculpted Portrait Renderer for Dashboard & Battle Cards
         function renderFighterSvg(size = 136, previewOverrides = null) {
             const gender = store.data.gender || 'male';
             const stage = store.data.difficulty || 'steady';
@@ -767,6 +1481,8 @@
             const secondary = speciesObj.secondary;
             const skin = skinObj.base;
             const skinShade = skinObj.shade;
+            const outfitId = pet.outfit || 'standard';
+            const footwearId = pet.footwear || 'trainers';
             const uid = `${size}_${Math.random().toString(36).slice(2, 7)}`;
 
             const builds = {
@@ -783,23 +1499,40 @@
             const irisColor = eyeColors[skinObj.id] || '#4a2e1b';
 
             let auraSvg = '';
-            if (pet.aura === 'flame') {
-                auraSvg = `<circle cx="100" cy="106" r="84" fill="url(#auraFlame_${uid})"/>
-                           <circle cx="100" cy="106" r="82" fill="none" stroke="#fb923c" stroke-width="2.5" stroke-dasharray="12 6" opacity="0.75"/>`;
-            } else if (pet.aura === 'lightning') {
-                auraSvg = `<circle cx="100" cy="106" r="84" fill="url(#auraVolt_${uid})"/>
-                           <path d="M28 64 L44 80 L34 86 L48 106 M172 64 L156 80 L166 86 L152 106" stroke="#22d3ee" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
-            } else if (pet.aura === 'stars') {
-                auraSvg = `<circle cx="100" cy="106" r="84" fill="url(#auraCosmic_${uid})"/>
-                           <circle cx="36" cy="48" r="3" fill="#e0ff33"/><circle cx="164" cy="52" r="3.5" fill="#e0ff33"/>
-                           <circle cx="33" cy="138" r="2.5" fill="#a78bfa"/><circle cx="167" cy="134" r="3" fill="#a78bfa"/>`;
+            if (pet.aura && pet.aura !== 'none') {
+                const auraMap = {
+                    mist: '#94a3b8',
+                    flame: '#fb923c',
+                    lightning: '#22d3ee',
+                    stars: '#a78bfa',
+                    shadow_smoke: '#71717a',
+                    emerald: '#34d399',
+                    eclipse: '#f59e0b',
+                    supernova: '#f43f5e',
+                    god_mode: '#facc15'
+                };
+                const aCol = auraMap[pet.aura] || primary;
+                auraSvg = `<circle cx="100" cy="106" r="85" fill="url(#auraGrad_${uid})"/>
+                           <circle cx="100" cy="106" r="81" fill="none" stroke="${aCol}" stroke-width="2.2" stroke-dasharray="12 6" opacity="0.8"/>`;
             }
 
-            const capeSvg = pet.gear === 'cape'
-                ? `<path d="M${cx - b.shoulderW/2 - 2} 92 Q${cx - b.shoulderW/2 - 16} 135 ${cx - b.shoulderW/2 - 22} 178 L${cx + b.shoulderW/2 + 22} 178 Q${cx + b.shoulderW/2 + 16} 135 ${cx + b.shoulderW/2 + 2} 92 Z" fill="url(#outfitGrad_${uid})" opacity="0.88"/>`
-                : '';
+            let backGearSvg = '';
+            if (pet.gear === 'cape') {
+                backGearSvg = `<path d="M${cx - b.shoulderW/2 - 2} 92 Q${cx - b.shoulderW/2 - 16} 135 ${cx - b.shoulderW/2 - 22} 178 L${cx + b.shoulderW/2 + 22} 178 Q${cx + b.shoulderW/2 + 16} 135 ${cx + b.shoulderW/2 + 2} 92 Z" fill="url(#outfitGrad_${uid})" opacity="0.9"/>`;
+            } else if (pet.gear === 'katana' || pet.gear === 'battle_axe' || pet.gear === 'trident') {
+                const hiltCol = pet.gear === 'trident' ? '#facc15' : primary;
+                backGearSvg = `<g>
+                    <line x1="136" y1="58" x2="60" y2="158" stroke="#18181b" stroke-width="6.5" stroke-linecap="round"/>
+                    <line x1="136" y1="58" x2="60" y2="158" stroke="${hiltCol}" stroke-width="2" stroke-dasharray="6 4"/>
+                    <circle cx="137" cy="57" r="4" fill="#facc15"/>
+                </g>`;
+            } else if (pet.gear === 'wings') {
+                backGearSvg = `<g opacity="0.94">
+                    <path d="M${cx - 16} 98 Q${cx - 64} 58 ${cx - 82} 84 Q${cx - 64} 104 ${cx - 46} 106 Q${cx - 72} 114 ${cx - 76} 130 Q${cx - 52} 134 ${cx - 22} 122 Z" fill="url(#outfitGrad_${uid})" stroke="#ffffff" stroke-width="1.2"/>
+                    <path d="M${cx + 16} 98 Q${cx + 64} 58 ${cx + 82} 84 Q${cx + 64} 104 ${cx + 46} 106 Q${cx + 72} 114 ${cx + 76} 130 Q${cx + 52} 134 ${cx + 22} 122 Z" fill="url(#outfitGrad_${uid})" stroke="#ffffff" stroke-width="1.2"/>
+                </g>`;
+            }
 
-            // Natural layered Bitmoji hairstyle (back volume)
             const backHairSvg = gender === 'female'
                 ? `<path d="M70 50 C66 64, 70 84, 78 90 C76 74, 76 62, 78 52 Z" fill="url(#hairGrad_${uid})"/>
                    <path d="M130 50 C134 64, 130 84, 122 90 C124 74, 124 62, 122 52 Z" fill="url(#hairGrad_${uid})"/>
@@ -808,166 +1541,234 @@
                 : `<path d="M71 45 C70 35, 75 29, 79 27 L77 52 L72 52 Z" fill="url(#hairGrad_${uid})"/>
                    <path d="M129 45 C130 35, 125 29, 121 27 L123 52 L128 52 Z" fill="url(#hairGrad_${uid})"/>`;
 
-            // Sculpted Torso & Sportswear
-            const torsoPath = `M${cx - b.shoulderW/2} 91 Q${cx} 86 ${cx + b.shoulderW/2} 91 L${cx + b.waistW/2 + 2} 136 L${cx - b.waistW/2 - 2} 136 Z`;
-            const outfitSvg = gender === 'female'
-                ? `<path d="M${cx - b.chestW/2} 90 L${cx - 11} 90 Q${cx} 98 ${cx + 11} 90 L${cx + b.chestW/2} 90 L${cx + b.chestW/2 - 3} 113 L${cx - b.chestW/2 + 3} 113 Z" fill="url(#outfitGrad_${uid})"/>
-                   <path d="M${cx - b.chestW/2 + 3} 110 L${cx + b.chestW/2 - 3} 110 L${cx + b.chestW/2 - 3} 114 L${cx - b.chestW/2 + 3} 114 Z" fill="#09090b" opacity="0.4"/>
-                   <path d="M${cx - b.waistW/2 - 2} 129 L${cx + b.waistW/2 + 2} 129 L${cx + b.waistW/2 + 6} 150 L${cx + 2} 150 L${cx} 143 L${cx - 2} 150 L${cx - b.waistW/2 - 6} 150 Z" fill="#18181b"/>
-                   <line x1="${cx - b.waistW/2 - 2}" y1="132" x2="${cx + b.waistW/2 + 2}" y2="132" stroke="${primary}" stroke-width="2"/>`
-                : `<path d="M${cx - b.shoulderW/2 + 1} 90 L${cx - 12} 90 Q${cx} 99 ${cx + 12} 90 L${cx + b.shoulderW/2 - 1} 90 L${cx + b.waistW/2 + 1} 131 L${cx - b.waistW/2 - 1} 131 Z" fill="#18181b"/>
-                   <path d="M${cx - 12} 90 Q${cx} 99 ${cx + 12} 90" stroke="#3f3f46" stroke-width="2" fill="none"/>
-                   <path d="M${cx - b.chestW/3} 102 Q${cx} 105 ${cx + b.chestW/3} 102" stroke="${primary}" stroke-width="2.2" fill="none" stroke-linecap="round" opacity="0.85"/>
-                   <path d="M${cx - b.waistW/2 - 2} 129 L${cx + b.waistW/2 + 2} 129 L${cx + b.waistW/2 + 6} 152 L${cx + 2} 152 L${cx} 145 L${cx - 2} 152 L${cx - b.waistW/2 - 6} 152 Z" fill="url(#outfitGrad_${uid})"/>
-                   <line x1="${cx - 2}" y1="133" x2="${cx - 3}" y2="140" stroke="#f4f4f5" stroke-width="1.4" stroke-linecap="round"/>
-                   <line x1="${cx + 2}" y1="133" x2="${cx + 3}" y2="140" stroke="#f4f4f5" stroke-width="1.4" stroke-linecap="round"/>`;
+            const lArmX = cx - b.shoulderW/2 - b.armTop + 5;
+            const rArmX = cx + b.shoulderW/2 - 5;
 
-            const muscleSvg = b.muscleLines
-                ? `<path d="M${cx - b.waistW/4} 118 Q${cx} 120 ${cx + b.waistW/4} 118" stroke="${skinShade}" stroke-width="1.3" fill="none" opacity="0.45"/>`
+            const torsoPath = `M${cx - b.shoulderW/2} 91 Q${cx} 86 ${cx + b.shoulderW/2} 91 L${cx + b.waistW/2 + 2} 136 L${cx - b.waistW/2 - 2} 136 Z`;
+            let outfitSvg = '';
+            let sleeveSvg = '';
+            let pantsSvg = '';
+            let showAbs = b.muscleLines;
+
+            if (outfitId === 'tracksuit' || outfitId === 'varsity' || outfitId === 'tactical') {
+                showAbs = false;
+                const jacketFill = outfitId === 'tactical' ? '#27272a' : '#18181b';
+                const sleeveFill = outfitId === 'varsity' ? '#f4f4f5' : jacketFill;
+                outfitSvg = `
+                    <path d="M${cx - b.shoulderW/2} 90 L${cx - 11} 88 L${cx} 95 L${cx + 11} 88 L${cx + b.shoulderW/2} 90 L${cx + b.waistW/2 + 2} 134 L${cx - b.waistW/2 - 2} 134 Z" fill="${jacketFill}"/>
+                    <line x1="${cx}" y1="95" x2="${cx}" y2="134" stroke="${primary}" stroke-width="2.2"/>
+                `;
+                sleeveSvg = `
+                    <path d="M${lArmX + 2} 91 Q${lArmX - 3} 112 ${lArmX} 131 L${lArmX + b.armBot} 131 Q${lArmX + b.armTop} 112 ${lArmX + b.armTop} 91 Z" fill="${sleeveFill}"/>
+                    <path d="M${rArmX} 91 Q${rArmX} 112 ${rArmX + b.armTop - b.armBot} 131 L${rArmX + b.armTop} 131 Q${rArmX + b.armTop + 3} 112 ${rArmX + b.armTop - 2} 91 Z" fill="${sleeveFill}"/>
+                `;
+                pantsSvg = `
+                    <path d="M${cx - b.waistW/2 - 2} 132 L${cx + b.waistW/2 + 2} 132 L${cx + b.waistW/2 + 1} 179 L${cx + 2} 179 L${cx} 145 L${cx - 2} 179 L${cx - b.waistW/2 - 1} 179 Z" fill="#18181b"/>
+                `;
+            } else if (outfitId === 'compression') {
+                showAbs = false;
+                outfitSvg = `
+                    <path d="M${cx - b.shoulderW/2} 90 L${cx - 11} 90 Q${cx} 98 ${cx + 11} 90 L${cx + b.shoulderW/2} 90 L${cx + b.waistW/2 + 2} 133 L${cx - b.waistW/2 - 2} 133 Z" fill="#09090b"/>
+                    <path d="M${cx - b.chestW/2} 96 Q${cx} 106 ${cx + b.chestW/2} 96" stroke="${primary}" stroke-width="1.8" fill="none"/>
+                `;
+                sleeveSvg = `
+                    <path d="M${lArmX + 2} 91 Q${lArmX - 3} 112 ${lArmX} 132 L${lArmX + b.armBot} 132 Q${lArmX + b.armTop} 112 ${lArmX + b.armTop} 91 Z" fill="#09090b"/>
+                    <path d="M${rArmX} 91 Q${rArmX} 112 ${rArmX + b.armTop - b.armBot} 132 L${rArmX + b.armTop} 132 Q${rArmX + b.armTop + 3} 112 ${rArmX + b.armTop - 2} 91 Z" fill="#09090b"/>
+                `;
+                pantsSvg = `
+                    <path d="M${cx - b.waistW/2 - 2} 132 L${cx + b.waistW/2 + 2} 132 L${cx + b.waistW/2} 179 L${cx + 2} 179 L${cx} 145 L${cx - 2} 179 L${cx - b.waistW/2} 179 Z" fill="#09090b"/>
+                `;
+            } else if (outfitId === 'hoodie' || outfitId === 'tank_shorts') {
+                showAbs = false;
+                outfitSvg = `
+                    <path d="M${cx - b.shoulderW/2} 90 L${cx - 12} 90 Q${cx} 101 ${cx + 12} 90 L${cx + b.shoulderW/2} 90 L${cx + b.waistW/2 + 3} 133 L${cx - b.waistW/2 - 3} 133 Z" fill="url(#outfitGrad_${uid})"/>
+                    <path d="M${cx - b.waistW/2 - 3} 131 L${cx + b.waistW/2 + 3} 131 L${cx + b.waistW/2 + 6} 153 L${cx + 2} 153 L${cx} 145 L${cx - 2} 153 L${cx - b.waistW/2 - 6} 153 Z" fill="#18181b"/>
+                `;
+            } else if (outfitId === 'gi') {
+                showAbs = false;
+                outfitSvg = `
+                    <path d="M${cx - b.shoulderW/2} 90 L${cx - 11} 89 L${cx} 112 L${cx + 11} 89 L${cx + b.shoulderW/2} 90 L${cx + b.waistW/2 + 3} 138 L${cx - b.waistW/2 - 3} 138 Z" fill="#f4f4f5"/>
+                    <rect x="${cx - b.waistW/2 - 3}" y="123" width="${b.waistW + 6}" height="6.5" rx="2" fill="#09090b"/>
+                `;
+                sleeveSvg = `
+                    <path d="M${lArmX + 2} 91 Q${lArmX - 2} 105 ${lArmX - 1} 116 L${lArmX + b.armBot + 1} 116 Q${lArmX + b.armTop} 105 ${lArmX + b.armTop} 91 Z" fill="#f4f4f5"/>
+                    <path d="M${rArmX} 91 Q${rArmX} 105 ${rArmX + b.armTop - b.armBot - 1} 116 L${rArmX + b.armTop + 1} 116 Q${rArmX + b.armTop + 2} 105 ${rArmX + b.armTop - 2} 91 Z" fill="#f4f4f5"/>
+                `;
+                pantsSvg = `
+                    <path d="M${cx - b.waistW/2 - 2} 134 L${cx + b.waistW/2 + 2} 134 L${cx + b.waistW/2 + 2} 178 L${cx + 2} 178 L${cx} 145 L${cx - 2} 178 L${cx - b.waistW/2 - 2} 178 Z" fill="#f4f4f5"/>
+                `;
+            } else if (outfitId === 'cyber_suit' || outfitId === 'samurai' || outfitId === 'celestial') {
+                showAbs = false;
+                const armorMain = outfitId === 'samurai' ? '#7f1d1d' : outfitId === 'celestial' ? '#facc15' : '#27272a';
+                outfitSvg = `
+                    <path d="M${cx - b.shoulderW/2 - 2} 90 L${cx - 11} 89 Q${cx} 96 ${cx + 11} 89 L${cx + b.shoulderW/2 + 2} 90 L${cx + b.waistW/2 + 2} 134 L${cx - b.waistW/2 - 2} 134 Z" fill="${armorMain}" stroke="${primary}" stroke-width="1.3"/>
+                    <polygon points="${cx},100 ${cx + 8},107 ${cx},114 ${cx - 8},107" fill="${primary}"/>
+                `;
+                sleeveSvg = `
+                    <path d="M${lArmX + 2} 91 Q${lArmX - 3} 112 ${lArmX} 132 L${lArmX + b.armBot} 132 Q${lArmX + b.armTop} 112 ${lArmX + b.armTop} 91 Z" fill="${armorMain}"/>
+                    <path d="M${rArmX} 91 Q${rArmX} 112 ${rArmX + b.armTop - b.armBot} 132 L${rArmX + b.armTop} 132 Q${rArmX + b.armTop + 3} 112 ${rArmX + b.armTop - 2} 91 Z" fill="${armorMain}"/>
+                `;
+                pantsSvg = `
+                    <path d="M${cx - b.waistW/2 - 2} 131 L${cx + b.waistW/2 + 2} 131 L${cx + b.waistW/2 + 1} 179 L${cx + 2} 179 L${cx} 145 L${cx - 2} 179 L${cx - b.waistW/2 - 1} 179 Z" fill="#18181b"/>
+                `;
+            } else if (outfitId === 'royal_drip') {
+                showAbs = false;
+                outfitSvg = `
+                    <path d="M${cx - b.shoulderW/2 - 1} 90 L${cx - 11} 88 L${cx} 96 L${cx + 11} 88 L${cx + b.shoulderW/2 + 1} 90 L${cx + b.waistW/2 + 3} 134 L${cx - b.waistW/2 - 3} 134 Z" fill="#09090b" stroke="#facc15" stroke-width="1.5"/>
+                    <path d="M${cx - 11} 89 L${cx} 134 L${cx + 11} 89 Z" fill="#f4f4f5"/>
+                `;
+                sleeveSvg = `
+                    <path d="M${lArmX + 2} 91 Q${lArmX - 3} 112 ${lArmX} 131 L${lArmX + b.armBot} 131 Q${lArmX + b.armTop} 112 ${lArmX + b.armTop} 91 Z" fill="#09090b"/>
+                    <path d="M${rArmX} 91 Q${rArmX} 112 ${rArmX + b.armTop - b.armBot} 131 L${rArmX + b.armTop} 131 Q${rArmX + b.armTop + 3} 112 ${rArmX + b.armTop - 2} 91 Z" fill="#09090b"/>
+                `;
+                pantsSvg = `
+                    <path d="M${cx - b.waistW/2 - 2} 134 L${cx + b.waistW/2 + 2} 134 L${cx + b.waistW/2 + 1} 179 L${cx + 2} 179 L${cx} 145 L${cx - 2} 179 L${cx - b.waistW/2 - 1} 179 Z" fill="#09090b"/>
+                `;
+            } else {
+                outfitSvg = gender === 'female'
+                    ? `<path d="M${cx - b.chestW/2} 90 L${cx - 11} 90 Q${cx} 98 ${cx + 11} 90 L${cx + b.chestW/2} 90 L${cx + b.chestW/2 - 3} 113 L${cx - b.chestW/2 + 3} 113 Z" fill="url(#outfitGrad_${uid})"/>
+                       <path d="M${cx - b.waistW/2 - 2} 129 L${cx + b.waistW/2 + 2} 129 L${cx + b.waistW/2 + 6} 150 L${cx + 2} 150 L${cx} 143 L${cx - 2} 150 L${cx - b.waistW/2 - 6} 150 Z" fill="#18181b"/>`
+                    : `<path d="M${cx - b.shoulderW/2 + 1} 90 L${cx - 12} 90 Q${cx} 99 ${cx + 12} 90 L${cx + b.shoulderW/2 - 1} 90 L${cx + b.waistW/2 + 1} 131 L${cx - b.waistW/2 - 1} 131 Z" fill="#18181b"/>
+                       <path d="M${cx - b.waistW/2 - 2} 129 L${cx + b.waistW/2 + 2} 129 L${cx + b.waistW/2 + 6} 152 L${cx + 2} 152 L${cx} 145 L${cx - 2} 152 L${cx - b.waistW/2 - 6} 152 Z" fill="url(#outfitGrad_${uid})"/>`;
+            }
+
+            const muscleSvg = showAbs
+                ? `<path d="M${cx - b.waistW/4} 117 Q${cx} 120 ${cx + b.waistW/4} 117" stroke="${skinShade}" stroke-width="1.5" fill="none" opacity="0.55"/>
+                   <line x1="${cx}" y1="114" x2="${cx}" y2="127" stroke="${skinShade}" stroke-width="1.3" opacity="0.45"/>`
                 : '';
 
             const chainSvg = pet.gear === 'chain'
-                ? `<path d="M${cx - 13} 89 Q100 106 ${cx + 13} 89" stroke="#facc15" stroke-width="3" fill="none" stroke-linecap="round"/>
-                   <circle cx="100" cy="99" r="3.2" fill="#facc15" stroke="#a16207" stroke-width="0.8"/>`
+                ? `<path d="M${cx - 13} 89 Q100 106 ${cx + 13} 89" stroke="#facc15" stroke-width="3" fill="none" stroke-linecap="round"/>`
                 : '';
 
-            const dumbbellSvg = pet.gear === 'dumbbell'
-                ? `<g transform="translate(${cx + b.shoulderW/2 + b.armTop - 2}, 136)">
+            let handGearSvg = '';
+            const lHandX = lArmX + b.armBot / 2;
+            const rHandX = rArmX + b.armTop - b.armBot / 2;
+            if (pet.gear === 'dumbbell') {
+                handGearSvg = `<g transform="translate(${rHandX}, 136)">
                      <rect x="-14" y="-3" width="28" height="6" rx="2.5" fill="#71717a"/>
                      <rect x="-17" y="-9.5" width="6.5" height="19" rx="2.5" fill="${primary}"/>
                      <rect x="10.5" y="-9.5" width="6.5" height="19" rx="2.5" fill="${primary}"/>
-                   </g>`
-                : '';
+                   </g>`;
+            } else if (pet.gear === 'kettlebell') {
+                handGearSvg = `<g transform="translate(${rHandX}, 138)">
+                     <path d="M-5 0 A5 6 0 0 1 5 0" stroke="#71717a" stroke-width="2.6" fill="none"/>
+                     <circle cx="0" cy="8" r="8.5" fill="#18181b" stroke="${primary}" stroke-width="2"/>
+                   </g>`;
+            } else if (pet.gear === 'boxing_gloves') {
+                handGearSvg = `<g>
+                     <ellipse cx="${lHandX}" cy="136" rx="${b.armBot/2 + 4.5}" ry="7.5" fill="${primary}" stroke="#09090b" stroke-width="1.3"/>
+                     <ellipse cx="${rHandX}" cy="136" rx="${b.armBot/2 + 4.5}" ry="7.5" fill="${primary}" stroke="#09090b" stroke-width="1.3"/>
+                   </g>`;
+            } else if (pet.gear === 'shield') {
+                handGearSvg = `<circle cx="${lHandX - 4}" cy="128" r="16" fill="#3f3f46" stroke="${primary}" stroke-width="2.5"/>`;
+            }
 
-            // Layered Bitmoji Front Hair
             const frontHairSvg = gender === 'female'
-                ? `<path d="M71 49 C71 21, 129 21, 129 49 C125 36, 114 31, 103 33 C93 36, 80 39, 71 49 Z" fill="url(#hairGrad_${uid})"/>
-                   <path d="M84 28 Q100 23 116 29" stroke="#52525b" stroke-width="1.8" fill="none" stroke-linecap="round" opacity="0.6"/>`
-                : `<path d="M71 48 C70 21, 130 21, 129 48 C125 35, 117 31, 108 31 C96 31, 86 35, 76 34 C73 38, 72 43, 71 48 Z" fill="url(#hairGrad_${uid})"/>
-                   <path d="M84 26 Q100 22 117 27" stroke="#52525b" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.6"/>`;
-
-            const lashesSvg = gender === 'female'
-                ? `<path d="M82 49 L79.5 47.2 M118 49 L120.5 47.2" stroke="#18181b" stroke-width="1.7" stroke-linecap="round"/>`
-                : '';
+                ? `<path d="M71 49 C71 21, 129 21, 129 49 C125 36, 114 31, 103 33 C93 36, 80 39, 71 49 Z" fill="url(#hairGrad_${uid})"/>`
+                : `<path d="M71 48 C70 21, 130 21, 129 48 C125 35, 117 31, 108 31 C96 31, 86 35, 76 34 C73 38, 72 43, 71 48 Z" fill="url(#hairGrad_${uid})"/>`;
 
             let glassesSvg = '';
-            if (pet.glasses === 'shades') {
-                glassesSvg = `<path d="M77 46 L97 46 L95 57 Q87 59 79 56 Z" fill="#09090b" stroke="#27272a" stroke-width="1.2"/>
-                              <path d="M103 46 L123 46 L121 56 Q113 59 105 57 Z" fill="#09090b" stroke="#27272a" stroke-width="1.2"/>
-                              <line x1="97" y1="48" x2="103" y2="48" stroke="#09090b" stroke-width="2.5"/>
-                              <line x1="81" y1="48" x2="87" y2="54" stroke="#ffffff" stroke-width="1.5" opacity="0.4" stroke-linecap="round"/>
-                              <line x1="107" y1="48" x2="113" y2="54" stroke="#ffffff" stroke-width="1.5" opacity="0.4" stroke-linecap="round"/>`;
-            } else if (pet.glasses === 'visor') {
-                glassesSvg = `<path d="M75 45 Q100 43 125 45 L123 56 Q100 59 77 56 Z" fill="#22d3ee" opacity="0.82" stroke="#ffffff" stroke-width="1"/>`;
-            } else if (pet.glasses === 'monocle') {
-                glassesSvg = `<circle cx="112" cy="51" r="8" fill="none" stroke="#facc15" stroke-width="2"/>
-                              <path d="M120 53 Q125 64 120 73" stroke="#facc15" stroke-width="1.3" fill="none"/>`;
+            if (pet.glasses !== 'none') {
+                const lensFill = (pet.glasses === 'gold_frames' || pet.glasses === 'aviators') ? '#facc15' : (pet.glasses === 'visor' || pet.glasses === 'sport_shades' || pet.glasses === 'flame_shades') ? primary : '#09090b';
+                if (pet.glasses === 'monocle') {
+                    glassesSvg = `<circle cx="112" cy="51" r="8" fill="none" stroke="#facc15" stroke-width="2"/>`;
+                } else {
+                    glassesSvg = `<path d="M76 45 L97 45 L95 56 Q87 58 78 55 Z" fill="${lensFill}" opacity="0.88" stroke="#ffffff" stroke-width="0.9"/>
+                                  <path d="M103 45 L124 45 L122 55 Q113 58 105 56 Z" fill="${lensFill}" opacity="0.88" stroke="#ffffff" stroke-width="0.9"/>
+                                  <line x1="97" y1="48" x2="103" y2="48" stroke="${lensFill}" stroke-width="2.2"/>`;
+                }
             }
 
             let hatSvg = '';
-            if (pet.hat === 'sweatband') {
-                hatSvg = `<path d="M72 36 Q100 33 128 36 L128 42 Q100 39 72 42 Z" fill="${primary}"/>
-                          <path d="M72 39 Q100 36 128 39" stroke="#09090b" stroke-width="1.4" fill="none" opacity="0.35"/>`;
+            if (pet.hat === 'sweatband' || pet.hat === 'bandana') {
+                hatSvg = `<path d="M72 36 Q100 33 128 36 L128 42 Q100 39 72 42 Z" fill="${primary}"/>`;
+            } else if (pet.hat === 'beanie' || pet.hat === 'wolf_hood') {
+                hatSvg = `<path d="M71 39 C71 17, 129 17, 129 39 Z" fill="#27272a"/>
+                          <rect x="70" y="34" width="60" height="7" rx="3.5" fill="${primary}"/>`;
             } else if (pet.hat === 'cap') {
-                hatSvg = `<path d="M72 37 C74 17, 126 17, 128 37 Q100 34 72 37 Z" fill="url(#outfitGrad_${uid})"/>
-                          <ellipse cx="100" cy="21" rx="3" ry="1.5" fill="${secondary}"/>
-                          <path d="M62 36 Q78 32 95 36 Q78 39 62 36 Z" fill="${secondary}"/>`;
-            } else if (pet.hat === 'crown') {
-                hatSvg = `<path d="M79 30 L79 14 L90 23 L100 11 L110 23 L121 14 L121 30 Z" fill="#facc15" stroke="#a16207" stroke-width="1.1"/>
-                          <circle cx="100" cy="23" r="2.2" fill="${primary}"/>`;
+                hatSvg = `<path d="M72 37 C74 17, 126 17, 128 37 Q100 34 72 37 Z" fill="url(#outfitGrad_${uid})"/>`;
+            } else if (pet.hat === 'crown' || pet.hat === 'diamond_crown') {
+                const cFill = pet.hat === 'diamond_crown' ? '#e0f2fe' : '#facc15';
+                hatSvg = `<path d="M78 30 L78 13 L90 23 L100 10 L110 23 L122 13 L122 30 Z" fill="${cFill}" stroke="#a16207" stroke-width="1.1"/>`;
+            } else if (pet.hat === 'headphones') {
+                hatSvg = `<path d="M69 50 C69 19, 131 19, 131 50" fill="none" stroke="#27272a" stroke-width="4.5" stroke-linecap="round"/>
+                          <rect x="65" y="44" width="7" height="16" rx="3.5" fill="${primary}"/>
+                          <rect x="128" y="44" width="7" height="16" rx="3.5" fill="${primary}"/>`;
             } else if (pet.hat === 'halo') {
                 hatSvg = `<ellipse cx="100" cy="12" rx="22" ry="5.5" fill="none" stroke="#e0ff33" stroke-width="3"/>`;
+            } else if (pet.hat === 'spartan' || pet.hat === 'cyber_helm') {
+                hatSvg = `<path d="M88 18 Q100 4 112 18 L108 26 L92 26 Z" fill="${primary}"/>
+                          <path d="M71 42 C72 20, 128 20, 129 42 L125 46 L118 39 L82 39 L75 46 Z" fill="#facc15"/>`;
             }
 
-            const lArmX = cx - b.shoulderW/2 - b.armTop + 5;
-            const rArmX = cx + b.shoulderW/2 - 5;
+            const shoeFill = footwearId === 'gold_kicks' ? '#facc15' : footwearId === 'hightops' ? '#18181b' : `url(#outfitGrad_${uid})`;
 
             return `
                 <svg width="${size}" height="${size}" viewBox="0 0 200 200" class="pet-float overflow-visible">
                     <defs>
-                        <linearGradient id="skinGrad_${uid}" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <radialGradient id="skin3D_${uid}" cx="38%" cy="32%" r="68%">
                             <stop offset="0%" stop-color="${skin}"/>
-                            <stop offset="100%" stop-color="${skinShade}"/>
-                        </linearGradient>
-                        <linearGradient id="hairGrad_${uid}" x1="0%" y1="0%" x2="0%" y2="100%">
-                            <stop offset="0%" stop-color="#27272a"/>
+                            <stop offset="72%" stop-color="${skinShade}"/>
+                            <stop offset="100%" stop-color="#18181b"/>
+                        </radialGradient>
+                        <linearGradient id="hairGrad_${uid}" x1="20%" y1="0%" x2="80%" y2="100%">
+                            <stop offset="0%" stop-color="#3f3f46"/>
+                            <stop offset="50%" stop-color="#18181b"/>
                             <stop offset="100%" stop-color="#09090b"/>
                         </linearGradient>
-                        <linearGradient id="outfitGrad_${uid}" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <linearGradient id="outfitGrad_${uid}" x1="15%" y1="0%" x2="85%" y2="100%">
                             <stop offset="0%" stop-color="${primary}"/>
                             <stop offset="100%" stop-color="${secondary}"/>
                         </linearGradient>
-                        <radialGradient id="auraFlame_${uid}" cx="50%" cy="50%" r="50%">
-                            <stop offset="50%" stop-color="#fb923c" stop-opacity="0"/>
-                            <stop offset="100%" stop-color="#fb923c" stop-opacity="0.22"/>
-                        </radialGradient>
-                        <radialGradient id="auraVolt_${uid}" cx="50%" cy="50%" r="50%">
-                            <stop offset="50%" stop-color="#22d3ee" stop-opacity="0"/>
-                            <stop offset="100%" stop-color="#22d3ee" stop-opacity="0.22"/>
-                        </radialGradient>
-                        <radialGradient id="auraCosmic_${uid}" cx="50%" cy="50%" r="50%">
-                            <stop offset="50%" stop-color="#a78bfa" stop-opacity="0"/>
-                            <stop offset="100%" stop-color="#a78bfa" stop-opacity="0.22"/>
+                        <radialGradient id="auraGrad_${uid}" cx="50%" cy="50%" r="50%">
+                            <stop offset="45%" stop-color="${primary}" stop-opacity="0"/>
+                            <stop offset="100%" stop-color="${primary}" stop-opacity="0.28"/>
                         </radialGradient>
                     </defs>
 
-                    <!-- Ground Contact Shadow -->
-                    <ellipse cx="100" cy="191" rx="34" ry="5" fill="#000000" opacity="0.45"/>
-
+                    <ellipse cx="100" cy="191" rx="36" ry="5.5" fill="#000000" opacity="0.5"/>
                     ${auraSvg}
-                    ${capeSvg}
+                    ${backGearSvg}
                     ${backHairSvg}
 
-                    <!-- Tapered Athletic Legs -->
-                    <path d="M${cx - b.waistW/2 + 1} 148 L${cx - b.waistW/2 + b.legTop + 1} 148 L${cx - b.waistW/2 + b.legBot} 182 L${cx - b.waistW/2 + 2} 182 Z" fill="url(#skinGrad_${uid})"/>
-                    <path d="M${cx + b.waistW/2 - b.legTop - 1} 148 L${cx + b.waistW/2 - 1} 148 L${cx + b.waistW/2 - 2} 182 L${cx + b.waistW/2 - b.legBot} 182 Z" fill="url(#skinGrad_${uid})"/>
+                    <!-- 3D Shaded Legs -->
+                    <path d="M${cx - b.waistW/2 + 1} 148 L${cx - b.waistW/2 + b.legTop + 1} 148 L${cx - b.waistW/2 + b.legBot} 182 L${cx - b.waistW/2 + 2} 182 Z" fill="url(#skin3D_${uid})"/>
+                    <path d="M${cx + b.waistW/2 - b.legTop - 1} 148 L${cx + b.waistW/2 - 1} 148 L${cx + b.waistW/2 - 2} 182 L${cx + b.waistW/2 - b.legBot} 182 Z" fill="url(#skin3D_${uid})"/>
+                    ${pantsSvg}
 
-                    <!-- Detailed Athletic Sneakers with Laces -->
-                    <path d="M${cx - b.waistW/2 - 4} 186 Q${cx - b.waistW/2 - 4} 178 ${cx - b.waistW/2 + 4} 178 L${cx - b.waistW/2 + b.legBot + 3} 178 Q${cx - b.waistW/2 + b.legBot + 5} 182 ${cx - b.waistW/2 + b.legBot + 5} 186 Z" fill="url(#outfitGrad_${uid})"/>
+                    <!-- 3D Beveled Footwear -->
+                    <path d="M${cx - b.waistW/2 - 4} 186 Q${cx - b.waistW/2 - 4} 178 ${cx - b.waistW/2 + 4} 178 L${cx - b.waistW/2 + b.legBot + 3} 178 Q${cx - b.waistW/2 + b.legBot + 5} 182 ${cx - b.waistW/2 + b.legBot + 5} 186 Z" fill="${shoeFill}"/>
                     <rect x="${cx - b.waistW/2 - 4}" y="185" width="${b.legBot + 9}" height="4" rx="2" fill="#f4f4f5"/>
-                    <line x1="${cx - b.waistW/2 + 2}" y1="180" x2="${cx - b.waistW/2 + 6}" y2="180" stroke="#ffffff" stroke-width="1.3" stroke-linecap="round"/>
-
-                    <path d="M${cx + b.waistW/2 - b.legBot - 5} 186 Q${cx + b.waistW/2 - b.legBot - 5} 182 ${cx + b.waistW/2 - b.legBot - 3} 178 L${cx + b.waistW/2 - 4} 178 Q${cx + b.waistW/2 + 4} 178 ${cx + b.waistW/2 + 4} 186 Z" fill="url(#outfitGrad_${uid})"/>
+                    <path d="M${cx + b.waistW/2 - b.legBot - 5} 186 Q${cx + b.waistW/2 - b.legBot - 5} 182 ${cx + b.waistW/2 - b.legBot - 3} 178 L${cx + b.waistW/2 - 4} 178 Q${cx + b.waistW/2 + 4} 178 ${cx + b.waistW/2 + 4} 186 Z" fill="${shoeFill}"/>
                     <rect x="${cx + b.waistW/2 - b.legBot - 5}" y="185" width="${b.legBot + 9}" height="4" rx="2" fill="#f4f4f5"/>
-                    <line x1="${cx + b.waistW/2 - 6}" y1="180" x2="${cx + b.waistW/2 - 2}" y2="180" stroke="#ffffff" stroke-width="1.3" stroke-linecap="round"/>
 
-                    <!-- Tapered Arms & Sculpted Hands -->
-                    <path d="M${lArmX + 2} 91 Q${lArmX - 3} 112 ${lArmX} 134 L${lArmX + b.armBot} 134 Q${lArmX + b.armTop} 112 ${lArmX + b.armTop} 91 Z" fill="url(#skinGrad_${uid})"/>
-                    <ellipse cx="${lArmX + b.armBot/2}" cy="136" rx="${b.armBot/2 + 1.2}" ry="5" fill="${skin}"/>
+                    <!-- 3D Sculpted Arms -->
+                    <path d="M${lArmX + 2} 91 Q${lArmX - 3} 112 ${lArmX} 134 L${lArmX + b.armBot} 134 Q${lArmX + b.armTop} 112 ${lArmX + b.armTop} 91 Z" fill="url(#skin3D_${uid})"/>
+                    <ellipse cx="${lHandX}" cy="136" rx="${b.armBot/2 + 1.2}" ry="5" fill="${skin}"/>
+                    <path d="M${rArmX} 91 Q${rArmX} 112 ${rArmX + b.armTop - b.armBot} 134 L${rArmX + b.armTop} 134 Q${rArmX + b.armTop + 3} 112 ${rArmX + b.armTop - 2} 91 Z" fill="url(#skin3D_${uid})"/>
+                    <ellipse cx="${rHandX}" cy="136" rx="${b.armBot/2 + 1.2}" ry="5" fill="${skin}"/>
+                    ${sleeveSvg}
 
-                    <path d="M${rArmX} 91 Q${rArmX} 112 ${rArmX + b.armTop - b.armBot} 134 L${rArmX + b.armTop} 134 Q${rArmX + b.armTop + 3} 112 ${rArmX + b.armTop - 2} 91 Z" fill="url(#skinGrad_${uid})"/>
-                    <ellipse cx="${rArmX + b.armTop - b.armBot/2}" cy="136" rx="${b.armBot/2 + 1.2}" ry="5" fill="${skin}"/>
-
-                    <!-- Torso & Sportswear -->
-                    <path d="${torsoPath}" fill="url(#skinGrad_${uid})"/>
+                    <!-- 3D Torso & Attire -->
+                    <path d="${torsoPath}" fill="url(#skin3D_${uid})"/>
                     ${outfitSvg}
                     ${muscleSvg}
                     ${chainSvg}
 
-                    <!-- Neck & Jawline Shadow -->
-                    <rect x="91" y="73" width="18" height="19" rx="7" fill="url(#skinGrad_${uid})"/>
-                    <path d="M91 75 Q100 84 109 75 L109 82 Q100 88 91 82 Z" fill="${skinShade}" opacity="0.72"/>
+                    <!-- Neck & Jaw Occlusion -->
+                    <rect x="91" y="73" width="18" height="19" rx="7" fill="url(#skin3D_${uid})"/>
+                    <path d="M91 75 Q100 84 109 75 L109 82 Q100 88 91 82 Z" fill="#09090b" opacity="0.32"/>
 
-                    <!-- Ears with Inner Curve -->
-                    <ellipse cx="71" cy="53" rx="4.5" ry="6.5" fill="${skin}"/>
-                    <path d="M71.5 50 Q69.5 53 71.5 56" stroke="${skinShade}" stroke-width="1.3" fill="none" stroke-linecap="round"/>
-                    <ellipse cx="129" cy="53" rx="4.5" ry="6.5" fill="${skin}"/>
-                    <path d="M128.5 50 Q130.5 53 128.5 56" stroke="${skinShade}" stroke-width="1.3" fill="none" stroke-linecap="round"/>
-
-                    <!-- Expressive Bitmoji Head with Tapered Jaw -->
-                    <path d="M72 46 C72 26, 128 26, 128 46 C128 62, 118 76, 100 78 C82 76, 72 62, 72 46 Z" fill="url(#skinGrad_${uid})"/>
-
-                    <!-- Subtle Cheek Warmth -->
-                    <ellipse cx="83" cy="58" rx="4.5" ry="2.5" fill="#e11d48" opacity="0.12"/>
-                    <ellipse cx="117" cy="58" rx="4.5" ry="2.5" fill="#e11d48" opacity="0.12"/>
-
+                    <!-- Ears & 3D Head -->
+                    <ellipse cx="71" cy="53" rx="4.5" ry="6.5" fill="${skinShade}"/>
+                    <ellipse cx="129" cy="53" rx="4.5" ry="6.5" fill="${skinShade}"/>
+                    <path d="M72 46 C72 26, 128 26, 128 46 C128 62, 118 76, 100 78 C82 76, 72 62, 72 46 Z" fill="url(#skin3D_${uid})"/>
                     ${frontHairSvg}
 
-                    <!-- Tapered Natural Eyebrows -->
+                    <!-- Brows, Realistic Depth Eyes & Nose -->
                     <path d="M81 43.5 Q88 40 95 43" stroke="#18181b" stroke-width="2.5" fill="none" stroke-linecap="round"/>
                     <path d="M105 43 Q112 40 119 43.5" stroke="#18181b" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-
-                    <!-- Expressive Almond Bitmoji Eyes -->
                     <path d="M82 51 Q88.5 46 95 51 Q88.5 55.5 82 51 Z" fill="#ffffff"/>
                     <path d="M105 51 Q111.5 46 118 51 Q111.5 55.5 105 51 Z" fill="#ffffff"/>
                     <circle cx="88.8" cy="51" r="3.4" fill="${irisColor}"/>
@@ -976,22 +1777,15 @@
                     <circle cx="111.2" cy="51" r="1.8" fill="#09090b"/>
                     <circle cx="87.5" cy="49.7" r="1.15" fill="#ffffff"/>
                     <circle cx="109.9" cy="49.7" r="1.15" fill="#ffffff"/>
-                    <path d="M82 51 Q88.5 46 95 51" stroke="#18181b" stroke-width="1.6" fill="none" stroke-linecap="round"/>
-                    <path d="M105 51 Q111.5 46 118 51" stroke="#18181b" stroke-width="1.6" fill="none" stroke-linecap="round"/>
-                    ${lashesSvg}
-
-                    <!-- Sculpted Nose Bridge & Tip -->
                     <path d="M100 49 L98.5 57.5 Q100.5 59.5 102.5 58" stroke="${skinShade}" stroke-width="1.8" fill="none" stroke-linecap="round"/>
 
-                    <!-- Expressive Bitmoji Smile -->
+                    <!-- Smile -->
                     <path d="M91 64.5 Q100 66.5 109 64.5 Q106.5 72 100 72 Q93.5 72 91 64.5 Z" fill="#ffffff"/>
                     <path d="M91 64.5 Q100 66.5 109 64.5" stroke="#18181b" stroke-width="1.7" fill="none" stroke-linecap="round"/>
-                    <path d="M93.5 68.5 Q100 72.5 106.5 68.5" stroke="#18181b" stroke-width="1.3" fill="none" stroke-linecap="round"/>
-                    <path d="M96.5 73.5 Q100 75 103.5 73.5" stroke="${skinShade}" stroke-width="1.4" fill="none" stroke-linecap="round"/>
 
                     ${glassesSvg}
                     ${hatSvg}
-                    ${dumbbellSvg}
+                    ${handGearSvg}
                 </svg>
             `;
         }
@@ -1335,7 +2129,15 @@
             if (medal.stat === 'stage_idx') return Math.max(0, STAGES.findIndex(s => s.id === store.data.difficulty));
             if (medal.stat === 'coins') return store.data.coins || 0;
             if (medal.stat === 'unlocked_items') {
-                return (store.data.pet.unlocked || []).filter(k => !k.endsWith(':none') && k !== 'species:dragon').length;
+                return (store.data.pet.unlocked || []).filter(k => !k.endsWith(':none') && k !== 'species:dragon' && k !== 'outfit:standard' && k !== 'footwear:trainers').length;
+            }
+            if (medal.stat === 'luxury_item') {
+                const hasLuxury = (store.data.pet.unlocked || []).some(key => {
+                    const [cat, id] = key.split(':');
+                    const item = (PET_SHOP[cat] || []).find(i => i.id === id);
+                    return item && item.cost >= 1000;
+                });
+                return hasLuxury ? 1 : 0;
             }
 
             if (medal.stat === 'weekly_strength') {
@@ -1370,7 +2172,7 @@
 
             if (medal.stat === 'cosmetic') {
                 const p = store.data.pet;
-                return (p.hat !== 'none' || p.glasses !== 'none' || p.gear !== 'none' || p.aura !== 'none') ? 1 : 0;
+                return (p.hat !== 'none' || p.glasses !== 'none' || p.gear !== 'none' || p.aura !== 'none' || (p.footwear && p.footwear !== 'trainers')) ? 1 : 0;
             }
 
             if (medal.stat === 'perfect') {
@@ -1386,16 +2188,20 @@
 
         function checkAchievements() {
             if (!Array.isArray(store.data.achievements)) store.data.achievements = [];
+            const unlockedIds = new Set(store.data.achievements.map(a => a.id));
             const newlyUnlocked = [];
 
             MEDALS.forEach(medal => {
-                const alreadyUnlocked = store.data.achievements.some(a => a.id === medal.id);
-                if (!alreadyUnlocked && getMedalProgress(medal) >= medal.target) {
+                if (unlockedIds.has(medal.id)) return;
+                const progress = getMedalProgress(medal);
+                if (progress >= medal.target) {
                     store.data.achievements.push({
                         id: medal.id,
                         unlockedAt: new Date().toISOString()
                     });
+                    unlockedIds.add(medal.id);
                     store.data.coins = (store.data.coins || 0) + (medal.reward || 0);
+                    store.data.xp = (store.data.xp || 0) + 50;
                     newlyUnlocked.push(medal);
                 }
             });
@@ -1408,14 +2214,15 @@
             }
         }
 
-        // --- 9. STREAK FIGHTER STUDIO (WITH LIVE OUTFIT PREVIEW) ---
+        // --- 9. STREAK FIGHTER STUDIO (WITH 3D VIEWPORT & LIVE OUTFIT PREVIEW) ---
         let studioState = {
-            tab: 'hat',
+            tab: 'outfit',
+            viewMode: '3d',
             preview: {}
         };
 
-        function openPetStudio(tab = 'hat') {
-            studioState = { tab, preview: {} };
+        function openPetStudio(tab = 'outfit') {
+            studioState = { tab, viewMode: '3d', preview: {} };
             const modal = document.getElementById('pet-modal');
             modal.classList.remove('hidden');
             modal.classList.add('flex');
@@ -1423,11 +2230,18 @@
         }
 
         function closePetStudio() {
+            destroyThreeFighterViewport();
             studioState.preview = {};
             const modal = document.getElementById('pet-modal');
             modal.classList.add('hidden');
             modal.classList.remove('flex');
             renderView(router.current);
+        }
+
+        function toggleStudioViewMode(mode) {
+            studioState.viewMode = mode;
+            if (mode !== '3d') destroyThreeFighterViewport();
+            renderPetStudio();
         }
 
         function selectStudioTab(tab) {
@@ -1521,6 +2335,8 @@
             const stageObj = STAGES.find(s => s.id === store.data.difficulty) || STAGES[2];
 
             const tabs = [
+                { id: 'outfit', label: 'Attire' },
+                { id: 'footwear', label: 'Kicks' },
                 { id: 'hat', label: 'Headwear' },
                 { id: 'glasses', label: 'Eyewear' },
                 { id: 'gear', label: 'Gear' },
@@ -1540,8 +2356,8 @@
             modal.innerHTML = `
                 <div class="flex justify-between items-center px-5 py-4 border-b border-zinc-800">
                     <div>
-                        <h3 class="text-lg font-extrabold text-white">Fighter Studio</h3>
-                        <p class="text-xs text-zinc-400">Tap any locked item to preview live</p>
+                        <h3 class="text-lg font-extrabold text-white">3D Fighter Studio</h3>
+                        <p class="text-xs text-zinc-400">Drag to spin 360° • Tap items to preview</p>
                     </div>
                     <div class="flex items-center gap-2">
                         <span class="px-3 py-1.5 rounded-full bg-zinc-900 border border-zinc-800 text-xs font-bold text-brand-main">🪙 ${store.data.coins || 0}</span>
@@ -1550,29 +2366,38 @@
                 </div>
 
                 <div class="flex-1 overflow-y-auto p-5 hide-scrollbar pb-10">
-                    <!-- Live Fighter Preview Stage -->
-                    <div class="glass-card rounded-[2rem] p-5 mb-4 text-center relative border ${previewTotalCost > 0 ? 'border-brand-main/50' : 'border-zinc-800'}">
+                    <!-- Interactive 3D / 2D Fighter Stage -->
+                    <div class="glass-card rounded-[2rem] p-4 mb-4 text-center relative border ${previewTotalCost > 0 ? 'border-brand-main/50' : 'border-zinc-800'}">
                         <div class="flex justify-between items-center mb-1">
                             <button onclick="renamePet()" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-zinc-900 text-xs font-bold text-white">
                                 <span>${pet.name}</span>
                                 <i data-lucide="pencil" class="w-3 h-3 text-zinc-400"></i>
                             </button>
-                            <span class="text-[11px] font-bold text-brand-main">${stageObj.name} Build</span>
+                            <div class="flex items-center gap-1.5">
+                                <div class="flex bg-zinc-900 p-0.5 rounded-full border border-zinc-800">
+                                    <button onclick="toggleStudioViewMode('3d')" class="px-2.5 py-0.5 rounded-full text-[10px] font-bold ${studioState.viewMode === '3d' ? 'bg-brand-main text-brand-contrast' : 'text-zinc-400'}">3D</button>
+                                    <button onclick="toggleStudioViewMode('2d')" class="px-2.5 py-0.5 rounded-full text-[10px] font-bold ${studioState.viewMode === '2d' ? 'bg-brand-main text-brand-contrast' : 'text-zinc-400'}">2D</button>
+                                </div>
+                                <span class="text-[11px] font-bold text-brand-main">${stageObj.name}</span>
+                            </div>
                         </div>
-                        <div class="flex justify-center my-2">
-                            ${renderFighterSvg(148, studioState.preview)}
-                        </div>
+
+                        ${studioState.viewMode === '3d'
+                            ? `<div id="three-fighter-canvas-wrap" class="w-full h-[225px] flex items-center justify-center cursor-grab active:cursor-grabbing select-none"></div>`
+                            : `<div class="flex justify-center my-2">${renderFighterSvg(156, studioState.preview)}</div>`
+                        }
+
                         ${previewTotalCost > 0 ? `
                             <div class="mt-2 pt-3 border-t border-zinc-800/80 flex items-center justify-between gap-2">
                                 <button onclick="clearStudioPreview()" class="px-3.5 py-2.5 rounded-full bg-zinc-900 text-xs font-bold text-zinc-400">
                                     Reset
                                 </button>
                                 <button onclick="buyAllPreviewedItems()" class="flex-1 py-2.5 px-4 rounded-full ${(store.data.coins || 0) >= previewTotalCost ? 'bg-brand-main text-brand-contrast' : 'bg-zinc-800 text-zinc-500'} text-xs font-bold active:scale-95 transition-transform">
-                                    Buy & Equip (${previewTotalCost} 🪙)
+                                    Buy & Equip (${previewTotalCost.toLocaleString()} 🪙)
                                 </button>
                             </div>
                         ` : `
-                            <p class="text-[11px] text-zinc-500">Build evolves automatically as you advance workout stages.</p>
+                            <p class="text-[11px] text-zinc-500">Swipe horizontally on your Fighter to inspect your 3D physique and gear.</p>
                         `}
                     </div>
 
@@ -1590,16 +2415,23 @@
                         ${activeItems.map(item => {
                             const key = `${studioState.tab}:${item.id}`;
                             const isOwned = unlocked.includes(key) || item.cost === 0;
-                            const isEquipped = pet[studioState.tab] === item.id && !studioState.preview[studioState.tab];
+                            const defaultVal = studioState.tab === 'outfit' ? 'standard' : studioState.tab === 'footwear' ? 'trainers' : 'none';
+                            const isEquipped = (pet[studioState.tab] || defaultVal) === item.id && !studioState.preview[studioState.tab];
                             const isPreviewing = studioState.preview[studioState.tab] === item.id;
 
-                            let badge = `${item.cost} 🪙`;
-                            let borderClass = 'border-zinc-800/80';
+                            const bonusParts = [];
+                            if (item.hpBonus) bonusParts.push(`+${item.hpBonus} HP`);
+                            if (item.atkBonus) bonusParts.push(`+${item.atkBonus} ATK`);
+                            if (item.defBonus) bonusParts.push(`+${item.defBonus} DEF`);
+                            const bonusText = bonusParts.join(' • ');
+
+                            let badge = `${item.cost.toLocaleString()} 🪙`;
+                            let borderClass = item.cost >= 1000 ? 'border-amber-500/30' : 'border-zinc-800/80';
                             if (isEquipped) {
                                 badge = 'Equipped';
                                 borderClass = 'border-brand-main bg-brand-bg/20';
                             } else if (isPreviewing) {
-                                badge = `Previewing • ${item.cost} 🪙`;
+                                badge = `Preview • ${item.cost.toLocaleString()} 🪙`;
                                 borderClass = 'border-amber-400/70 bg-amber-950/20';
                             } else if (isOwned) {
                                 badge = 'Owned';
@@ -1608,10 +2440,11 @@
                             return `
                                 <button onclick="togglePreviewPetItem('${studioState.tab}', '${item.id}')" class="glass-card rounded-2xl p-4 text-left border ${borderClass} active:scale-95 transition-transform">
                                     <div class="flex justify-between items-center mb-1.5">
-                                        ${item.primary ? `<span class="w-4 h-4 rounded-full border border-white/30" style="background:${item.primary}"></span>` : `<i data-lucide="${isOwned ? 'check-circle' : 'eye'}" class="w-4 h-4 ${isEquipped ? 'text-brand-main' : 'text-zinc-500'}"></i>`}
-                                        <span class="text-[10px] font-bold ${isEquipped ? 'text-brand-main' : isPreviewing ? 'text-amber-300' : 'text-zinc-400'}">${badge}</span>
+                                        ${item.primary ? `<span class="w-4 h-4 rounded-full border border-white/30" style="background:${item.primary}"></span>` : `<i data-lucide="${isOwned ? 'check-circle' : item.cost >= 1000 ? 'crown' : 'eye'}" class="w-4 h-4 ${isEquipped ? 'text-brand-main' : item.cost >= 1000 ? 'text-amber-400' : 'text-zinc-500'}"></i>`}
+                                        <span class="text-[10px] font-bold ${isEquipped ? 'text-brand-main' : isPreviewing ? 'text-amber-300' : item.cost >= 1000 ? 'text-amber-300' : 'text-zinc-400'}">${badge}</span>
                                     </div>
                                     <p class="text-xs font-bold text-white truncate">${item.name}</p>
+                                    ${bonusText ? `<p class="text-[10px] font-semibold text-brand-main mt-0.5 truncate">${bonusText}</p>` : ''}
                                 </button>
                             `;
                         }).join('')}
@@ -1619,6 +2452,9 @@
                 </div>
             `;
             if (typeof lucide !== 'undefined') lucide.createIcons();
+            if (studioState.viewMode === '3d') {
+                requestAnimationFrame(() => initThreeFighterViewport(studioState.preview));
+            }
         }
 
         // --- 10. STREAK BATTLE ARENA ---
@@ -1745,20 +2581,25 @@
                             </div>
                         </div>
 
-                        <h4 class="text-xs font-bold uppercase tracking-wider text-zinc-400 mb-3 px-1">Select Opponent</h4>
+                        <h4 class="text-xs font-bold uppercase tracking-wider text-zinc-400 mb-3 px-1">Select Opponent (${ARENA_BOSSES.length} Fights)</h4>
                         <div class="space-y-2.5">
                             ${ARENA_BOSSES.map(boss => {
                                 const isGiant = boss.tierIdx > stats.stageIdx;
                                 return `
-                                    <div class="glass-card rounded-3xl p-4">
-                                        <div class="flex justify-between items-start gap-2 mb-1">
+                                    <div class="glass-card rounded-3xl p-4 border border-zinc-800/80">
+                                        <div class="flex justify-between items-start gap-2 mb-1.5">
                                             <div>
-                                                <span class="text-[10px] font-bold uppercase tracking-wider ${isGiant ? 'text-amber-400' : 'text-brand-main'}">${boss.tierLabel} • ${boss.hp} HP</span>
+                                                <span class="text-[10px] font-bold uppercase tracking-wider" style="color:${boss.accent || '#e0ff33'}">${boss.tierLabel}${isGiant ? ' • High Risk' : ''}</span>
                                                 <h5 class="text-base font-bold text-white">${boss.name}</h5>
                                             </div>
                                             <span class="px-2.5 py-1 rounded-full bg-zinc-900 text-[11px] font-bold text-brand-main shrink-0">+${boss.reward} 🪙</span>
                                         </div>
-                                        <p class="text-xs text-zinc-400 mb-3">${boss.desc}</p>
+                                        <p class="text-xs text-zinc-400 mb-2.5">${boss.desc}</p>
+                                        <div class="flex gap-2 text-[10px] font-bold text-zinc-300 mb-3">
+                                            <span class="px-2.5 py-1 rounded-full bg-zinc-900/90">HP ${boss.hp}</span>
+                                            <span class="px-2.5 py-1 rounded-full bg-zinc-900/90">ATK ${boss.atk}</span>
+                                            <span class="px-2.5 py-1 rounded-full bg-zinc-900/90">DEF ${boss.def}</span>
+                                        </div>
                                         <button onclick="startBossBattle('${boss.id}')" class="w-full py-2.5 rounded-full bg-brand-main text-brand-contrast font-bold text-xs active:scale-95 transition-transform">
                                             Challenge Boss
                                         </button>
@@ -2945,11 +3786,11 @@
                             <span class="text-xs font-bold text-white truncate">${store.data.pet.name}</span>
                             <span class="text-[11px] font-bold text-brand-main">🪙 ${store.data.coins || 0}</span>
                         </div>
-                        <div class="flex justify-center my-1 cursor-pointer" onclick="openPetStudio('hat')">
+                        <div class="flex justify-center my-1 cursor-pointer" onclick="openPetStudio('outfit')">
                             ${renderFighterSvg(88)}
                         </div>
                         <div class="flex gap-1.5 mt-2">
-                            <button onclick="openPetStudio('hat')" class="flex-1 py-2 rounded-full bg-zinc-900 border border-zinc-800 text-[11px] font-bold text-zinc-200 active:scale-95 transition-transform">
+                            <button onclick="openPetStudio('outfit')" class="flex-1 py-2 rounded-full bg-zinc-900 border border-zinc-800 text-[11px] font-bold text-zinc-200 active:scale-95 transition-transform">
                                 Style
                             </button>
                             <button onclick="openBattleArena()" class="flex-1 py-2 rounded-full bg-brand-bg text-brand-main text-[11px] font-bold active:scale-95 transition-transform">
@@ -3216,7 +4057,7 @@
             container.innerHTML = `
                 <div class="flex justify-between items-center mb-3">
                     <h1 class="text-2xl font-extrabold text-white tracking-tight">Medals <span class="text-zinc-500 text-lg font-bold">${unlockedCount}/${MEDALS.length}</span></h1>
-                    <button onclick="openPetStudio('hat')" class="px-3.5 py-1.5 rounded-full bg-zinc-900 border border-zinc-800 text-xs font-bold text-brand-main">
+                    <button onclick="openPetStudio('outfit')" class="px-3.5 py-1.5 rounded-full bg-zinc-900 border border-zinc-800 text-xs font-bold text-brand-main">
                         🪙 ${store.data.coins || 0}
                     </button>
                 </div>
@@ -3362,7 +4203,30 @@
                         <i data-lucide="trash-2" class="w-4 h-4"></i>
                     </button>
                 </div>
+
+                <!-- Turn Into a Standalone Native App -->
+                <div class="glass-card rounded-3xl p-4 mb-6 border border-brand-main/25">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-bold text-brand-main">Turn Into a Full Native App</span>
+                        <i data-lucide="smartphone" class="w-4 h-4 text-brand-main"></i>
+                    </div>
+                    <p class="text-xs text-zinc-400 leading-relaxed mb-3">
+                        <b class="text-zinc-200">iPhone App:</b> Open in Safari → Tap Share → <b>Add to Home Screen</b> for full-screen offline use.<br>
+                        <b class="text-zinc-200">App Store / Android APK:</b> Paste your live GitHub Pages URL into <b>PWABuilder.com</b> or wrap with <b>Capacitor</b> to export an installable <code>.apk</code> or Xcode iOS project.
+                    </p>
+                    <button onclick="copyLiveAppUrl()" class="w-full py-2.5 px-4 rounded-full bg-zinc-900 border border-zinc-800 text-xs font-bold text-brand-main active:scale-95 transition-transform">
+                        Copy Live App URL
+                    </button>
+                </div>
             `;
+        }
+
+        function copyLiveAppUrl() {
+            const url = window.location.href.split('#')[0];
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(url).catch(() => {});
+            }
+            showNotification("App URL copied! Ready for Safari or PWABuilder.");
         }
 
         // --- 15. REMINDER (.ICS), BACKUP EXPORT/IMPORT & CATCH-UP ---
