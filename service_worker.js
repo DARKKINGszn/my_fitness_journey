@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mfj-cache-v17';
+const CACHE_NAME = 'mfj-cache-v20';
 const ASSETS_TO_CACHE = [
   './index.html',
   './manifest.webmanifest',
